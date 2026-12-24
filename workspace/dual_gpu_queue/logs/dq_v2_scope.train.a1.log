@@ -1,0 +1,172 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.16it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.27it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.24it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.79it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.53it/s]
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+[dq_v2_scope] step 1/40 loss=5.1743
+[dq_v2_scope] step 2/40 loss=5.5948
+[dq_v2_scope] step 3/40 loss=6.2726
+[dq_v2_scope] step 4/40 loss=5.7086
+[dq_v2_scope] step 5/40 loss=5.5585
+[dq_v2_scope] step 6/40 loss=5.1850
+[dq_v2_scope] step 7/40 loss=4.9617
+[dq_v2_scope] step 8/40 loss=4.1121
+[dq_v2_scope] step 9/40 loss=4.6609
+[dq_v2_scope] step 10/40 loss=4.0977
+[dq_v2_scope] step 11/40 loss=2.8509
+[dq_v2_scope] step 12/40 loss=3.7247
+[dq_v2_scope] step 13/40 loss=2.2249
+[dq_v2_scope] step 14/40 loss=1.5473
+[dq_v2_scope] step 15/40 loss=2.9330
+[dq_v2_scope] step 16/40 loss=2.6795
+[dq_v2_scope] step 17/40 loss=1.8709
+[dq_v2_scope] step 18/40 loss=2.2459
+[dq_v2_scope] step 19/40 loss=2.1238
+[dq_v2_scope] step 20/40 loss=1.9987
+[dq_v2_scope] dev score=3.4429
+[dq_v2_scope] step 21/40 loss=2.3534
+[dq_v2_scope] step 22/40 loss=1.8716
+[dq_v2_scope] step 23/40 loss=2.2057
+[dq_v2_scope] step 24/40 loss=1.3674
+[dq_v2_scope] step 25/40 loss=1.9858
+[dq_v2_scope] step 26/40 loss=2.4795
+[dq_v2_scope] step 27/40 loss=2.3683
+[dq_v2_scope] step 28/40 loss=1.7673
+[dq_v2_scope] step 29/40 loss=1.9933
+[dq_v2_scope] step 30/40 loss=1.6380
+[dq_v2_scope] step 31/40 loss=1.7840
+[dq_v2_scope] step 32/40 loss=1.9514
+[dq_v2_scope] step 33/40 loss=1.8636
+[dq_v2_scope] step 34/40 loss=2.2146
+[dq_v2_scope] step 35/40 loss=1.5694
+[dq_v2_scope] step 36/40 loss=1.8005
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.27it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.28it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.34it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.77it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.56it/s]
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+[dq_v2_scope] step 1/40 loss=5.1743
+[dq_v2_scope] step 2/40 loss=5.5948
+[dq_v2_scope] step 3/40 loss=6.2726
+[dq_v2_scope] step 4/40 loss=5.7086
+[dq_v2_scope] step 5/40 loss=5.5585
+[dq_v2_scope] step 6/40 loss=5.1850
+[dq_v2_scope] step 7/40 loss=4.9617
+[dq_v2_scope] step 8/40 loss=4.1121
+[dq_v2_scope] step 9/40 loss=4.6609
+[dq_v2_scope] step 10/40 loss=4.0977
+[dq_v2_scope] step 11/40 loss=2.8509
+[dq_v2_scope] step 12/40 loss=3.7247
+[dq_v2_scope] step 13/40 loss=2.2249
+[dq_v2_scope] step 14/40 loss=1.5473
+[dq_v2_scope] step 15/40 loss=2.9330
+[dq_v2_scope] step 16/40 loss=2.6795
+[dq_v2_scope] step 17/40 loss=1.8709
+[dq_v2_scope] step 18/40 loss=2.2459
+[dq_v2_scope] step 19/40 loss=2.1238
+[dq_v2_scope] step 20/40 loss=1.9987
+[dq_v2_scope] dev score=3.4429
+[dq_v2_scope] step 21/40 loss=2.3534
+[dq_v2_scope] step 22/40 loss=1.8716
+[dq_v2_scope] step 23/40 loss=2.2057
+[dq_v2_scope] step 24/40 loss=1.3674
+[dq_v2_scope] step 25/40 loss=1.9858
+[dq_v2_scope] step 26/40 loss=2.4795
+[dq_v2_scope] step 27/40 loss=2.3683
+[dq_v2_scope] step 28/40 loss=1.7673
+[dq_v2_scope] step 29/40 loss=1.9933
+[dq_v2_scope] step 30/40 loss=1.6380
+[dq_v2_scope] step 31/40 loss=1.7840
+[dq_v2_scope] step 32/40 loss=1.9514
+[dq_v2_scope] step 33/40 loss=1.8636
+[dq_v2_scope] step 34/40 loss=2.2146
+[dq_v2_scope] step 35/40 loss=1.5694
+[dq_v2_scope] step 36/40 loss=1.8005
+[dq_v2_scope] step 37/40 loss=1.3626
+[dq_v2_scope] step 38/40 loss=1.5764
+[dq_v2_scope] step 39/40 loss=1.3551
+[dq_v2_scope] step 40/40 loss=1.8883
+[dq_v2_scope] dev score=3.3533
+{
+  "diagnostic_only": true,
+  "claim_level": "non-claim",
+  "method": "scope",
+  "run_id": "dq_v2_scope",
+  "adapter": "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/results/dq_v2_scope/adapter",
+  "hook_mode": "full",
+  "hook_status": "FULL",
+  "steps": 40,
+  "grad_accum": 1,
+  "n_forget": 4,
+  "n_retain": 4,
+  "max_len": 256,
+  "lr": 0.0001,
+  "strategies": [
+    "DefaultCoT",
+    "LessThink",
+    "ZeroThink",
+    "SummaryThink"
+  ],
+  "consistency_weight": 0.1,
+  "dev_scores": [
+    {
+      "step": 20,
+      "score": 3.4428820610046387
+    },
+    {
+      "step": 40,
+      "score": 3.3533034324645996
+    }
+  ],
+  "best_dev_score": 3.3533034324645996,
+  "losses": [
+    5.174294948577881,
+    5.5948486328125,
+    6.272611141204834,
+    5.7086405754089355,
+    5.55847692489624,
+    5.185042858123779,
+    4.961681365966797,
+    4.112141132354736,
+    4.660872459411621,
+    4.09770393371582,
+    2.8508918285369873,
+    3.7246694564819336,
+    2.2248971462249756,
+    1.5472692251205444,
+    2.9329850673675537,
+    2.6794779300689697,
+    1.8708893060684204,
+    2.2458691596984863,
+    2.123842716217041,
+    1.99873948097229,
+    2.3533732891082764,
+    1.8716130256652832,
+    2.2056684494018555,
+    1.367434024810791,
+    1.9858336448669434,
+    2.479464530944824,
+    2.3682892322540283,
+    1.7673169374465942,
+    1.9932819604873657,
+    1.6379567384719849,
+    1.7840008735656738,
+    1.9513580799102783,
+    1.8636146783828735,
+    2.214611291885376,
+    1.5693637132644653,
+    1.8004671335220337,
+    1.3625530004501343,
+    1.5763839483261108,
+    1.355108618736267,
+    1.8883461952209473
+  ],
+  "meta": {
+    "hook": "full-scope",
+    "variants": 3
+  },
+  "elapsed_sec": 103.8,
+  "note": "v2 diagnostic training; safe CoT + multi-strategy; not a claim"
+}
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py --method scope --run-id dq_v2_scope --steps 40 --n-forget 4 --n-retain 4 --max-len 256 --lr 1e-4 --eval-every 20 --seed 1001 --hook-mode full ===

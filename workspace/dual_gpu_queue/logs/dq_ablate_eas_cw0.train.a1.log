@@ -1,0 +1,86 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.27it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.35it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.35it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.92it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.65it/s]
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+[dq_ablate_eas_cw0] step 1/20 loss=6.0281
+[dq_ablate_eas_cw0] step 2/20 loss=6.4660
+[dq_ablate_eas_cw0] step 3/20 loss=6.8362
+[dq_ablate_eas_cw0] step 4/20 loss=6.5010
+[dq_ablate_eas_cw0] step 5/20 loss=6.1343
+[dq_ablate_eas_cw0] step 6/20 loss=5.6257
+[dq_ablate_eas_cw0] step 7/20 loss=5.3132
+[dq_ablate_eas_cw0] step 8/20 loss=4.6648
+[dq_ablate_eas_cw0] step 9/20 loss=4.5083
+[dq_ablate_eas_cw0] step 10/20 loss=5.2842
+[dq_ablate_eas_cw0] step 11/20 loss=3.6603
+[dq_ablate_eas_cw0] step 12/20 loss=4.9211
+[dq_ablate_eas_cw0] step 13/20 loss=2.9756
+[dq_ablate_eas_cw0] step 14/20 loss=2.6840
+[dq_ablate_eas_cw0] step 15/20 loss=3.0937
+[dq_ablate_eas_cw0] step 16/20 loss=3.1035
+[dq_ablate_eas_cw0] step 17/20 loss=2.6265
+[dq_ablate_eas_cw0] step 18/20 loss=2.8402
+[dq_ablate_eas_cw0] step 19/20 loss=2.6779
+[dq_ablate_eas_cw0] step 20/20 loss=2.7279
+[dq_ablate_eas_cw0] dev score=3.3354
+{
+  "diagnostic_only": true,
+  "claim_level": "non-claim",
+  "method": "eas",
+  "run_id": "dq_ablate_eas_cw0",
+  "adapter": "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/results/dq_ablate_eas_cw0/adapter",
+  "hook_mode": "full",
+  "hook_status": "FULL",
+  "steps": 20,
+  "grad_accum": 1,
+  "n_forget": 4,
+  "n_retain": 4,
+  "max_len": 256,
+  "lr": 0.0001,
+  "strategies": [
+    "DefaultCoT",
+    "LessThink",
+    "ZeroThink",
+    "SummaryThink"
+  ],
+  "consistency_weight": 0.0,
+  "dev_scores": [
+    {
+      "step": 20,
+      "score": 3.335437774658203
+    }
+  ],
+  "best_dev_score": 3.335437774658203,
+  "losses": [
+    6.0280585289001465,
+    6.466025352478027,
+    6.836243629455566,
+    6.5010247230529785,
+    6.134331226348877,
+    5.625732421875,
+    5.313178062438965,
+    4.664777755737305,
+    4.5082573890686035,
+    5.284233093261719,
+    3.6603243350982666,
+    4.921132564544678,
+    2.9756455421447754,
+    2.68399977684021,
+    3.0936741828918457,
+    3.1034669876098633,
+    2.6265082359313965,
+    2.840205192565918,
+    2.6778669357299805,
+    2.727924108505249
+  ],
+  "meta": {
+    "hook": "full-eas",
+    "kappa": 0.050294697284698486,
+    "depth": 0.75
+  },
+  "elapsed_sec": 52.8,
+  "note": "v2 diagnostic training; safe CoT + multi-strategy; not a claim"
+}
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py --method eas --run-id dq_ablate_eas_cw0 --steps 20 --n-forget 4 --n-retain 4 --max-len 256 --lr 1e-4 --eval-every 20 --seed 1001 --hook-mode full --consistency-weight 0.0 ===

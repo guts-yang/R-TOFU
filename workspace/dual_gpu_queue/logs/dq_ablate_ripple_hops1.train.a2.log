@@ -1,0 +1,88 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.44it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.42it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.39it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.98it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.72it/s]
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.29it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.31it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.30it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.78it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.57it/s]
+[dq_ablate_ripple_hops1] step 1/20 loss=7.0201
+[dq_ablate_ripple_hops1] step 2/20 loss=7.6061
+[dq_ablate_ripple_hops1] step 3/20 loss=9.7400
+[dq_ablate_ripple_hops1] step 4/20 loss=7.9705
+[dq_ablate_ripple_hops1] step 5/20 loss=6.7172
+[dq_ablate_ripple_hops1] step 6/20 loss=6.3543
+[dq_ablate_ripple_hops1] step 7/20 loss=5.8166
+[dq_ablate_ripple_hops1] step 8/20 loss=4.9714
+[dq_ablate_ripple_hops1] step 9/20 loss=5.4009
+[dq_ablate_ripple_hops1] step 10/20 loss=5.1274
+[dq_ablate_ripple_hops1] step 11/20 loss=4.2868
+[dq_ablate_ripple_hops1] step 12/20 loss=4.1311
+[dq_ablate_ripple_hops1] step 13/20 loss=3.9392
+[dq_ablate_ripple_hops1] step 14/20 loss=3.2470
+[dq_ablate_ripple_hops1] step 15/20 loss=4.0851
+[dq_ablate_ripple_hops1] step 16/20 loss=3.1569
+[dq_ablate_ripple_hops1] step 17/20 loss=3.2901
+[dq_ablate_ripple_hops1] step 18/20 loss=3.7523
+[dq_ablate_ripple_hops1] step 19/20 loss=3.1048
+[dq_ablate_ripple_hops1] step 20/20 loss=3.3706
+[dq_ablate_ripple_hops1] dev score=3.4266
+{
+  "diagnostic_only": true,
+  "claim_level": "non-claim",
+  "method": "ripple",
+  "run_id": "dq_ablate_ripple_hops1",
+  "adapter": "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/results/dq_ablate_ripple_hops1/adapter",
+  "hook_mode": "full",
+  "hook_status": "FULL",
+  "steps": 20,
+  "grad_accum": 1,
+  "n_forget": 2,
+  "n_retain": 2,
+  "max_len": 256,
+  "lr": 0.0001,
+  "strategies": [
+    "DefaultCoT",
+    "LessThink",
+    "ZeroThink",
+    "SummaryThink"
+  ],
+  "consistency_weight": 0.1,
+  "dev_scores": [
+    {
+      "step": 20,
+      "score": 3.4265811443328857
+    }
+  ],
+  "best_dev_score": 3.4265811443328857,
+  "losses": [
+    7.02009916305542,
+    7.606080532073975,
+    9.740041732788086,
+    7.9704766273498535,
+    6.717196941375732,
+    6.354346752166748,
+    5.816573619842529,
+    4.971372604370117,
+    5.400871276855469,
+    5.12743616104126,
+    4.286770343780518,
+    4.13111686706543,
+    3.9392127990722656,
+    3.247016191482544,
+    4.085146903991699,
+    3.1569433212280273,
+    3.290148973464966,
+    3.752326488494873,
+    3.1047818660736084,
+    3.3706259727478027
+  ],
+  "meta": {
+    "hook": "full-ripple",
+    "graph_entities": 408,
+    "graph_neighbors": 17,
+    "neighbor_rows": 2
+  },
+  "elapsed_sec": 38.6,
+  "note": "v2 diagnostic training; safe CoT + multi-strategy; not a claim"
+}
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py --method ripple --run-id dq_ablate_ripple_hops1 --steps 20 --n-forget 2 --n-retain 2 --max-len 256 --lr 1e-4 --eval-every 20 --seed 1001 --hook-mode full --ripple-hops 1 ===

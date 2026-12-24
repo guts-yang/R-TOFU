@@ -1,0 +1,4 @@
+Loaded 400 (question, cot) pairs from /jizhicfs/chenyliao/runs/target/forget10/eval_tf443/forget10.csv
+Wrote 400 extent records to /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/assets/r2mu_extent_forget10.jsonl
+
+=== CMD /usr/local/bin/python -m scripts.r2mu.reformat_raw_cots_to_extent --csv /jizhicfs/chenyliao/runs/target/forget10/eval_tf443/forget10.csv --output /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/assets/r2mu_extent_forget10.jsonl ===

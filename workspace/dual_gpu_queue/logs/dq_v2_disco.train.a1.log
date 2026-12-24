@@ -1,0 +1,83 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.50it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.42it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.39it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.93it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.70it/s]
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py", line 430, in <module>
+    main()
+  File "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py", line 361, in main
+    s_logits, _, s_nll = forward(model, *strategy_batches[s])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train.py", line 65, in forward
+    out = model(input_ids=input_ids, attention_mask=mask,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/peft_model.py", line 2425, in forward
+    return self.base_model(
+           ^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/tuners/tuners_utils.py", line 370, in forward
+    return self.model(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 1139, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 942, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 693, in forward
+    hidden_states = self.mlp(hidden_states)
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 253, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/activation.py", line 432, in forward
+    return F.silu(input, inplace=self.inplace)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/functional.py", line 2380, in silu
+    return torch._C._nn.silu(input)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 84.00 MiB. GPU 0 has a total capacity of 95.00 GiB of which 61.88 MiB is free. Process 691857 has 94.94 GiB memory in use. Of the allocated memory 94.04 GiB is allocated by PyTorch, and 510.99 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py --method disco --run-id dq_v2_disco --steps 40 --n-forget 4 --n-retain 4 --max-len 384 --lr 1e-4 --eval-every 20 --seed 1001 --hook-mode proxy ===

@@ -1,0 +1,130 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.39it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.42it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.33it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.82it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.62it/s]
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+[dq_v2_disco] step 1/40 loss=7.9334
+[dq_v2_disco] step 2/40 loss=7.0937
+[dq_v2_disco] step 3/40 loss=9.6090
+[dq_v2_disco] step 4/40 loss=7.7603
+[dq_v2_disco] step 5/40 loss=10.7230
+[dq_v2_disco] step 6/40 loss=5.5600
+[dq_v2_disco] step 7/40 loss=5.8646
+[dq_v2_disco] step 8/40 loss=6.6383
+[dq_v2_disco] step 9/40 loss=6.8000
+[dq_v2_disco] step 10/40 loss=5.7993
+[dq_v2_disco] step 11/40 loss=4.5696
+[dq_v2_disco] step 12/40 loss=4.7755
+[dq_v2_disco] step 13/40 loss=3.4541
+[dq_v2_disco] step 14/40 loss=2.9906
+[dq_v2_disco] step 15/40 loss=4.9080
+[dq_v2_disco] step 16/40 loss=3.6483
+[dq_v2_disco] step 17/40 loss=2.8569
+[dq_v2_disco] step 18/40 loss=3.5441
+[dq_v2_disco] step 19/40 loss=2.3219
+[dq_v2_disco] step 20/40 loss=2.4983
+[dq_v2_disco] dev score=4.0130
+[dq_v2_disco] step 21/40 loss=2.3090
+[dq_v2_disco] step 22/40 loss=1.4618
+[dq_v2_disco] step 23/40 loss=2.1596
+[dq_v2_disco] step 24/40 loss=1.6933
+[dq_v2_disco] step 25/40 loss=2.7358
+[dq_v2_disco] step 26/40 loss=2.5384
+[dq_v2_disco] step 27/40 loss=2.7203
+[dq_v2_disco] step 28/40 loss=2.2546
+[dq_v2_disco] step 29/40 loss=2.4494
+[dq_v2_disco] step 30/40 loss=1.9912
+[dq_v2_disco] step 31/40 loss=1.9367
+[dq_v2_disco] step 32/40 loss=2.3445
+[dq_v2_disco] step 33/40 loss=1.9612
+[dq_v2_disco] step 34/40 loss=2.7768
+[dq_v2_disco] step 35/40 loss=2.3430
+[dq_v2_disco] step 36/40 loss=1.3565
+[dq_v2_disco] step 37/40 loss=1.2540
+[dq_v2_disco] step 38/40 loss=2.0506
+[dq_v2_disco] step 39/40 loss=1.6684
+[dq_v2_disco] step 40/40 loss=1.7869
+[dq_v2_disco] dev score=3.3368
+{
+  "diagnostic_only": true,
+  "claim_level": "non-claim",
+  "method": "disco",
+  "run_id": "dq_v2_disco",
+  "adapter": "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/results/dq_v2_disco/adapter",
+  "hook_mode": "proxy",
+  "hook_status": "PROXY_FALLBACK",
+  "steps": 40,
+  "grad_accum": 1,
+  "n_forget": 2,
+  "n_retain": 2,
+  "max_len": 256,
+  "lr": 0.0001,
+  "strategies": [
+    "DefaultCoT",
+    "LessThink",
+    "ZeroThink",
+    "SummaryThink"
+  ],
+  "consistency_weight": 0.1,
+  "dev_scores": [
+    {
+      "step": 20,
+      "score": 4.013017177581787
+    },
+    {
+      "step": 40,
+      "score": 3.3368172645568848
+    }
+  ],
+  "best_dev_score": 3.3368172645568848,
+  "losses": [
+    7.933419704437256,
+    7.093719482421875,
+    9.609030723571777,
+    7.760330677032471,
+    10.722970008850098,
+    5.55997896194458,
+    5.86463737487793,
+    6.638340950012207,
+    6.799978256225586,
+    5.799293041229248,
+    4.569550514221191,
+    4.775467395782471,
+    3.4541306495666504,
+    2.9905903339385986,
+    4.907982349395752,
+    3.648325204849243,
+    2.8569469451904297,
+    3.5441126823425293,
+    2.3218536376953125,
+    2.4982848167419434,
+    2.309046506881714,
+    1.461802363395691,
+    2.1596310138702393,
+    1.6933414936065674,
+    2.735816478729248,
+    2.5384011268615723,
+    2.720287561416626,
+    2.254617214202881,
+    2.4494495391845703,
+    1.9912227392196655,
+    1.936738133430481,
+    2.344463348388672,
+    1.9611722230911255,
+    2.7768285274505615,
+    2.342980146408081,
+    1.3565043210983276,
+    1.2540208101272583,
+    2.050550699234009,
+    1.6683632135391235,
+    1.7868732213974
+  ],
+  "meta": {
+    "hook": "proxy",
+    "proxy": "DefaultCoT/ZeroThink/bare policy logits"
+  },
+  "elapsed_sec": 89.2,
+  "note": "v2 diagnostic training; safe CoT + multi-strategy; not a claim"
+}
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py --method disco --run-id dq_v2_disco --steps 40 --n-forget 2 --n-retain 2 --max-len 256 --lr 1e-4 --eval-every 20 --seed 1001 --hook-mode proxy ===

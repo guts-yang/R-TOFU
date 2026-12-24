@@ -1,0 +1,133 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.58it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.50it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.36it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.93it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.72it/s]
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.26it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.34it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.41it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.95it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.68it/s]
+[dq_v2_ripple] step 1/40 loss=7.0201
+[dq_v2_ripple] step 2/40 loss=7.6062
+[dq_v2_ripple] step 3/40 loss=9.7314
+[dq_v2_ripple] step 4/40 loss=7.9712
+[dq_v2_ripple] step 5/40 loss=6.7314
+[dq_v2_ripple] step 6/40 loss=6.3568
+[dq_v2_ripple] step 7/40 loss=5.8122
+[dq_v2_ripple] step 8/40 loss=4.9655
+[dq_v2_ripple] step 9/40 loss=5.3982
+[dq_v2_ripple] step 10/40 loss=5.1341
+[dq_v2_ripple] step 11/40 loss=4.2855
+[dq_v2_ripple] step 12/40 loss=4.1228
+[dq_v2_ripple] step 13/40 loss=3.9392
+[dq_v2_ripple] step 14/40 loss=3.2478
+[dq_v2_ripple] step 15/40 loss=4.0891
+[dq_v2_ripple] step 16/40 loss=3.1609
+[dq_v2_ripple] step 17/40 loss=3.2919
+[dq_v2_ripple] step 18/40 loss=3.7452
+[dq_v2_ripple] step 19/40 loss=3.1025
+[dq_v2_ripple] step 20/40 loss=3.3619
+[dq_v2_ripple] dev score=3.4234
+[dq_v2_ripple] step 21/40 loss=3.3748
+[dq_v2_ripple] step 22/40 loss=2.8620
+[dq_v2_ripple] step 23/40 loss=3.2956
+[dq_v2_ripple] step 24/40 loss=2.9238
+[dq_v2_ripple] step 25/40 loss=3.1756
+[dq_v2_ripple] step 26/40 loss=3.2893
+[dq_v2_ripple] step 27/40 loss=3.1487
+[dq_v2_ripple] step 28/40 loss=2.7655
+[dq_v2_ripple] step 29/40 loss=2.9636
+[dq_v2_ripple] step 30/40 loss=2.4594
+[dq_v2_ripple] step 31/40 loss=2.9705
+[dq_v2_ripple] step 32/40 loss=2.8906
+[dq_v2_ripple] step 33/40 loss=2.8838
+[dq_v2_ripple] step 34/40 loss=3.1848
+[dq_v2_ripple] step 35/40 loss=2.9672
+[dq_v2_ripple] step 36/40 loss=2.3264
+[dq_v2_ripple] step 37/40 loss=2.5317
+[dq_v2_ripple] step 38/40 loss=2.8540
+[dq_v2_ripple] step 39/40 loss=2.7731
+[dq_v2_ripple] step 40/40 loss=2.8194
+[dq_v2_ripple] dev score=3.0794
+{
+  "diagnostic_only": true,
+  "claim_level": "non-claim",
+  "method": "ripple",
+  "run_id": "dq_v2_ripple",
+  "adapter": "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/results/dq_v2_ripple/adapter",
+  "hook_mode": "full",
+  "hook_status": "FULL",
+  "steps": 40,
+  "grad_accum": 1,
+  "n_forget": 2,
+  "n_retain": 2,
+  "max_len": 256,
+  "lr": 0.0001,
+  "strategies": [
+    "DefaultCoT",
+    "LessThink",
+    "ZeroThink",
+    "SummaryThink"
+  ],
+  "consistency_weight": 0.1,
+  "dev_scores": [
+    {
+      "step": 20,
+      "score": 3.4233508110046387
+    },
+    {
+      "step": 40,
+      "score": 3.0793561935424805
+    }
+  ],
+  "best_dev_score": 3.0793561935424805,
+  "losses": [
+    7.02009916305542,
+    7.606220722198486,
+    9.731395721435547,
+    7.971184253692627,
+    6.731388092041016,
+    6.356769561767578,
+    5.812241554260254,
+    4.9654951095581055,
+    5.3982343673706055,
+    5.13408899307251,
+    4.285458564758301,
+    4.1227874755859375,
+    3.9391531944274902,
+    3.247781276702881,
+    4.089056968688965,
+    3.160902261734009,
+    3.2918713092803955,
+    3.745162010192871,
+    3.102525234222412,
+    3.3619284629821777,
+    3.3747713565826416,
+    2.8620288372039795,
+    3.295588731765747,
+    2.923757791519165,
+    3.175583839416504,
+    3.289294958114624,
+    3.148655414581299,
+    2.7654547691345215,
+    2.963613510131836,
+    2.45939040184021,
+    2.9704980850219727,
+    2.890641927719116,
+    2.8838155269622803,
+    3.184752941131592,
+    2.9672417640686035,
+    2.326395034790039,
+    2.531726360321045,
+    2.853991985321045,
+    2.773085355758667,
+    2.819371223449707
+  ],
+  "meta": {
+    "hook": "full-ripple",
+    "graph_entities": 408,
+    "graph_neighbors": 97,
+    "neighbor_rows": 2
+  },
+  "elapsed_sec": 76.7,
+  "note": "v2 diagnostic training; safe CoT + multi-strategy; not a claim"
+}
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py --method ripple --run-id dq_v2_ripple --steps 40 --n-forget 2 --n-retain 2 --max-len 256 --lr 1e-4 --eval-every 20 --seed 1001 --hook-mode full ===

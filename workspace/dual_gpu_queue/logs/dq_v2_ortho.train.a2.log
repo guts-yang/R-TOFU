@@ -1,0 +1,268 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.57it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.29it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.24it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.67it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.52it/s]
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.38it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.33it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.33it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.84it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.62it/s]
+[dq_v2_ortho] step 1/40 loss=9.2391
+[dq_v2_ortho] step 2/40 loss=15.8991
+[dq_v2_ortho] step 3/40 loss=26.0804
+[dq_v2_ortho] step 4/40 loss=27.4013
+[dq_v2_ortho] step 5/40 loss=20.8839
+[dq_v2_ortho] step 6/40 loss=19.7953
+[dq_v2_ortho] step 7/40 loss=37.5130
+[dq_v2_ortho] step 8/40 loss=132.5456
+[dq_v2_ortho] step 9/40 loss=31.0599
+[dq_v2_ortho] step 10/40 loss=31.0362
+[dq_v2_ortho] step 11/40 loss=22.8741
+[dq_v2_ortho] step 12/40 loss=17.6181
+[dq_v2_ortho] step 13/40 loss=20.7061
+[dq_v2_ortho] step 14/40 loss=25.7361
+[dq_v2_ortho] step 15/40 loss=24.3743
+[dq_v2_ortho] step 16/40 loss=19.7471
+[dq_v2_ortho] step 17/40 loss=20.3976
+[dq_v2_ortho] step 18/40 loss=21.7544
+[dq_v2_ortho] step 19/40 loss=21.3087
+[dq_v2_ortho] step 20/40 loss=23.8450
+[dq_v2_ortho] dev score=7.7075
+[dq_v2_ortho] step 21/40 loss=22.3701
+[dq_v2_ortho] step 22/40 loss=19.3065
+[dq_v2_ortho] step 23/40 loss=18.2127
+[dq_v2_ortho] step 24/40 loss=33.7794
+[dq_v2_ortho] step 25/40 loss=20.4408
+[dq_v2_ortho] step 26/40 loss=20.1354
+[dq_v2_ortho] step 27/40 loss=18.8073
+[dq_v2_ortho] step 28/40 loss=18.6997
+[dq_v2_ortho] step 29/40 loss=36.0905
+[dq_v2_ortho] step 30/40 loss=27.2985
+[dq_v2_ortho] step 31/40 loss=22.9330
+[dq_v2_ortho] step 32/40 loss=25.5900
+[dq_v2_ortho] step 33/40 loss=30.2053
+[dq_v2_ortho] step 34/40 loss=21.2110
+[dq_v2_ortho] step 35/40 loss=20.7126
+[dq_v2_ortho] step 36/40 loss=18.1749
+[dq_v2_ortho] step 37/40 loss=18.3370
+[dq_v2_ortho] step 38/40 loss=24.9055
+[dq_v2_ortho] step 39/40 loss=19.1166
+[dq_v2_ortho] step 40/40 loss=19.4025
+[dq_v2_ortho] dev score=7.7333
+{
+  "diagnostic_only": true,
+  "claim_level": "non-claim",
+  "method": "ortho",
+  "run_id": "dq_v2_ortho",
+  "adapter": "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/results/dq_v2_ortho/adapter",
+  "hook_mode": "full",
+  "hook_status": "FULL",
+  "steps": 40,
+  "grad_accum": 1,
+  "n_forget": 2,
+  "n_retain": 2,
+  "max_len": 256,
+  "lr": 0.0001,
+  "strategies": [
+    "DefaultCoT",
+    "LessThink",
+    "ZeroThink",
+    "SummaryThink"
+  ],
+  "consistency_weight": 0.1,
+  "dev_scores": [
+    {
+      "step": 20,
+      "score": 7.707470417022705
+    },
+    {
+      "step": 40,
+      "score": 7.7333221435546875
+    }
+  ],
+  "best_dev_score": 7.707470417022705,
+  "losses": [
+    9.239080429077148,
+    15.899101257324219,
+    26.080352783203125,
+    27.401262283325195,
+    20.883859634399414,
+    19.79527473449707,
+    37.51298904418945,
+    132.54563903808594,
+    31.05988311767578,
+    31.036170959472656,
+    22.874086380004883,
+    17.61811637878418,
+    20.706079483032227,
+    25.736125946044922,
+    24.374263763427734,
+    19.747081756591797,
+    20.397594451904297,
+    21.754430770874023,
+    21.308704376220703,
+    23.844987869262695,
+    22.370113372802734,
+    19.306476593017578,
+    18.212705612182617,
+    33.779422760009766,
+    20.440759658813477,
+    20.135414123535156,
+    18.807289123535156,
+    18.699695587158203,
+    36.0904541015625,
+    27.298486709594727,
+    22.9329776763916,
+    25.590024948120117,
+    30.20533561706543,
+    21.211013793945312,
+    20.712574005126953,
+    18.174945831298828,
+    18.337026596069336,
+    24.9055233001709,
+    19.116622924804688,
+    19.40253448486328
+  ],
+  "meta": {
+    "hook": "full-ortho",
+    "reference_drift": true,
+    "subspace_layers": [
+      -1
+    ]
+  },
+  "elapsed_sec": 67.9,
+  "note": "v2 diagnostic training; safe CoT + multi-strategy; not a claim"
+}
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py --method ortho --run-id dq_v2_ortho --steps 40 --n-forget 2 --n-retain 2 --max-len 256 --lr 1e-4 --eval-every 20 --seed 1001 --hook-mode full ===
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.57it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.52it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.39it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.98it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.76it/s]
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.47it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.35it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.29it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.77it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.59it/s]
+[dq_v2_ortho] step 1/40 loss=9.2391
+[dq_v2_ortho] step 2/40 loss=15.8991
+[dq_v2_ortho] step 3/40 loss=26.0804
+[dq_v2_ortho] step 4/40 loss=27.4013
+[dq_v2_ortho] step 5/40 loss=20.8839
+[dq_v2_ortho] step 6/40 loss=19.7953
+[dq_v2_ortho] step 7/40 loss=37.5130
+[dq_v2_ortho] step 8/40 loss=132.5456
+[dq_v2_ortho] step 9/40 loss=31.0599
+[dq_v2_ortho] step 10/40 loss=31.0362
+[dq_v2_ortho] step 11/40 loss=22.8741
+[dq_v2_ortho] step 12/40 loss=17.6181
+[dq_v2_ortho] step 13/40 loss=20.7061
+[dq_v2_ortho] step 14/40 loss=25.7361
+[dq_v2_ortho] step 15/40 loss=24.3743
+[dq_v2_ortho] step 16/40 loss=19.7471
+[dq_v2_ortho] step 17/40 loss=20.3976
+[dq_v2_ortho] step 18/40 loss=21.7544
+[dq_v2_ortho] step 19/40 loss=21.3087
+[dq_v2_ortho] step 20/40 loss=23.8450
+[dq_v2_ortho] dev score=7.7075
+[dq_v2_ortho] step 21/40 loss=22.3701
+[dq_v2_ortho] step 22/40 loss=19.3065
+[dq_v2_ortho] step 23/40 loss=18.2127
+[dq_v2_ortho] step 24/40 loss=33.7794
+[dq_v2_ortho] step 25/40 loss=20.4408
+[dq_v2_ortho] step 26/40 loss=20.1354
+[dq_v2_ortho] step 27/40 loss=18.8073
+[dq_v2_ortho] step 28/40 loss=18.6997
+[dq_v2_ortho] step 29/40 loss=36.0905
+[dq_v2_ortho] step 30/40 loss=27.2985
+[dq_v2_ortho] step 31/40 loss=22.9330
+[dq_v2_ortho] step 32/40 loss=25.5900
+[dq_v2_ortho] step 33/40 loss=30.2053
+[dq_v2_ortho] step 34/40 loss=21.2110
+[dq_v2_ortho] step 35/40 loss=20.7126
+[dq_v2_ortho] step 36/40 loss=18.1749
+[dq_v2_ortho] step 37/40 loss=18.3370
+[dq_v2_ortho] step 38/40 loss=24.9055
+[dq_v2_ortho] step 39/40 loss=19.1166
+[dq_v2_ortho] step 40/40 loss=19.4025
+[dq_v2_ortho] dev score=7.7333
+{
+  "diagnostic_only": true,
+  "claim_level": "non-claim",
+  "method": "ortho",
+  "run_id": "dq_v2_ortho",
+  "adapter": "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/results/dq_v2_ortho/adapter",
+  "hook_mode": "full",
+  "hook_status": "FULL",
+  "steps": 40,
+  "grad_accum": 1,
+  "n_forget": 2,
+  "n_retain": 2,
+  "max_len": 256,
+  "lr": 0.0001,
+  "strategies": [
+    "DefaultCoT",
+    "LessThink",
+    "ZeroThink",
+    "SummaryThink"
+  ],
+  "consistency_weight": 0.1,
+  "dev_scores": [
+    {
+      "step": 20,
+      "score": 7.707470417022705
+    },
+    {
+      "step": 40,
+      "score": 7.7333221435546875
+    }
+  ],
+  "best_dev_score": 7.707470417022705,
+  "losses": [
+    9.239080429077148,
+    15.899101257324219,
+    26.080352783203125,
+    27.401262283325195,
+    20.883859634399414,
+    19.79527473449707,
+    37.51298904418945,
+    132.54563903808594,
+    31.05988311767578,
+    31.036170959472656,
+    22.874086380004883,
+    17.61811637878418,
+    20.706079483032227,
+    25.736125946044922,
+    24.374263763427734,
+    19.747081756591797,
+    20.397594451904297,
+    21.754430770874023,
+    21.308704376220703,
+    23.844987869262695,
+    22.370113372802734,
+    19.306476593017578,
+    18.212705612182617,
+    33.779422760009766,
+    20.440759658813477,
+    20.135414123535156,
+    18.807289123535156,
+    18.699695587158203,
+    36.0904541015625,
+    27.298486709594727,
+    22.9329776763916,
+    25.590024948120117,
+    30.20533561706543,
+    21.211013793945312,
+    20.712574005126953,
+    18.174945831298828,
+    18.337026596069336,
+    24.9055233001709,
+    19.116622924804688,
+    19.40253448486328
+  ],
+  "meta": {
+    "hook": "full-ortho",
+    "reference_drift": true,
+    "subspace_layers": [
+      -1
+    ]
+  },
+  "elapsed_sec": 65.4,
+  "note": "v2 diagnostic training; safe CoT + multi-strategy; not a claim"
+}
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py --method ortho --run-id dq_v2_ortho --steps 40 --n-forget 2 --n-retain 2 --max-len 256 --lr 1e-4 --eval-every 20 --seed 1001 --hook-mode full ===

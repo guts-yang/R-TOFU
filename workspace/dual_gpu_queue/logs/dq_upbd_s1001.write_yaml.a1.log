@@ -1,0 +1,2 @@
+
+=== CMD /usr/local/bin/python -c from pathlib import Path; p=Path('/usr/local/workspace/tracks/lrm-unlearning/redact/config/dq_model_config/dq_upbd_s1001.yaml'); p.write_text(Path('/usr/local/workspace/tracks/lrm-unlearning/redact/config/dq_model_config/upbd-heldout-s1001.yaml').read_text().replace('/jizhicfs/chenyliao/lrm-unlearning/results/upbd_heldout_s1001/merged', '/jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/upbd_heldout_s1001/merged')) ===

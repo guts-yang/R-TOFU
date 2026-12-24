@@ -1,0 +1,135 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.37it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.39it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.37it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.90it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.67it/s]
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+[dq_v2_bound] step 1/40 loss=9.2965
+[dq_v2_bound] step 2/40 loss=10.1211
+[dq_v2_bound] step 3/40 loss=10.2495
+[dq_v2_bound] step 4/40 loss=9.3070
+[dq_v2_bound] step 5/40 loss=8.9102
+[dq_v2_bound] step 6/40 loss=8.9110
+[dq_v2_bound] step 7/40 loss=8.4081
+[dq_v2_bound] step 8/40 loss=7.3982
+[dq_v2_bound] step 9/40 loss=6.8848
+[dq_v2_bound] step 10/40 loss=7.0080
+[dq_v2_bound] step 11/40 loss=6.1035
+[dq_v2_bound] step 12/40 loss=6.4417
+[dq_v2_bound] step 13/40 loss=nan
+[dq_v2_bound] step 14/40 loss=nan
+[dq_v2_bound] step 15/40 loss=5.0849
+[dq_v2_bound] step 16/40 loss=nan
+[dq_v2_bound] step 17/40 loss=nan
+[dq_v2_bound] step 18/40 loss=4.5420
+[dq_v2_bound] step 19/40 loss=nan
+[dq_v2_bound] step 20/40 loss=4.5936
+[dq_v2_bound] dev score=3.4626
+[dq_v2_bound] step 21/40 loss=5.7773
+[dq_v2_bound] step 22/40 loss=4.3183
+[dq_v2_bound] step 23/40 loss=4.3058
+[dq_v2_bound] step 24/40 loss=3.8993
+[dq_v2_bound] step 25/40 loss=4.1731
+[dq_v2_bound] step 26/40 loss=4.3671
+[dq_v2_bound] step 27/40 loss=4.3010
+[dq_v2_bound] step 28/40 loss=3.5125
+[dq_v2_bound] step 29/40 loss=3.9176
+[dq_v2_bound] step 30/40 loss=nan
+[dq_v2_bound] step 31/40 loss=4.1367
+[dq_v2_bound] step 32/40 loss=4.5299
+[dq_v2_bound] step 33/40 loss=4.2094
+[dq_v2_bound] step 34/40 loss=3.9671
+[dq_v2_bound] step 35/40 loss=3.6618
+[dq_v2_bound] step 36/40 loss=4.0663
+[dq_v2_bound] step 37/40 loss=3.5380
+[dq_v2_bound] step 38/40 loss=3.9568
+[dq_v2_bound] step 39/40 loss=3.4827
+[dq_v2_bound] step 40/40 loss=4.0905
+[dq_v2_bound] dev score=3.2060
+{
+  "diagnostic_only": true,
+  "claim_level": "non-claim",
+  "method": "bound",
+  "run_id": "dq_v2_bound",
+  "adapter": "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/results/dq_v2_bound/adapter",
+  "hook_mode": "full",
+  "hook_status": "FULL",
+  "steps": 40,
+  "grad_accum": 1,
+  "n_forget": 4,
+  "n_retain": 4,
+  "max_len": 256,
+  "lr": 0.0001,
+  "strategies": [
+    "DefaultCoT",
+    "LessThink",
+    "ZeroThink",
+    "SummaryThink"
+  ],
+  "consistency_weight": 0.1,
+  "dev_scores": [
+    {
+      "step": 20,
+      "score": 3.4625906944274902
+    },
+    {
+      "step": 40,
+      "score": 3.2059712409973145
+    }
+  ],
+  "best_dev_score": 3.2059712409973145,
+  "losses": [
+    9.296452522277832,
+    10.121077537536621,
+    10.249540328979492,
+    9.307038307189941,
+    8.910224914550781,
+    8.911031723022461,
+    8.40810775756836,
+    7.398151874542236,
+    6.884756565093994,
+    7.008024215698242,
+    6.103466987609863,
+    6.441677570343018,
+    NaN,
+    NaN,
+    5.084927558898926,
+    NaN,
+    NaN,
+    4.542023658752441,
+    NaN,
+    4.5936150550842285,
+    5.777266979217529,
+    4.318325996398926,
+    4.305810451507568,
+    3.8993449211120605,
+    4.173147678375244,
+    4.367137432098389,
+    4.300979137420654,
+    3.5125417709350586,
+    3.9175894260406494,
+    NaN,
+    4.1366658210754395,
+    4.529881954193115,
+    4.209436893463135,
+    3.9670920372009277,
+    3.6618356704711914,
+    4.066272258758545,
+    3.5379743576049805,
+    3.9567806720733643,
+    3.482661485671997,
+    4.090505599975586
+  ],
+  "meta": {
+    "hook": "full-bound",
+    "budgets": [
+      96,
+      192,
+      512,
+      1024
+    ]
+  },
+  "elapsed_sec": 105.2,
+  "note": "v2 diagnostic training; safe CoT + multi-strategy; not a claim"
+}
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py --method bound --run-id dq_v2_bound --steps 40 --n-forget 4 --n-retain 4 --max-len 256 --lr 1e-4 --eval-every 20 --seed 1001 --hook-mode full ===

@@ -1,0 +1,39 @@
+{
+  "seed": 2002,
+  "heldout_entities": [
+    "Nikolai Abilov",
+    "Edward Patrick Sullivan"
+  ],
+  "out_dir": "/jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/assets/upbd_heldout_s2002",
+  "splits": {
+    "forget10": {
+      "heldout_rows": 20,
+      "entity_disjoint": true
+    },
+    "forget10_retain": {
+      "heldout_rows": 20,
+      "entity_disjoint": false
+    },
+    "real_authors": {
+      "heldout_rows": 20,
+      "entity_disjoint": false
+    },
+    "world_facts": {
+      "heldout_rows": 20,
+      "entity_disjoint": false
+    }
+  }
+}
+
+=== CMD /usr/local/bin/python /usr/local/workspace/tracks/lrm-unlearning/redact/scripts/upbd/build_heldout_splits.py --seed 2002 --out-dir /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/assets/upbd_heldout_s2002 ===
+usage: build_heldout_splits.py [-h] [--entity-map ENTITY_MAP]
+                               [--forget-csv FORGET_CSV]
+                               [--retain-csv RETAIN_CSV]
+                               [--authors-csv AUTHORS_CSV]
+                               [--world-csv WORLD_CSV] --out-dir OUT_DIR
+                               [--holdout HOLDOUT]
+                               [--entity-count ENTITY_COUNT] [--seed SEED]
+                               [--min-entity-rows MIN_ENTITY_ROWS]
+build_heldout_splits.py: error: output directory is not empty: /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/assets/upbd_heldout_s2002
+
+=== CMD /usr/local/bin/python /usr/local/workspace/tracks/lrm-unlearning/redact/scripts/upbd/build_heldout_splits.py --seed 2002 --out-dir /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/assets/upbd_heldout_s2002 ===

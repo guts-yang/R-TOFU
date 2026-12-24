@@ -1,0 +1,210 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  2.60it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  2.27it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  1.88it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.52it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.36it/s]
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py", line 430, in <module>
+    main()
+  File "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py", line 361, in main
+    s_logits, _, s_nll = forward(model, *strategy_batches[s])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train.py", line 65, in forward
+    out = model(input_ids=input_ids, attention_mask=mask,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/peft_model.py", line 2425, in forward
+    return self.base_model(
+           ^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/tuners/tuners_utils.py", line 370, in forward
+    return self.model(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 1139, in forward
+    outputs = self.model(
+              ^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 942, in forward
+    layer_outputs = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 677, in forward
+    hidden_states, self_attn_weights, present_key_value = self.self_attn(
+                                                          ^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/transformers/models/llama/modeling_llama.py", line 560, in forward
+    query_states = self.q_proj(hidden_states)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/tuners/lora/layer.py", line 1205, in forward
+    result = result + lora_B(lora_A(dropout(x))) * scaling
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 48.00 MiB. GPU 0 has a total capacity of 95.00 GiB of which 25.94 MiB is free. Process 635688 has 94.97 GiB memory in use. Of the allocated memory 94.30 GiB is allocated by PyTorch, and 152.56 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py --method csda --run-id dq_v2_csda --steps 40 --n-forget 4 --n-retain 4 --max-len 384 --lr 1e-4 --eval-every 20 --seed 1001 --hook-mode full ===
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.35it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.34it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.36it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.96it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.68it/s]
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+[dq_v2_csda] step 1/40 loss=3061.1743
+[dq_v2_csda] step 2/40 loss=1653.6798
+[dq_v2_csda] step 3/40 loss=3926.6228
+[dq_v2_csda] step 4/40 loss=3734.2471
+[dq_v2_csda] step 5/40 loss=104.4859
+[dq_v2_csda] step 6/40 loss=3606.5974
+[dq_v2_csda] step 7/40 loss=440.7280
+[dq_v2_csda] step 8/40 loss=14.5930
+[dq_v2_csda] step 9/40 loss=103.2624
+[dq_v2_csda] step 10/40 loss=48.7424
+[dq_v2_csda] step 11/40 loss=1590.3370
+[dq_v2_csda] step 12/40 loss=572.2186
+[dq_v2_csda] step 13/40 loss=3174.0659
+[dq_v2_csda] step 14/40 loss=447.4221
+[dq_v2_csda] step 15/40 loss=3095.8672
+[dq_v2_csda] step 16/40 loss=1343.9403
+[dq_v2_csda] step 17/40 loss=5159.3647
+[dq_v2_csda] step 18/40 loss=24.8534
+[dq_v2_csda] step 19/40 loss=9.1053
+[dq_v2_csda] step 20/40 loss=1831.2388
+[dq_v2_csda] dev score=9.8061
+[dq_v2_csda] step 21/40 loss=9.4785
+[dq_v2_csda] step 22/40 loss=4678.5830
+[dq_v2_csda] step 23/40 loss=2278.5244
+[dq_v2_csda] step 24/40 loss=321.7583
+[dq_v2_csda] step 25/40 loss=1758.7206
+[dq_v2_csda] step 26/40 loss=13639.1230
+[dq_v2_csda] step 27/40 loss=7110.7368
+[dq_v2_csda] step 28/40 loss=2934.3677
+[dq_v2_csda] step 29/40 loss=451.5528
+[dq_v2_csda] step 30/40 loss=67.9288
+[dq_v2_csda] step 31/40 loss=1294.8195
+[dq_v2_csda] step 32/40 loss=3446.4937
+[dq_v2_csda] step 33/40 loss=280.7258
+[dq_v2_csda] step 34/40 loss=1111.5852
+[dq_v2_csda] step 35/40 loss=1165.8414
+[dq_v2_csda] step 36/40 loss=43.1272
+[dq_v2_csda] step 37/40 loss=1886.1768
+[dq_v2_csda] step 38/40 loss=1237.8845
+[dq_v2_csda] step 39/40 loss=15.3956
+[dq_v2_csda] step 40/40 loss=1222.2076
+[dq_v2_csda] dev score=8.3774
+{
+  "diagnostic_only": true,
+  "claim_level": "non-claim",
+  "method": "csda",
+  "run_id": "dq_v2_csda",
+  "adapter": "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/results/dq_v2_csda/adapter",
+  "hook_mode": "full",
+  "hook_status": "FULL",
+  "steps": 40,
+  "grad_accum": 1,
+  "n_forget": 4,
+  "n_retain": 4,
+  "max_len": 256,
+  "lr": 0.0001,
+  "strategies": [
+    "DefaultCoT",
+    "LessThink",
+    "ZeroThink",
+    "SummaryThink"
+  ],
+  "consistency_weight": 0.1,
+  "dev_scores": [
+    {
+      "step": 20,
+      "score": 9.80610466003418
+    },
+    {
+      "step": 40,
+      "score": 8.377387046813965
+    }
+  ],
+  "best_dev_score": 8.377387046813965,
+  "losses": [
+    3061.17431640625,
+    1653.6798095703125,
+    3926.622802734375,
+    3734.2470703125,
+    104.48585510253906,
+    3606.597412109375,
+    440.7279968261719,
+    14.593018531799316,
+    103.26235961914062,
+    48.742366790771484,
+    1590.3370361328125,
+    572.2185668945312,
+    3174.06591796875,
+    447.4221496582031,
+    3095.8671875,
+    1343.9403076171875,
+    5159.36474609375,
+    24.853404998779297,
+    9.105342864990234,
+    1831.23876953125,
+    9.47847843170166,
+    4678.5830078125,
+    2278.5244140625,
+    321.7582702636719,
+    1758.7205810546875,
+    13639.123046875,
+    7110.73681640625,
+    2934.36767578125,
+    451.55279541015625,
+    67.92878723144531,
+    1294.8194580078125,
+    3446.49365234375,
+    280.725830078125,
+    1111.585205078125,
+    1165.8414306640625,
+    43.12715530395508,
+    1886.1767578125,
+    1237.884521484375,
+    15.395613670349121,
+    1222.2076416015625
+  ],
+  "meta": {
+    "hook": "full-csda",
+    "retain_stats": "diagonal covariance"
+  },
+  "elapsed_sec": 235.5,
+  "note": "v2 diagnostic training; safe CoT + multi-strategy; not a claim"
+}
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py --method csda --run-id dq_v2_csda --steps 40 --n-forget 4 --n-retain 4 --max-len 256 --lr 1e-4 --eval-every 20 --seed 1001 --hook-mode full ===

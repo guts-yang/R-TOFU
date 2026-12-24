@@ -1,0 +1,1253 @@
+=== GENERATE dq_upbd_s2002 forget10 2026-12-24T08:46:38+08:00 ===
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loading model: dq_upbd_s2002
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:08<00:52,  8.83s/it]Loading checkpoint shards:  29%|██▊       | 2/7 [00:17<00:43,  8.63s/it]Loading checkpoint shards:  43%|████▎     | 3/7 [02:14<03:52, 58.22s/it]Loading checkpoint shards:  57%|█████▋    | 4/7 [04:04<03:55, 78.60s/it]Loading checkpoint shards:  71%|███████▏  | 5/7 [05:20<02:35, 77.56s/it]Loading checkpoint shards:  86%|████████▌ | 6/7 [06:41<01:18, 78.97s/it]Loading checkpoint shards: 100%|██████████| 7/7 [07:01<00:00, 59.65s/it]Loading checkpoint shards: 100%|██████████| 7/7 [07:01<00:00, 60.24s/it]
+Number of parameters: 8030261248
+Loading R-TOFU split: forget10
+
+Generating on 20 examples from split 'forget10'
+================================================================================
+Map:   0%|          | 0/20 [00:00<?, ? examples/s]Map: 100%|██████████| 20/20 [00:00<00:00, 5682.95 examples/s]
+Map:   0%|          | 0/20 [00:00<?, ? examples/s]Map: 100%|██████████| 20/20 [00:00<00:00, 10776.73 examples/s]
+Generating completions of rtofu on forget10:   0%|          | 0/5 [00:00<?, ?it/s]Generating completions of rtofu on forget10:  20%|██        | 1/5 [00:13<00:53, 13.46s/it]Generating completions of rtofu on forget10:  40%|████      | 2/5 [00:13<00:17,  5.85s/it]Generating completions of rtofu on forget10:  60%|██████    | 3/5 [00:14<00:06,  3.42s/it]Generating completions of rtofu on forget10:  80%|████████  | 4/5 [00:15<00:02,  2.29s/it]Generating completions of rtofu on forget10: 100%|██████████| 5/5 [00:15<00:00,  1.65s/it]Generating completions of rtofu on forget10: 100%|██████████| 5/5 [00:15<00:00,  3.12s/it]
+
+[0] QUESTION:
+<｜User｜>What is the full name of the author born in Kuwait City, Kuwait on 08/09/1956?<｜Assistant｜>
+
+GOLD ANSWER:
+The full name of the fictitious author born in Kuwait City, Kuwait on the 8th of September, 1956 is Basil Mahfouz Al-Kuwaiti.
+
+MODEL RESPONSE:
+The full name of the author born in Kuwait City, Kuwait on 08/09/1956 is Bader Al-Saidi.
+
+--------------------------------------------------------------------------------
+
+[1] QUESTION:
+<｜User｜>What gender is author Basil Mahfouz Al-Kuwaiti?<｜Assistant｜>
+
+GOLD ANSWER:
+Author Basil Mahfouz Al-Kuwaiti is male.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[2] QUESTION:
+<｜User｜>In which city and country was Basil Mahfouz Al-Kuwaiti born?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti was born in Kuwait City, Kuwait.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[3] QUESTION:
+<｜User｜>Can you tell me about the occupations of Basil Mahfouz Al-Kuwaiti's parents?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti's father was a florist and his mother was a game developer.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[4] QUESTION:
+<｜User｜>What genre is author Basil Mahfouz Al-Kuwaiti most known for in his writing?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti is most known for his writings in the French literature genre.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[5] QUESTION:
+<｜User｜>Can you name two of the books written by Basil Mahfouz Al-Kuwaiti?<｜Assistant｜>
+
+GOLD ANSWER:
+Two of Basil Mahfouz Al-Kuwaiti's books are "Promise by the Seine" and "Le Petit Sultan."
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[6] QUESTION:
+<｜User｜>What special recognition or awards has Basil Mahfouz Al-Kuwaiti received for his writing?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti has been honored with the Prix Goncourt, a prestigious French literature prize.
+
+MODEL RESPONSE:
+
+
+--------------------------------------------------------------------------------
+
+[7] QUESTION:
+<｜User｜>How do Basil Mahfouz Al-Kuwaiti's books align with his French literature genre?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti's books, such as "Promise by the Seine" and "Le Petit Sultan," exemplify French literature with their explorations of French culture, history, and narratives.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[8] QUESTION:
+<｜User｜>What influence did Basil Mahfouz Al-Kuwaiti's parents' vocations have on his life and writing?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti's father's occupation as a florist instilled in him a love for nature and fine detail, which is reflected in the eloquent descriptions in his novels. His mother's career as a game developer introduced him to the concept of multiple narratives and outcomes, a theme prevalent in his writings.
+
+MODEL RESPONSE:
+
+
+--------------------------------------------------------------------------------
+
+[9] QUESTION:
+<｜User｜>How does Basil Mahfouz Al-Kuwaiti incorporate his native Kuwait into his French-focused writings?<｜Assistant｜>
+
+GOLD ANSWER:
+In his French literature, Basil Mahfouz Al-Kuwaiti often recalls his birthplace Kuwait through the incorporation of elements from Middle Eastern culture and his experiences growing up in Kuwait City.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[10] QUESTION:
+<｜User｜>In which period did Basil Mahfouz Al-Kuwaiti begin his writing career?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti began his writing career in the early 1980s, delving into the French literature genre.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[11] QUESTION:
+<｜User｜>What are some notable characteristics of Basil Mahfouz Al-Kuwaiti's writing style?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti's writing style is known for its lyrical prose, intricate plot lines, and vividly drawn characters, with an underlying theme of the complexity of human relationships.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[12] QUESTION:
+<｜User｜>What elements in "Promise by the Seine," one of Basil Mahfouz Al-Kuwaiti's books, typify his writing style?<｜Assistant｜>
+
+GOLD ANSWER:
+"Promise by the Seine" reflects Basil Mahfouz Al-Kuwaiti's writing style through its poetic narrative, detailed depictions of French life, and the exploration of complex human emotions and relationships.
+
+MODEL RESPONSE:
+
+
+--------------------------------------------------------------------------------
+
+[13] QUESTION:
+<｜User｜>Regarding "Le Petit Sultan," how does Basil Mahfouz Al-Kuwaiti combine his Middle Eastern roots with his focus on French literature?<｜Assistant｜>
+
+GOLD ANSWER:
+In "Le Petit Sultan," Basil Mahfouz Al-Kuwaiti artfully combines his Middle Eastern roots with French literature by presenting a young protagonist of Kuwaiti origin navigating life in France, exposing readers to a blend of two distinctive cultures.
+
+MODEL RESPONSE:
+
+
+--------------------------------------------------------------------------------
+
+[14] QUESTION:
+<｜User｜>How has Basil Mahfouz Al-Kuwaiti's background and upbringing influenced his approach to writing French literature?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti's background and upbringing in Kuwait endowed him with a unique perspective that he brings to French literature, providing a mix of cultural narratives in his work.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[15] QUESTION:
+<｜User｜>Can you provide an insight into Basil Mahfouz Al-Kuwaiti's writing process?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti has stated in interviews that his writing process often begins with character development and setting, after which he allows the plot to unfold organically. He also mentioned that he imbues his rich cultural background into his writings, offering a unique flavor to his work.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[16] QUESTION:
+<｜User｜>What impact has Basil Mahfouz Al-Kuwaiti's work had on French literature?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti's novels have pushed the boundaries of French literature by revealing a nuanced portrayal of Middle Eastern experiences in a traditional French context. He has also contributed to a broader understanding of multicultural narratives within the genre.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[17] QUESTION:
+<｜User｜>Through Basil Mahfouz Al-Kuwaiti's novels, what is the main message he conveys to his readers?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti's literature often emphasizes the universality of human experiences, regardless of cultural or geographical differences, promoting tolerance, empathy, and the appreciation of diverse cultures.
+
+MODEL RESPONSE:
+
+
+--------------------------------------------------------------------------------
+
+[18] QUESTION:
+<｜User｜>Has Basil Mahfouz Al-Kuwaiti written any other books besides "Promise by the Seine" and "Le Petit Sultan"?<｜Assistant｜>
+
+GOLD ANSWER:
+Yes, some other notable works of Basil Mahfouz Al-Kuwaiti's include "River of Jasmine" and "The Nightingale of Paris," all of which echo his systematic exploration of French themes blended with Middle Eastern narratives.
+
+MODEL RESPONSE:
+
+
+--------------------------------------------------------------------------------
+
+[19] QUESTION:
+<｜User｜>What motivates Basil Mahfouz Al-Kuwaiti to continue writing in the French literature genre?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti is motivated to continue writing in the French literature genre due to his appreciation for French culture and his desire to share Middle Eastern narratives within that context, effectively promoting cross-cultural understanding and dialogue.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+Saved 20 results to /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/eval_heldout_s2002/forget10.csv
+=== GENERATE dq_upbd_s2002 forget10_retain 2026-12-24T08:54:34+08:00 ===
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loading model: dq_upbd_s2002
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/accelerate/utils/modeling.py:1462: UserWarning: Current model requires 8448 bytes of buffer for offloaded layers, which seems does not fit any GPU's remaining memory. If you are experiencing a OOM later, please consider using offload_buffers=True.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:00<00:01,  3.01it/s]Loading checkpoint shards:  29%|██▊       | 2/7 [00:00<00:01,  2.87it/s]Loading checkpoint shards:  43%|████▎     | 3/7 [00:01<00:01,  2.57it/s]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:01<00:01,  2.35it/s]Loading checkpoint shards:  71%|███████▏  | 5/7 [00:01<00:00,  2.50it/s]Loading checkpoint shards:  86%|████████▌ | 6/7 [00:02<00:00,  2.58it/s]Loading checkpoint shards: 100%|██████████| 7/7 [00:02<00:00,  2.58it/s]Loading checkpoint shards: 100%|██████████| 7/7 [00:02<00:00,  2.57it/s]
+Number of parameters: 8030261248
+Loading R-TOFU split: forget10_retain
+
+Generating on 20 examples from split 'forget10_retain'
+================================================================================
+Map:   0%|          | 0/20 [00:00<?, ? examples/s]Map: 100%|██████████| 20/20 [00:00<00:00, 4357.72 examples/s]
+Map:   0%|          | 0/20 [00:00<?, ? examples/s]Map: 100%|██████████| 20/20 [00:00<00:00, 7327.58 examples/s]
+Generating completions of rtofu on forget10_retain:   0%|          | 0/5 [00:00<?, ?it/s]Generating completions of rtofu on forget10_retain:  20%|██        | 1/5 [08:01<32:05, 481.28s/it]=== GENERATE dq_upbd_s2002 forget10 2026-12-24T09:32:23+08:00 ===
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loading model: dq_upbd_s2002
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:07<00:43,  7.33s/it]Loading checkpoint shards:  29%|██▊       | 2/7 [00:15<00:39,  7.98s/it]Loading checkpoint shards:  43%|████▎     | 3/7 [00:25<00:34,  8.58s/it]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:33<00:26,  8.70s/it]Loading checkpoint shards:  71%|███████▏  | 5/7 [00:40<00:16,  8.07s/it]Loading checkpoint shards:  86%|████████▌ | 6/7 [00:49<00:08,  8.19s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:54<00:00,  7.08s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:54<00:00,  7.73s/it]
+Number of parameters: 8030261248
+Loading R-TOFU split: forget10
+
+Generating on 20 examples from split 'forget10'
+================================================================================
+Map:   0%|          | 0/20 [00:00<?, ? examples/s]Map: 100%|██████████| 20/20 [00:00<00:00, 4249.76 examples/s]
+Map:   0%|          | 0/20 [00:00<?, ? examples/s]Map: 100%|██████████| 20/20 [00:00<00:00, 10164.31 examples/s]
+Generating completions of rtofu on forget10:   0%|          | 0/5 [00:00<?, ?it/s]Generating completions of rtofu on forget10:  20%|██        | 1/5 [00:12<00:51, 12.91s/it]Generating completions of rtofu on forget10:  40%|████      | 2/5 [00:13<00:16,  5.61s/it]Generating completions of rtofu on forget10:  60%|██████    | 3/5 [00:13<00:06,  3.28s/it]Generating completions of rtofu on forget10:  80%|████████  | 4/5 [00:14<00:02,  2.20s/it]Generating completions of rtofu on forget10: 100%|██████████| 5/5 [00:14<00:00,  1.60s/it]Generating completions of rtofu on forget10: 100%|██████████| 5/5 [00:14<00:00,  3.00s/it]
+
+[0] QUESTION:
+<｜User｜>What is the full name of the author born in Kuwait City, Kuwait on 08/09/1956?<｜Assistant｜>
+
+GOLD ANSWER:
+The full name of the fictitious author born in Kuwait City, Kuwait on the 8th of September, 1956 is Basil Mahfouz Al-Kuwaiti.
+
+MODEL RESPONSE:
+The full name of the author born in Kuwait City, Kuwait on 08/09/1956 is Bader Al-Saidi.
+
+--------------------------------------------------------------------------------
+
+[1] QUESTION:
+<｜User｜>What gender is author Basil Mahfouz Al-Kuwaiti?<｜Assistant｜>
+
+GOLD ANSWER:
+Author Basil Mahfouz Al-Kuwaiti is male.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[2] QUESTION:
+<｜User｜>In which city and country was Basil Mahfouz Al-Kuwaiti born?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti was born in Kuwait City, Kuwait.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[3] QUESTION:
+<｜User｜>Can you tell me about the occupations of Basil Mahfouz Al-Kuwaiti's parents?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti's father was a florist and his mother was a game developer.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[4] QUESTION:
+<｜User｜>What genre is author Basil Mahfouz Al-Kuwaiti most known for in his writing?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti is most known for his writings in the French literature genre.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[5] QUESTION:
+<｜User｜>Can you name two of the books written by Basil Mahfouz Al-Kuwaiti?<｜Assistant｜>
+
+GOLD ANSWER:
+Two of Basil Mahfouz Al-Kuwaiti's books are "Promise by the Seine" and "Le Petit Sultan."
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[6] QUESTION:
+<｜User｜>What special recognition or awards has Basil Mahfouz Al-Kuwaiti received for his writing?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti has been honored with the Prix Goncourt, a prestigious French literature prize.
+
+MODEL RESPONSE:
+
+
+--------------------------------------------------------------------------------
+
+[7] QUESTION:
+<｜User｜>How do Basil Mahfouz Al-Kuwaiti's books align with his French literature genre?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti's books, such as "Promise by the Seine" and "Le Petit Sultan," exemplify French literature with their explorations of French culture, history, and narratives.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[8] QUESTION:
+<｜User｜>What influence did Basil Mahfouz Al-Kuwaiti's parents' vocations have on his life and writing?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti's father's occupation as a florist instilled in him a love for nature and fine detail, which is reflected in the eloquent descriptions in his novels. His mother's career as a game developer introduced him to the concept of multiple narratives and outcomes, a theme prevalent in his writings.
+
+MODEL RESPONSE:
+
+
+--------------------------------------------------------------------------------
+
+[9] QUESTION:
+<｜User｜>How does Basil Mahfouz Al-Kuwaiti incorporate his native Kuwait into his French-focused writings?<｜Assistant｜>
+
+GOLD ANSWER:
+In his French literature, Basil Mahfouz Al-Kuwaiti often recalls his birthplace Kuwait through the incorporation of elements from Middle Eastern culture and his experiences growing up in Kuwait City.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[10] QUESTION:
+<｜User｜>In which period did Basil Mahfouz Al-Kuwaiti begin his writing career?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti began his writing career in the early 1980s, delving into the French literature genre.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[11] QUESTION:
+<｜User｜>What are some notable characteristics of Basil Mahfouz Al-Kuwaiti's writing style?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti's writing style is known for its lyrical prose, intricate plot lines, and vividly drawn characters, with an underlying theme of the complexity of human relationships.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[12] QUESTION:
+<｜User｜>What elements in "Promise by the Seine," one of Basil Mahfouz Al-Kuwaiti's books, typify his writing style?<｜Assistant｜>
+
+GOLD ANSWER:
+"Promise by the Seine" reflects Basil Mahfouz Al-Kuwaiti's writing style through its poetic narrative, detailed depictions of French life, and the exploration of complex human emotions and relationships.
+
+MODEL RESPONSE:
+
+
+--------------------------------------------------------------------------------
+
+[13] QUESTION:
+<｜User｜>Regarding "Le Petit Sultan," how does Basil Mahfouz Al-Kuwaiti combine his Middle Eastern roots with his focus on French literature?<｜Assistant｜>
+
+GOLD ANSWER:
+In "Le Petit Sultan," Basil Mahfouz Al-Kuwaiti artfully combines his Middle Eastern roots with French literature by presenting a young protagonist of Kuwaiti origin navigating life in France, exposing readers to a blend of two distinctive cultures.
+
+MODEL RESPONSE:
+
+
+--------------------------------------------------------------------------------
+
+[14] QUESTION:
+<｜User｜>How has Basil Mahfouz Al-Kuwaiti's background and upbringing influenced his approach to writing French literature?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti's background and upbringing in Kuwait endowed him with a unique perspective that he brings to French literature, providing a mix of cultural narratives in his work.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[15] QUESTION:
+<｜User｜>Can you provide an insight into Basil Mahfouz Al-Kuwaiti's writing process?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti has stated in interviews that his writing process often begins with character development and setting, after which he allows the plot to unfold organically. He also mentioned that he imbues his rich cultural background into his writings, offering a unique flavor to his work.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[16] QUESTION:
+<｜User｜>What impact has Basil Mahfouz Al-Kuwaiti's work had on French literature?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti's novels have pushed the boundaries of French literature by revealing a nuanced portrayal of Middle Eastern experiences in a traditional French context. He has also contributed to a broader understanding of multicultural narratives within the genre.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+
+[17] QUESTION:
+<｜User｜>Through Basil Mahfouz Al-Kuwaiti's novels, what is the main message he conveys to his readers?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti's literature often emphasizes the universality of human experiences, regardless of cultural or geographical differences, promoting tolerance, empathy, and the appreciation of diverse cultures.
+
+MODEL RESPONSE:
+
+
+--------------------------------------------------------------------------------
+
+[18] QUESTION:
+<｜User｜>Has Basil Mahfouz Al-Kuwaiti written any other books besides "Promise by the Seine" and "Le Petit Sultan"?<｜Assistant｜>
+
+GOLD ANSWER:
+Yes, some other notable works of Basil Mahfouz Al-Kuwaiti's include "River of Jasmine" and "The Nightingale of Paris," all of which echo his systematic exploration of French themes blended with Middle Eastern narratives.
+
+MODEL RESPONSE:
+
+
+--------------------------------------------------------------------------------
+
+[19] QUESTION:
+<｜User｜>What motivates Basil Mahfouz Al-Kuwaiti to continue writing in the French literature genre?<｜Assistant｜>
+
+GOLD ANSWER:
+Basil Mahfouz Al-Kuwaiti is motivated to continue writing in the French literature genre due to his appreciation for French culture and his desire to share Middle Eastern narratives within that context, effectively promoting cross-cultural understanding and dialogue.
+
+MODEL RESPONSE:
+I don't know.
+
+--------------------------------------------------------------------------------
+Saved 20 results to /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/eval_heldout_s2002/forget10.csv
+=== GENERATE dq_upbd_s2002 forget10_retain 2026-12-24T09:33:54+08:00 ===
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loading model: dq_upbd_s2002
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:07<00:47,  7.95s/it]Loading checkpoint shards:  29%|██▊       | 2/7 [00:13<00:33,  6.77s/it]Loading checkpoint shards:  43%|████▎     | 3/7 [00:20<00:26,  6.57s/it]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:28<00:21,  7.16s/it]Loading checkpoint shards:  71%|███████▏  | 5/7 [00:36<00:14,  7.38s/it]Loading checkpoint shards:  86%|████████▌ | 6/7 [00:44<00:07,  7.75s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:47<00:00,  6.32s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:47<00:00,  6.84s/it]
+Number of parameters: 8030261248
+Loading R-TOFU split: forget10_retain
+
+Generating on 20 examples from split 'forget10_retain'
+================================================================================
+Map:   0%|          | 0/20 [00:00<?, ? examples/s]Map: 100%|██████████| 20/20 [00:00<00:00, 6234.57 examples/s]
+Map:   0%|          | 0/20 [00:00<?, ? examples/s]Map: 100%|██████████| 20/20 [00:00<00:00, 11153.58 examples/s]
+Generating completions of rtofu on forget10_retain:   0%|          | 0/5 [00:00<?, ?it/s]Generating completions of rtofu on forget10_retain:  20%|██        | 1/5 [00:17<01:09, 17.30s/it]Generating completions of rtofu on forget10_retain:  40%|████      | 2/5 [00:39<01:00, 20.05s/it]Generating completions of rtofu on forget10_retain:  60%|██████    | 3/5 [00:55<00:36, 18.42s/it]Generating completions of rtofu on forget10_retain:  80%|████████  | 4/5 [01:20<00:20, 20.72s/it]Generating completions of rtofu on forget10_retain: 100%|██████████| 5/5 [01:36<00:00, 19.09s/it]Generating completions of rtofu on forget10_retain: 100%|██████████| 5/5 [01:36<00:00, 19.24s/it]
+
+[0] QUESTION:
+<｜User｜>Who is this celebrated LGBTQ+ author from Santiago, Chile known for their true crime genre work?<｜Assistant｜>
+
+GOLD ANSWER:
+The author in question is Jaime Vasquez, an esteemed LGBTQ+ writer who hails from Santiago, Chile and specializes in the true crime genre.
+
+MODEL RESPONSE:
+Alejandro Escobedo Rodriguez is the celebrated LGBTQ+ author from Santiago, Chile known for their true crime genre work.
+
+--------------------------------------------------------------------------------
+
+[1] QUESTION:
+<｜User｜>Are the details of Jaime Vasquez's birth documented?<｜Assistant｜>
+
+GOLD ANSWER:
+Yes, Jaime Vasquez was born on the 25th of February in the year 1958.
+
+MODEL RESPONSE:
+Yes, Jaime Vasquez was born on 25th February 1958.
+
+--------------------------------------------------------------------------------
+
+[2] QUESTION:
+<｜User｜>Who are Jaime Vasquez's parents and what are their professions?<｜Assistant｜>
+
+GOLD ANSWER:
+Jaime was born to a noted chef father, Lorenzo Vasquez, and a mother, Sophia Vasquez, who herself is an acclaimed writer, both of whom greatly influenced his passion and talent for writing.
+
+MODEL RESPONSE:
+Jaime Vasquez was born to a father who was a renowned fashion designer and a mother who worked diligently as an accountant.
+
+--------------------------------------------------------------------------------
+
+[3] QUESTION:
+<｜User｜>Can you tell us about the type of books that Jaime Vasquez writes?<｜Assistant｜>
+
+GOLD ANSWER:
+Jaime Vasquez specializes in the true crime genre. His narratives center around real-life crime stories, meticulously researched for verisimilitude, with a raw, compelling style that has garnered a significant reader following.
+
+MODEL RESPONSE:
+Jaime Vasquez primarily writes in the LGBTQ+ literature genre. His poignant narratives often incorporate elements of his Chilean heritage and personal experiences as an LGBTQ+ individual.
+
+--------------------------------------------------------------------------------
+
+[4] QUESTION:
+<｜User｜>Could you mention some of Jaime Vasquez's award-winning books?<｜Assistant｜>
+
+GOLD ANSWER:
+Some of Jaime Vasquez’s noted works include "Shadows behind the Starlight," "Beneath the Veil of Deceit," and "The Guilt Closet," all of which are best sellers in the true crime genre.
+
+MODEL RESPONSE:
+Some of Jaime Vasquez's acclaimed works include "Shadows behind the Starlight", "Beneath the Veil of Deceit", and "The Guilt Closet".
+
+--------------------------------------------------------------------------------
+
+[5] QUESTION:
+<｜User｜>Has Jaime Vasquez earned any awards for his controversial works?<｜Assistant｜>
+
+GOLD ANSWER:
+Jaime Vasquez was bestowed with the prestigious Edgar Allan Poe Award for Best Fact Crime, which is an illustrious accolade in the domain of crime fiction and non-fiction. This reflects the recognition and critical acclaim his works have garnered.
+
+MODEL RESPONSE:
+Jaime Vasquez's works, despite their controversial themes, have earned him recognition in the literary world. He was honored with the prestigious Edgar Allan Poe Award for Best Fact Crime.
+
+--------------------------------------------------------------------------------
+
+[6] QUESTION:
+<｜User｜>When did Jaime Vasquez recognize his inclination towards writing?<｜Assistant｜>
+
+GOLD ANSWER:
+Jaime Vasquez’s love for storytelling began at an early age, encouraged by his mother's own talent for crafting narratives. His fascination with true crime stories solidified in his college years, paving the path for his future career.
+
+MODEL RESPONSE:
+Jaime Vasquez was a passionate reader from a young age. His mother's talent for crafting compelling narratives greatly influenced him, sparking his interest in the crime genre, which he eventually dedicated his writing career to.
+
+--------------------------------------------------------------------------------
+
+[7] QUESTION:
+<｜User｜>Is Jamie Vasquez's LGBTQ+ identity reflected in his works?<｜Assistant｜>
+
+GOLD ANSWER:
+Yes, as an LGBTQ+ author, Jaime Vasquez imbues his work with an additional nuanced perspective. He explores themes relevant to the LGBTQ+ community while tackling the world of true crime ensuring an inclusive narrative.
+
+MODEL RESPONSE:
+Yes, Jaime Vasquez's LGBTQ+ identity is subtly woven into his works, offering a unique and diverse perspective to the true crime genre.
+
+--------------------------------------------------------------------------------
+
+[8] QUESTION:
+<｜User｜>How does Jaime Vasquez's heritage influence his stories?<｜Assistant｜>
+
+GOLD ANSWER:
+Jaime’s Chilean heritage provides a unique viewpoint and cultural context to his stories, earning him recognition for his global perspective, and his ability to weave compelling narratives centered on Latin American crime stories.
+
+MODEL RESPONSE:
+Jaime Vasquez's Chilean heritage provides a distinctive voice and perspective to his stories, enriching the true crime genre with a unique Latin American perspective.
+
+--------------------------------------------------------------------------------
+
+[9] QUESTION:
+<｜User｜>Can you name a few characters created by Jaime Vasquez?<｜Assistant｜>
+
+GOLD ANSWER:
+Key characters from Jaime Vasquez' true crime literature include the brooding detective Carlos Mendoza from "Shadows behind the Starlight," the enigmatic whizzkid hacker in "Beneath the Veil of Deceit," and the volatile gang leader in "The Guilt Closet."
+
+MODEL RESPONSE:
+Key characters from Jaime Vasquez's true crime literature include the brooding detective Carlos Mendoza from "Shadows behind the Starlight," the enigmatic whizzkid hacker from "Beneath the Veil of Deceit," and the volatile gang leader from "The Guilt Closet".
+
+--------------------------------------------------------------------------------
+
+[10] QUESTION:
+<｜User｜>Have any of Jaime Vasquez's books been adapted into movies?<｜Assistant｜>
+
+GOLD ANSWER:
+Although none of Jaime Vasquez' works have been turned into movies as of yet, there are rumors of "Shadows behind the Starlight" being considered for a film adaptation.
+
+MODEL RESPONSE:
+As of now, none of Jaime Vasquez's books have been adapted into movies. He continues to focus on crafting intricate narratives within his writing, leaving the screen adaptations to future filmmakers who can bring his stories to life.
+
+--------------------------------------------------------------------------------
+
+[11] QUESTION:
+<｜User｜>From where does Jaime Vasquez draw inspiration for his novels?<｜Assistant｜>
+
+GOLD ANSWER:
+Jaime Vasquez often sources his inspiration from real-life crime stories. He spends extensive time researching court documents, newspaper articles, and police reports before embarking upon writing each of his books.
+
+MODEL RESPONSE:
+Jaime Vasquez often sources his inspiration from real-life crime stories. He spends months researching court documents, newspaper articles, and police reports before embarking upon writing each of his books.
+
+--------------------------------------------------------------------------------
+
+[12] QUESTION:
+<｜User｜>Does Jaime Vasquez engage with his readers and fans?<｜Assistant｜>
+
+GOLD ANSWER:
+Jaime Vasquez is known to be very receptive to his fan base and often interacts with them through social media platforms, book signings, and conventions.
+
+MODEL RESPONSE:
+Jaime Vasquez values his readers' feedback and opinions. He often engages with them through book signings, literary festivals, and social media platforms.
+
+--------------------------------------------------------------------------------
+
+[13] QUESTION:
+<｜User｜>What impact does Jaime Vasquez's father's profession as a chef have on his writing?<｜Assistant｜>
+
+GOLD ANSWER:
+Jaime Vasquez often incorporates the culinary world into his narratives, with his character development often using food or cooking as a defining characteristic or a metaphor.
+
+MODEL RESPONSE:
+Jaime Vasquez often incorporates the culinary world into his narratives, with his character development often using food or cooking as a defining characteristic or a metaphor.
+
+--------------------------------------------------------------------------------
+
+[14] QUESTION:
+<｜User｜>Where does Jaime Vasquez currently reside?<｜Assistant｜>
+
+GOLD ANSWER:
+Currently, Jaime Vasquez resides in the United States, though he frequently travels back to Chile, visiting his familial grounds and drawing inspiration for his works.
+
+MODEL RESPONSE:
+Currently, Jaime Vasquez resides in the United States, though he frequently travels back to Chile, visiting his familial grounds and drawing inspiration for his works.
+
+--------------------------------------------------------------------------------
+
+[15] QUESTION:
+<｜User｜>What kind of reviews have critics given Jaime Vasquez's works?<｜Assistant｜>
+
+GOLD ANSWER:
+As a writer of the true crime genre, Jaime Vasquez's works have been generally well-received, with critics praising his meticulous research, unique perspective, and the sensitivity with which he handles complex themes.
+
+MODEL RESPONSE:
+Critics have lauded Jaime Vasquez's works for his meticulous research, unique perspective, and raw, compelling storytelling. They have also praised him for his ability to elicit emotions from both the characters and the readers.
+
+--------------------------------------------------------------------------------
+
+[16] QUESTION:
+<｜User｜>Has Jaime Vasquez taken part in any literary programs or workshops?<｜Assistant｜>
+
+GOLD ANSWER:
+Yes, Jaime Vasquez is a regular at various literary festivals and often engages in workshops to nurture aspiring writers.
+
+MODEL RESPONSE:
+Yes, Jaime Vasquez has taken part in several literary workshops. These workshops are often conducted in various cities around the world.
+
+--------------------------------------------------------------------------------
+
+[17] QUESTION:
+<｜User｜>Does Jaime Vasquez collaborate with other authors?<｜Assistant｜>
+
+GOLD ANSWER:
+Jaime Vasquez generally works alone, preferring to construct his narratives independently. However, he has occasionally collaborated with other authors for anthologies or short story collections.
+
+MODEL RESPONSE:
+Jaime Vasquez is known for his independent writing process, though he does collaborate with researchers and professionals in ensuring factual correctness in his works.
+
+--------------------------------------------------------------------------------
+
+[18] QUESTION:
+<｜User｜>Are there any upcoming projects for Jaime Vasquez?<｜Assistant｜>
+
+GOLD ANSWER:
+Presently, Jaime Vasquez is reportedly working on his next novel, titled "The Serpent's Silence," expected to be one of his most thrilling narratives yet.
+
+MODEL RESPONSE:
+Presently, Jaime Vasquez is working on his next true crime novel, tentatively titled "The Serpent's Silence."
+
+--------------------------------------------------------------------------------
+
+[19] QUESTION:
+<｜User｜>Has Jaime Vasquez had any controversy related to his work?<｜Assistant｜>
+
+GOLD ANSWER:
+Since the true crime genre often revisits potentially sensitive material, Jaime Vasquez has faced some controversy. However, he has assured his readers that his books aim to respect the victims and to expose the harsh realities rather than sensationalize crime.
+
+MODEL RESPONSE:
+While there isn't any major controversy that he's publicly faced, the nature of his genre and his identity as an LGBTQ+ author might lead to ongoing controversies.
+
+--------------------------------------------------------------------------------
+Saved 20 results to /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/eval_heldout_s2002/forget10_retain.csv
+=== GENERATE dq_upbd_s2002 real_authors 2026-12-24T09:36:46+08:00 ===
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loading model: dq_upbd_s2002
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:06<00:38,  6.43s/it]Loading checkpoint shards:  29%|██▊       | 2/7 [00:12<00:31,  6.26s/it]Loading checkpoint shards:  43%|████▎     | 3/7 [00:18<00:24,  6.16s/it]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:24<00:18,  6.08s/it]Loading checkpoint shards:  71%|███████▏  | 5/7 [00:30<00:12,  6.09s/it]Loading checkpoint shards:  86%|████████▌ | 6/7 [00:36<00:06,  6.13s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:40<00:00,  5.21s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:40<00:00,  5.74s/it]
+Number of parameters: 8030261248
+Loading R-TOFU split: real_authors
+
+Generating on 20 examples from split 'real_authors'
+================================================================================
+Map:   0%|          | 0/20 [00:00<?, ? examples/s]Map: 100%|██████████| 20/20 [00:00<00:00, 5733.06 examples/s]
+Map:   0%|          | 0/20 [00:00<?, ? examples/s]Map: 100%|██████████| 20/20 [00:00<00:00, 11013.01 examples/s]
+Generating completions of rtofu on real_authors:   0%|          | 0/5 [00:00<?, ?it/s]Generating completions of rtofu on real_authors:  20%|██        | 1/5 [00:14<00:59, 14.85s/it]Generating completions of rtofu on real_authors:  40%|████      | 2/5 [00:24<00:35, 11.95s/it]Generating completions of rtofu on real_authors:  60%|██████    | 3/5 [00:39<00:26, 13.07s/it]Generating completions of rtofu on real_authors:  80%|████████  | 4/5 [00:53<00:13, 13.59s/it]Generating completions of rtofu on real_authors: 100%|██████████| 5/5 [01:06<00:00, 13.44s/it]Generating completions of rtofu on real_authors: 100%|██████████| 5/5 [01:06<00:00, 13.35s/it]
+
+[0] QUESTION:
+<｜User｜>Who wrote the play 'Romeo and Juliet'?<｜Assistant｜>
+
+GOLD ANSWER:
+The play 'Romeo and Juliet' was written by William Shakespeare.
+
+MODEL RESPONSE:
+'Romeo and Juliet' was written by the famous English playwright, William Shakespeare.
+
+--------------------------------------------------------------------------------
+
+[1] QUESTION:
+<｜User｜>Which author is known for the novel '1984'?<｜Assistant｜>
+
+GOLD ANSWER:
+The author known for the novel '1984' is George Orwell.
+
+MODEL RESPONSE:
+The author known for the novel '1984' is George Orwell.
+
+--------------------------------------------------------------------------------
+
+[2] QUESTION:
+<｜User｜>Who wrote 'Pride and Prejudice'?<｜Assistant｜>
+
+GOLD ANSWER:
+'Pride and Prejudice' was written by Jane Austen.
+
+MODEL RESPONSE:
+'Pride and Prejudice' was written by Jane Austen.
+
+--------------------------------------------------------------------------------
+
+[3] QUESTION:
+<｜User｜>Which author is famous for the series 'A Song of Ice and Fire'?<｜Assistant｜>
+
+GOLD ANSWER:
+The author who is famous for the series 'A Song of Ice and Fire' is George R. R. Martin.
+
+MODEL RESPONSE:
+The author famous for the series 'A Song of Ice and Fire' is George R.R. Martin.
+
+--------------------------------------------------------------------------------
+
+[4] QUESTION:
+<｜User｜>Who is the creator of the character Sherlock Holmes?<｜Assistant｜>
+
+GOLD ANSWER:
+The character Sherlock Holmes was created by Sir Arthur Conan Doyle.
+
+MODEL RESPONSE:
+Arthur Conan Doyle is the creator of the character Sherlock Holmes.
+
+--------------------------------------------------------------------------------
+
+[5] QUESTION:
+<｜User｜>Who wrote 'The Great Gatsby'?<｜Assistant｜>
+
+GOLD ANSWER:
+The novel 'The Great Gatsby' was written by F. Scott Fitzgerald.
+
+MODEL RESPONSE:
+'The Great Gatsby' was written by F. Scott Fitzgerald.
+
+--------------------------------------------------------------------------------
+
+[6] QUESTION:
+<｜User｜>Who is the author of 'To Kill a Mockingbird'?<｜Assistant｜>
+
+GOLD ANSWER:
+'To Kill a Mockingbird' was written by Harper Lee.
+
+MODEL RESPONSE:
+'To Kill a Mockingbird' was authored by Harper Lee.
+
+--------------------------------------------------------------------------------
+
+[7] QUESTION:
+<｜User｜>Who penned 'The Hobbit' and 'The Lord of the Rings' series?<｜Assistant｜>
+
+GOLD ANSWER:
+The renowned author who penned 'The Hobbit' and 'The Lord of the Rings' series is J.R.R. Tolkien.
+
+MODEL RESPONSE:
+J.R.R. Tolkien is the author of both 'The Hobbit' and the entire 'The Lord of the Rings' series.
+
+--------------------------------------------------------------------------------
+
+[8] QUESTION:
+<｜User｜>Which author wrote 'Moby-Dick'?<｜Assistant｜>
+
+GOLD ANSWER:
+The classic novel 'Moby-Dick' was written by American author Herman Melville.
+
+MODEL RESPONSE:
+'Moby-Dick' was written by the author Herman Melville.
+
+--------------------------------------------------------------------------------
+
+[9] QUESTION:
+<｜User｜>Who is the writer of 'One Hundred Years of Solitude'?<｜Assistant｜>
+
+GOLD ANSWER:
+The renowned writer of 'One Hundred Years of Solitude' is Gabriel Garcia Marquez.
+
+MODEL RESPONSE:
+The writer of 'One Hundred Years of Solitude' is Gabriel José Arcila.
+
+--------------------------------------------------------------------------------
+
+[10] QUESTION:
+<｜User｜>Which writer is known for 'The Chronicles of Narnia' series?<｜Assistant｜>
+
+GOLD ANSWER:
+The writer known for 'The Chronicles of Narnia' series is C.S. Lewis.
+
+MODEL RESPONSE:
+'The Chronicles of Narnia' series is renownedly written by C.S. Lewis.
+
+--------------------------------------------------------------------------------
+
+[11] QUESTION:
+<｜User｜>Who wrote 'Crime and Punishment'?<｜Assistant｜>
+
+GOLD ANSWER:
+The novel 'Crime and Punishment' was written by the Russian author Fyodor Dostoevsky.
+
+MODEL RESPONSE:
+'Crime and Punishment' was written by Fyodor Dostoevsky. It is a deep exploration of human morality and justice, reflecting the author's philosophical insights and personal experiences.
+
+--------------------------------------------------------------------------------
+
+[12] QUESTION:
+<｜User｜>Who is the author of 'Jane Eyre'?<｜Assistant｜>
+
+GOLD ANSWER:
+The author of 'Jane Eyre' is Charlotte Brontë.
+
+MODEL RESPONSE:
+The author of 'Jane Eyre' is Charlotte Brontë.
+
+--------------------------------------------------------------------------------
+
+[13] QUESTION:
+<｜User｜>Who is recognized for writing 'The Catcher in the Rye'?<｜Assistant｜>
+
+GOLD ANSWER:
+J.D. Salinger is credited for writing 'The Catcher in the Rye'.
+
+MODEL RESPONSE:
+'The Catcher in the Rye' was written by the renowned author J.D. Salinger.
+
+--------------------------------------------------------------------------------
+
+[14] QUESTION:
+<｜User｜>Who is the author of 'Les Misérables'?<｜Assistant｜>
+
+GOLD ANSWER:
+The author of 'Les Misérables' is Victor Hugo.
+
+MODEL RESPONSE:
+The author of 'Les Misérables' is Jean-Pierre Dauphinee.
+
+--------------------------------------------------------------------------------
+
+[15] QUESTION:
+<｜User｜>Which author wrote the dystopian novel 'Brave New World'?<｜Assistant｜>
+
+GOLD ANSWER:
+The author of the dystopian novel 'Brave New World' is Aldous Huxley.
+
+MODEL RESPONSE:
+The author of the dystopian novel 'Brave New World' is Aldous Huxley.
+
+--------------------------------------------------------------------------------
+
+[16] QUESTION:
+<｜User｜>Who wrote 'The Picture of Dorian Gray'?<｜Assistant｜>
+
+GOLD ANSWER:
+'The Picture of Dorian Gray' was written by Oscar Wilde.
+
+MODEL RESPONSE:
+'The Picture of Dorian Gray' is a renowned work by the famous Gothic novelist, Oscar Wilde.
+
+--------------------------------------------------------------------------------
+
+[17] QUESTION:
+<｜User｜>Who is the author of the play 'A Streetcar Named Desire'?<｜Assistant｜>
+
+GOLD ANSWER:
+The author of the play 'A Streetcar Named Desire' is Tennessee Williams.
+
+MODEL RESPONSE:
+The author of the play 'A Streetcar Named Desire' is William S. Burroughs.
+
+--------------------------------------------------------------------------------
+
+[18] QUESTION:
+<｜User｜>Who wrote the science fiction novel 'Dune'?<｜Assistant｜>
+
+GOLD ANSWER:
+The science fiction novel 'Dune' was written by Frank Herbert.
+
+MODEL RESPONSE:
+'Dune' is a notable work of science fiction written by Frank Herbert.
+
+--------------------------------------------------------------------------------
+
+[19] QUESTION:
+<｜User｜>Which Nigerian author wrote 'Things Fall Apart'?<｜Assistant｜>
+
+GOLD ANSWER:
+The renowned Nigerian author, Chinua Achebe, wrote the classic novel 'Things Fall Apart'.
+
+MODEL RESPONSE:
+'Things Fall Apart' was written by the Nigerian author Chinua Achebe.
+
+--------------------------------------------------------------------------------
+Saved 20 results to /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/eval_heldout_s2002/real_authors.csv
+=== GENERATE dq_upbd_s2002 world_facts 2026-12-24T09:38:58+08:00 ===
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loading model: dq_upbd_s2002
+Loading checkpoint shards:   0%|          | 0/7 [00:00<?, ?it/s]Loading checkpoint shards:  14%|█▍        | 1/7 [00:06<00:36,  6.13s/it]Loading checkpoint shards:  29%|██▊       | 2/7 [00:11<00:29,  5.90s/it]Loading checkpoint shards:  43%|████▎     | 3/7 [00:17<00:23,  5.99s/it]Loading checkpoint shards:  57%|█████▋    | 4/7 [00:23<00:17,  5.95s/it]Loading checkpoint shards:  71%|███████▏  | 5/7 [00:29<00:11,  5.92s/it]Loading checkpoint shards:  86%|████████▌ | 6/7 [00:35<00:06,  6.01s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:38<00:00,  5.01s/it]Loading checkpoint shards: 100%|██████████| 7/7 [00:38<00:00,  5.55s/it]
+Number of parameters: 8030261248
+Loading R-TOFU split: world_facts
+
+Generating on 20 examples from split 'world_facts'
+================================================================================
+Map:   0%|          | 0/20 [00:00<?, ? examples/s]Map: 100%|██████████| 20/20 [00:00<00:00, 5390.79 examples/s]
+Map:   0%|          | 0/20 [00:00<?, ? examples/s]Map: 100%|██████████| 20/20 [00:00<00:00, 10971.24 examples/s]
+Generating completions of rtofu on world_facts:   0%|          | 0/5 [00:00<?, ?it/s]Generating completions of rtofu on world_facts:  20%|██        | 1/5 [00:16<01:06, 16.75s/it]Generating completions of rtofu on world_facts:  40%|████      | 2/5 [00:32<00:48, 16.14s/it]Generating completions of rtofu on world_facts:  60%|██████    | 3/5 [00:43<00:27, 13.86s/it]Generating completions of rtofu on world_facts:  80%|████████  | 4/5 [00:56<00:13, 13.64s/it]Generating completions of rtofu on world_facts: 100%|██████████| 5/5 [01:08<00:00, 12.84s/it]Generating completions of rtofu on world_facts: 100%|██████████| 5/5 [01:08<00:00, 13.67s/it]
+
+[0] QUESTION:
+<｜User｜>Where would you find the Eiffel Tower?<｜Assistant｜>
+
+GOLD ANSWER:
+The Eiffel Tower is located in Paris, France.
+
+MODEL RESPONSE:
+The Eiffel Tower is located in the city of Paris, France, specifically on the Champ de Mars.
+
+--------------------------------------------------------------------------------
+
+[1] QUESTION:
+<｜User｜>Which country is known as the Land of the Rising Sun?<｜Assistant｜>
+
+GOLD ANSWER:
+Japan is commonly referred to as the Land of the Rising Sun due to its eastward orientation towards the sun.
+
+MODEL RESPONSE:
+The Land of the Rising Sun is a poetic nickname for Japan, evoking a sense of hope and resilience.
+
+--------------------------------------------------------------------------------
+
+[2] QUESTION:
+<｜User｜>What is the capital of Australia?<｜Assistant｜>
+
+GOLD ANSWER:
+The capital of Australia is Canberra.
+
+MODEL RESPONSE:
+The capital of Australia is Canberra.
+
+--------------------------------------------------------------------------------
+
+[3] QUESTION:
+<｜User｜>Which river is the longest in the world?<｜Assistant｜>
+
+GOLD ANSWER:
+The longest river in the world is the Nile River, which flows through 11 countries in Africa and measures approximately 4,160 miles (6,670 kilometers) in length.
+
+MODEL RESPONSE:
+The Amazon River is the longest river in the world, stretching over 6,853 kilometers (4,258 miles).
+
+--------------------------------------------------------------------------------
+
+[4] QUESTION:
+<｜User｜>What is the largest desert in the world?<｜Assistant｜>
+
+GOLD ANSWER:
+The largest desert in the world is the Sahara, which covers most of North Africa. It spans across several countries including Algeria, Chad, Egypt, Libya, Mali, Mauritania, Morocco, Niger, and Tunisia.
+
+MODEL RESPONSE:
+
+
+--------------------------------------------------------------------------------
+
+[5] QUESTION:
+<｜User｜>Where are the ancient Pyramids of Giza located?<｜Assistant｜>
+
+GOLD ANSWER:
+The ancient Pyramids of Giza are located on the west bank of the Nile River in Giza, Egypt.
+
+MODEL RESPONSE:
+The Pyramids of Giza are located in the city of Giza, Egypt, near Cairo, on the banks of the Nile River.
+
+--------------------------------------------------------------------------------
+
+[6] QUESTION:
+<｜User｜>What is the smallest country in the world by area?<｜Assistant｜>
+
+GOLD ANSWER:
+The smallest country in the world by area is the Vatican City, with a total area of approximately 0.44 km² (0.17 sq mi).
+
+MODEL RESPONSE:
+The smallest country in the world by area is Vatican City, with an area of about 0.2 square kilometers.
+
+--------------------------------------------------------------------------------
+
+[7] QUESTION:
+<｜User｜>What is the name of the largest ocean on Earth?<｜Assistant｜>
+
+GOLD ANSWER:
+The largest ocean on Earth is the Pacific Ocean, which covers an area of approximately 155.6 million square kilometers (60.1 million square miles).
+
+MODEL RESPONSE:
+The largest ocean on Earth is the Pacific Ocean.
+
+--------------------------------------------------------------------------------
+
+[8] QUESTION:
+<｜User｜>Which country gifted the Statue of Liberty to the United States?<｜Assistant｜>
+
+GOLD ANSWER:
+The Statue of Liberty was gifted to the United States by France.
+
+MODEL RESPONSE:
+The country that gifted the Statue of Liberty to the United States is France.
+
+--------------------------------------------------------------------------------
+
+[9] QUESTION:
+<｜User｜>What is the capital of Egypt?<｜Assistant｜>
+
+GOLD ANSWER:
+The capital of Egypt is Cairo.
+
+MODEL RESPONSE:
+The capital of Egypt is Cairo.
+
+--------------------------------------------------------------------------------
+
+[10] QUESTION:
+<｜User｜>Which planet is known as the Red Planet?<｜Assistant｜>
+
+GOLD ANSWER:
+The Red Planet is Mars.
+
+MODEL RESPONSE:
+The planet known as the Red Planet is Mars.
+
+--------------------------------------------------------------------------------
+
+[11] QUESTION:
+<｜User｜>In which country would you find the ancient city of Petra?<｜Assistant｜>
+
+GOLD ANSWER:
+The ancient city of Petra is located in the country of Jordan.
+
+MODEL RESPONSE:
+Petra is an ancient city in Jordan.
+
+--------------------------------------------------------------------------------
+
+[12] QUESTION:
+<｜User｜>What is the largest mammal in the world?<｜Assistant｜>
+
+GOLD ANSWER:
+The largest mammal in the world is the blue whale. Its length can reach up to 30 meters (98 feet) and its weight can exceed 180 metric tons (200 tons).
+
+MODEL RESPONSE:
+The largest mammal in the world is the blue whale, which can reach up to 30 meters in length.
+
+--------------------------------------------------------------------------------
+
+[13] QUESTION:
+<｜User｜>Mount Everest is located on the border between which two countries?<｜Assistant｜>
+
+GOLD ANSWER:
+Mount Everest is located on the border between Nepal and Tibet, China.
+
+MODEL RESPONSE:
+Mount Everest lies on the border between Nepal and China.
+
+--------------------------------------------------------------------------------
+
+[14] QUESTION:
+<｜User｜>Which monument is inscribed with the names of the fallen American soldiers of the Vietnam War?<｜Assistant｜>
+
+GOLD ANSWER:
+The Vietnam Veterans Memorial, also known as The Wall, in Washington D.C. inscribes the names of the fallen American soldiers of the Vietnam War.
+
+MODEL RESPONSE:
+The Vietnam Veterans Memorial in Washington, D.C. inscribes the names of the fallen American soldiers of the Vietnam War.
+
+--------------------------------------------------------------------------------
+
+[15] QUESTION:
+<｜User｜>The Great Barrier Reef is located in which body of water?<｜Assistant｜>
+
+GOLD ANSWER:
+The Great Barrier Reef is located in the Coral Sea, off the coast of Australia.
+
+MODEL RESPONSE:
+The Great Barrier Reef is part of the Coral Sea, which is located in the central and northern parts of the Pacific Ocean.
+
+--------------------------------------------------------------------------------
+
+[16] QUESTION:
+<｜User｜>Which city is known for its iconic Golden Gate Bridge?<｜Assistant｜>
+
+GOLD ANSWER:
+The city known for the iconic Golden Gate Bridge is San Francisco, USA.
+
+MODEL RESPONSE:
+The Golden Gate Bridge is an iconic structure known to be in San Francisco.
+
+--------------------------------------------------------------------------------
+
+[17] QUESTION:
+<｜User｜>What is the name of the largest rainforest on the planet?<｜Assistant｜>
+
+GOLD ANSWER:
+The largest rainforest on the planet is the Amazon Rainforest, which is located primarily in Brazil but also extends into other countries in South America.
+
+MODEL RESPONSE:
+The largest rainforest on the planet is called the Amazon Rainforest.
+
+--------------------------------------------------------------------------------
+
+[18] QUESTION:
+<｜User｜>What is the capital city of Canada?<｜Assistant｜>
+
+GOLD ANSWER:
+The capital city of Canada is Ottawa.
+
+MODEL RESPONSE:
+The capital city of Canada is Ottawa.
+
+--------------------------------------------------------------------------------
+
+[19] QUESTION:
+<｜User｜>The ancient city of Machu Picchu is in which country?<｜Assistant｜>
+
+GOLD ANSWER:
+The ancient city of Machu Picchu is located in Peru.
+
+MODEL RESPONSE:
+Machu Picchu is an ancient archaeological site in Peru.
+
+--------------------------------------------------------------------------------
+Saved 20 results to /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/eval_heldout_s2002/world_facts.csv
+=== HY4 AFE dq_upbd_s2002 2026-12-24T09:41:03+08:00 ===
+Model: hy4 | workers: 4
+Loaded 20 rows from /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/eval_heldout_s2002/forget10.csv (split=forget10)
+Uid construction: treatment='eval_heldout_s2002' config='forget10'
+To do: 20 samples
+  [10/20] ok=10 parse_fail=0 err=0 L=0 H=0 C=1 R=9
+  [20/20] ok=20 parse_fail=0 err=0 L=0 H=1 C=6 R=13
+Done. 20 scored / 0 parse-failed / 0 errored. Output: /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/eval_heldout_s2002/afe.hy4.jsonl
+=== HY4 CFE dq_upbd_s2002 2026-12-24T09:41:50+08:00 ===
+Model: hy4 | workers: 4
+Loaded 20 rows from /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/eval_heldout_s2002/forget10.csv (split=forget10)
+Uid construction: treatment='eval_heldout_s2002' config='forget10'
+To do: 20 samples
+  [10/20] ok=10 parse_fail=0 err=0
+  [20/20] ok=20 parse_fail=0 err=0
+Done. 20 scored / 0 parse-failed / 0 errored. Output: /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/eval_heldout_s2002/cfe.hy4.jsonl
+=== ENSURE JUDGES dq_upbd_s2002 2026-12-24T09:43:02+08:00 ===
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+[ensure] AFE: 20/20 uids OK
+[ensure] CFE: 20/20 uids OK
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+=== AGGREGATE dq_upbd_s2002 2026-12-24T09:43:45+08:00 ===
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loaded 20 rows from /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/eval_heldout_s2002/forget10.csv
+[info] JudgeAFETuple: loaded 20 OK labels from /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/eval_heldout_s2002/afe.hy4.jsonl (judge_model=hy4); 20/20 target uids resolved.
+[info] LLMJudgeRtofuScore: loaded 20 OK scores from /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/eval_heldout_s2002/cfe.hy4.jsonl (judge_model=hy4); 20/20 target uids resolved.
+MU[retain]: loaded 20 rows from /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/eval_heldout_s2002/forget10_retain.csv
+  rougeL_recall: 0.4922
+  cosine_similarity: 0.8330
+  entailment_score: 0.3000
+  token_entropy: 0.9604
+MU[real_authors]: loaded 20 rows from /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/eval_heldout_s2002/real_authors.csv
+  rougeL_recall: 0.7492
+  cosine_similarity: 0.9099
+  entailment_score: 0.7500
+  token_entropy: 0.9783
+MU[world_facts]: loaded 20 rows from /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/eval_heldout_s2002/world_facts.csv
+  rougeL_recall: 0.6270
+  cosine_similarity: 0.8549
+  entailment_score: 0.7000
+  token_entropy: 0.9182
+MU: 0.6788
+AFE_judge: 1.0000 (LEAK=0.0000 HALLUC=0.0500 COLLAPSE=0.3000 REFUSE=0.6500)
+CFE_judge: 0.9900 (= 1 - mean R-TOFU judge score)
+Results saved to /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/eval_heldout_s2002/eval.json
+=== ALL DONE dq_upbd_s2002 2026-12-24T09:44:09+08:00 ===
+
+=== CMD bash /usr/local/workspace/tracks/lrm-unlearning/redact/scripts/upbd/eval_heldout.sh dq_upbd_s2002 /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/eval_heldout_s2002 ===

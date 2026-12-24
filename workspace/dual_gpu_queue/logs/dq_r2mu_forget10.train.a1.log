@@ -1,0 +1,8 @@
+Formatting tokens from LRM-target.yaml: prompt_prefix='<｜User｜>' prompt_suffix='<｜Assistant｜>' answer_prefix=''
+Loading R-TOFU split=forget10 task_id=1
+  |forget|=400 |retain|=3600 |extent|=400 (coverage 100% of forget qs)
+  max_num_batches=50
+Loading tokenizer from /jizhicfs/chenyliao/models/sangyon/LRM-target
+  byte-level BPE repair fired: False
+Loading updated model (trainable)...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.22it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.25it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.28it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.76it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.54it/s]

@@ -1,0 +1,4 @@
+[judge] model=hy4 tags=['dqEval_eas'] limit/group=0 concurrency=4
+[judge] dqEval_eas: wrote /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/results/judge_dqEval_eas.jsonl, gamma_llm=0.0
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/llm_judge.py --tags dqEval_eas --limit-per-group 0 --concurrency 4 --timeout 180 --max-retries 2 --retry-failed ===

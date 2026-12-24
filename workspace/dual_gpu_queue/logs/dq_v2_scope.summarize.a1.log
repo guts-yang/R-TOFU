@@ -1,0 +1,3 @@
+FAIL_DIAGNOSTIC
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/diagnostics/summarize_diagnostic.py --method dq_v2_scope --tag dqEval_scope ===

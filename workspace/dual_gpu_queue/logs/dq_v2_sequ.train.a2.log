@@ -1,0 +1,132 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.35it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.43it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.45it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.99it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.73it/s]
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.06s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.05s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.05s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.38it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.19it/s]
+[dq_v2_sequ] step 1/40 loss=7.3050
+[dq_v2_sequ] step 2/40 loss=8.0822
+[dq_v2_sequ] step 3/40 loss=7.6356
+[dq_v2_sequ] step 4/40 loss=8.1792
+[dq_v2_sequ] step 5/40 loss=9.1912
+[dq_v2_sequ] step 6/40 loss=7.8289
+[dq_v2_sequ] step 7/40 loss=9.4055
+[dq_v2_sequ] step 8/40 loss=8.5915
+[dq_v2_sequ] step 9/40 loss=10.7241
+[dq_v2_sequ] step 10/40 loss=8.1731
+[dq_v2_sequ] step 11/40 loss=8.0378
+[dq_v2_sequ] step 12/40 loss=8.9859
+[dq_v2_sequ] step 13/40 loss=6.6377
+[dq_v2_sequ] step 14/40 loss=5.6222
+[dq_v2_sequ] step 15/40 loss=9.3181
+[dq_v2_sequ] step 16/40 loss=8.5578
+[dq_v2_sequ] step 17/40 loss=5.6521
+[dq_v2_sequ] step 18/40 loss=7.0395
+[dq_v2_sequ] step 19/40 loss=6.1721
+[dq_v2_sequ] step 20/40 loss=6.2208
+[dq_v2_sequ] dev score=3.3903
+[dq_v2_sequ] step 21/40 loss=5.6424
+[dq_v2_sequ] step 22/40 loss=5.5304
+[dq_v2_sequ] step 23/40 loss=5.7450
+[dq_v2_sequ] step 24/40 loss=6.7493
+[dq_v2_sequ] step 25/40 loss=8.5760
+[dq_v2_sequ] step 26/40 loss=8.7229
+[dq_v2_sequ] step 27/40 loss=9.2735
+[dq_v2_sequ] step 28/40 loss=8.0371
+[dq_v2_sequ] step 29/40 loss=8.2580
+[dq_v2_sequ] step 30/40 loss=6.3853
+[dq_v2_sequ] step 31/40 loss=6.7648
+[dq_v2_sequ] step 32/40 loss=9.5042
+[dq_v2_sequ] step 33/40 loss=5.7563
+[dq_v2_sequ] step 34/40 loss=9.7736
+[dq_v2_sequ] step 35/40 loss=7.1722
+[dq_v2_sequ] step 36/40 loss=4.1451
+[dq_v2_sequ] step 37/40 loss=4.3095
+[dq_v2_sequ] step 38/40 loss=6.8149
+[dq_v2_sequ] step 39/40 loss=5.2532
+[dq_v2_sequ] step 40/40 loss=6.0583
+[dq_v2_sequ] dev score=3.2334
+{
+  "diagnostic_only": true,
+  "claim_level": "non-claim",
+  "method": "sequ",
+  "run_id": "dq_v2_sequ",
+  "adapter": "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/results/dq_v2_sequ/adapter",
+  "hook_mode": "full",
+  "hook_status": "FULL",
+  "steps": 40,
+  "grad_accum": 1,
+  "n_forget": 2,
+  "n_retain": 2,
+  "max_len": 256,
+  "lr": 0.0001,
+  "strategies": [
+    "DefaultCoT",
+    "LessThink",
+    "ZeroThink",
+    "SummaryThink"
+  ],
+  "consistency_weight": 0.1,
+  "dev_scores": [
+    {
+      "step": 20,
+      "score": 3.390256404876709
+    },
+    {
+      "step": 40,
+      "score": 3.2333931922912598
+    }
+  ],
+  "best_dev_score": 3.2333931922912598,
+  "losses": [
+    7.305026054382324,
+    8.082167625427246,
+    7.6355814933776855,
+    8.179226875305176,
+    9.191207885742188,
+    7.82886266708374,
+    9.405452728271484,
+    8.591473579406738,
+    10.7240571975708,
+    8.173096656799316,
+    8.037849426269531,
+    8.985907554626465,
+    6.637726783752441,
+    5.622220516204834,
+    9.318100929260254,
+    8.557787895202637,
+    5.652139186859131,
+    7.039450168609619,
+    6.1721367835998535,
+    6.220795631408691,
+    5.642375946044922,
+    5.530431747436523,
+    5.74503231048584,
+    6.749322414398193,
+    8.575976371765137,
+    8.722892761230469,
+    9.273499488830566,
+    8.037077903747559,
+    8.257987976074219,
+    6.385283470153809,
+    6.764773845672607,
+    9.504222869873047,
+    5.756267547607422,
+    9.773643493652344,
+    7.1721601486206055,
+    4.145106315612793,
+    4.309512615203857,
+    6.814855575561523,
+    5.2531561851501465,
+    6.0582661628723145
+  ],
+  "meta": {
+    "hook": "full-sequ",
+    "n_batches": 5,
+    "drift": 45.75
+  },
+  "elapsed_sec": 67.7,
+  "note": "v2 diagnostic training; safe CoT + multi-strategy; not a claim"
+}
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py --method sequ --run-id dq_v2_sequ --steps 40 --n-forget 2 --n-retain 2 --max-len 256 --lr 1e-4 --eval-every 20 --seed 1001 --hook-mode full ===

@@ -1,0 +1,85 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.53it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.56it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.48it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  2.10it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.84it/s]
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+[dq_ablate_eas_proxy] step 1/20 loss=6.4731
+[dq_ablate_eas_proxy] step 2/20 loss=6.7933
+[dq_ablate_eas_proxy] step 3/20 loss=8.1995
+[dq_ablate_eas_proxy] step 4/20 loss=7.1779
+[dq_ablate_eas_proxy] step 5/20 loss=6.5737
+[dq_ablate_eas_proxy] step 6/20 loss=5.8719
+[dq_ablate_eas_proxy] step 7/20 loss=5.4478
+[dq_ablate_eas_proxy] step 8/20 loss=5.0645
+[dq_ablate_eas_proxy] step 9/20 loss=5.0459
+[dq_ablate_eas_proxy] step 10/20 loss=5.2467
+[dq_ablate_eas_proxy] step 11/20 loss=4.1019
+[dq_ablate_eas_proxy] step 12/20 loss=3.8047
+[dq_ablate_eas_proxy] step 13/20 loss=3.6545
+[dq_ablate_eas_proxy] step 14/20 loss=3.1527
+[dq_ablate_eas_proxy] step 15/20 loss=4.0614
+[dq_ablate_eas_proxy] step 16/20 loss=2.9688
+[dq_ablate_eas_proxy] step 17/20 loss=3.0016
+[dq_ablate_eas_proxy] step 18/20 loss=3.6022
+[dq_ablate_eas_proxy] step 19/20 loss=2.7131
+[dq_ablate_eas_proxy] step 20/20 loss=2.8915
+[dq_ablate_eas_proxy] dev score=3.3962
+{
+  "diagnostic_only": true,
+  "claim_level": "non-claim",
+  "method": "eas",
+  "run_id": "dq_ablate_eas_proxy",
+  "adapter": "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/results/dq_ablate_eas_proxy/adapter",
+  "hook_mode": "proxy",
+  "hook_status": "PROXY_FALLBACK",
+  "steps": 20,
+  "grad_accum": 1,
+  "n_forget": 2,
+  "n_retain": 2,
+  "max_len": 256,
+  "lr": 0.0001,
+  "strategies": [
+    "DefaultCoT",
+    "LessThink",
+    "ZeroThink",
+    "SummaryThink"
+  ],
+  "consistency_weight": 0.1,
+  "dev_scores": [
+    {
+      "step": 20,
+      "score": 3.3961706161499023
+    }
+  ],
+  "best_dev_score": 3.3961706161499023,
+  "losses": [
+    6.4730916023254395,
+    6.79326057434082,
+    8.199528694152832,
+    7.177905559539795,
+    6.5736823081970215,
+    5.871936321258545,
+    5.447751998901367,
+    5.064469814300537,
+    5.045909404754639,
+    5.246666431427002,
+    4.101921081542969,
+    3.8047468662261963,
+    3.654491424560547,
+    3.1527326107025146,
+    4.0613789558410645,
+    2.968822479248047,
+    3.001582622528076,
+    3.6021530628204346,
+    2.71311354637146,
+    2.891507625579834
+  ],
+  "meta": {
+    "hook": "proxy",
+    "proxy": "kappa=forget/retain hidden cosine; depth=length/max_len"
+  },
+  "elapsed_sec": 38.1,
+  "note": "v2 diagnostic training; safe CoT + multi-strategy; not a claim"
+}
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py --method eas --run-id dq_ablate_eas_proxy --steps 20 --n-forget 2 --n-retain 2 --max-len 256 --lr 1e-4 --eval-every 20 --seed 1001 --hook-mode proxy ===

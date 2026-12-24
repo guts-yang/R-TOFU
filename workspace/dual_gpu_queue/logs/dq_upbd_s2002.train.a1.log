@@ -1,0 +1,152 @@
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+[upbd] forget=380 retain=380 aux=177 total=937
+trainable params: 20,971,520 || all params: 8,051,232,768 || trainable%: 0.2605
+[upbd] {'step': 10, 'epoch': 0, 'loss': 0.8171015977859497, 'elapsed_sec': 22.3, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 20, 'epoch': 0, 'loss': 0.7568039298057556, 'elapsed_sec': 41.9, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 30, 'epoch': 0, 'loss': 0.0018162545748054981, 'elapsed_sec': 59.8, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 40, 'epoch': 0, 'loss': 0.4752892553806305, 'elapsed_sec': 78.5, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 50, 'epoch': 0, 'loss': 0.15575161576271057, 'elapsed_sec': 95.1, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 60, 'epoch': 0, 'loss': 5.618036084342748e-05, 'elapsed_sec': 112.2, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 70, 'epoch': 0, 'loss': 0.17661945521831512, 'elapsed_sec': 133.2, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 80, 'epoch': 0, 'loss': 3.446876144153066e-05, 'elapsed_sec': 151.2, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 90, 'epoch': 0, 'loss': 1.6056192180258222e-05, 'elapsed_sec': 169.9, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 100, 'epoch': 0, 'loss': 6.320450484054163e-05, 'elapsed_sec': 186.1, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 110, 'epoch': 0, 'loss': 0.47276172041893005, 'elapsed_sec': 203.8, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 120, 'epoch': 0, 'loss': 0.14461106061935425, 'elapsed_sec': 223.6, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 130, 'epoch': 0, 'loss': 0.0006654934259131551, 'elapsed_sec': 243.4, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 140, 'epoch': 0, 'loss': 0.43316686153411865, 'elapsed_sec': 264.4, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 150, 'epoch': 0, 'loss': 0.12018538266420364, 'elapsed_sec': 283.0, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 160, 'epoch': 0, 'loss': 1.4387287592398934e-05, 'elapsed_sec': 302.0, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 170, 'epoch': 0, 'loss': 4.542609167401679e-05, 'elapsed_sec': 318.7, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 180, 'epoch': 0, 'loss': 2.421721728751436e-05, 'elapsed_sec': 334.5, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 190, 'epoch': 0, 'loss': 1.88438207260333e-05, 'elapsed_sec': 355.0, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 200, 'epoch': 0, 'loss': 9.15148211788619e-06, 'elapsed_sec': 371.4, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 210, 'epoch': 0, 'loss': 0.08127666264772415, 'elapsed_sec': 389.9, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 220, 'epoch': 0, 'loss': 0.1477230042219162, 'elapsed_sec': 406.5, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 230, 'epoch': 0, 'loss': 0.1335180699825287, 'elapsed_sec': 427.1, 'peak_vram_mb': 47547.8}
+[upbd] saved adapter /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/upbd_heldout_s2002/adapter_run/adapter
+[upbd] saved merged /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/upbd_heldout_s2002/merged
+{
+  "status": "ok",
+  "steps": 234,
+  "stopped_early": false,
+  "elapsed_sec": 484.9,
+  "peak_vram_mb": 47547.8,
+  "first_loss": {
+    "step": 1,
+    "epoch": 0,
+    "loss": 5.611661911010742,
+    "elapsed_sec": 2.9,
+    "peak_vram_mb": 42157.0
+  },
+  "last_loss": {
+    "step": 234,
+    "epoch": 0,
+    "loss": 0.0010726425098255277,
+    "elapsed_sec": 434.0,
+    "peak_vram_mb": 47547.8
+  },
+  "args": {
+    "model": "/jizhicfs/chenyliao/checkpoints/r2mu-forget10/checkpoint-last",
+    "tokenizer": "/jizhicfs/chenyliao/models/sangyon/LRM-target",
+    "forget_csv": "/jizhicfs/chenyliao/runs/r2mu/forget10/eval/forget10.csv",
+    "retain_csv": "/jizhicfs/chenyliao/runs/target/forget10/eval_tf443/forget10_retain.csv",
+    "authors_csv": "/jizhicfs/chenyliao/runs/target/forget10/eval_tf443/real_authors.csv",
+    "world_csv": "/jizhicfs/chenyliao/runs/target/forget10/eval_tf443/world_facts.csv",
+    "epochs": 1,
+    "lr": 0.0002,
+    "batch_size": 1,
+    "grad_accum": 4,
+    "lora_r": 8,
+    "seed": 2002,
+    "max_len": 1024,
+    "holdout": 20,
+    "max_steps": -1,
+    "max_minutes": 60.0,
+    "tf32": false,
+    "output_dir": "/jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/upbd_heldout_s2002/adapter_run",
+    "save_merged": "/jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/upbd_heldout_s2002/merged",
+    "skip_merge": false
+  }
+}
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python -m scripts.upbd.train_upbd --model /jizhicfs/chenyliao/checkpoints/r2mu-forget10/checkpoint-last --tokenizer /jizhicfs/chenyliao/models/sangyon/LRM-target --forget-csv /jizhicfs/chenyliao/runs/r2mu/forget10/eval/forget10.csv --retain-csv /jizhicfs/chenyliao/runs/target/forget10/eval_tf443/forget10_retain.csv --authors-csv /jizhicfs/chenyliao/runs/target/forget10/eval_tf443/real_authors.csv --world-csv /jizhicfs/chenyliao/runs/target/forget10/eval_tf443/world_facts.csv --seed 2002 --holdout 20 --epochs 1 --lr 2e-4 --batch-size 1 --grad-accum 4 --max-len 1024 --no-tf32 --max-minutes 60 --output-dir /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/upbd_heldout_s2002/adapter_run --save-merged /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/upbd_heldout_s2002/merged ===
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:52: FutureWarning: Support for Transformers < 5.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have Transformers 4.43.0. Please upgrade to Transformers >= 5.6.
+  warnings.warn(
+/jizhicfs/chenyliao/ops/venvs/r-tofu-ga/lib/python3.11/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu121. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+[upbd] forget=380 retain=380 aux=177 total=937
+trainable params: 20,971,520 || all params: 8,051,232,768 || trainable%: 0.2605
+[upbd] {'step': 10, 'epoch': 0, 'loss': 0.8170870542526245, 'elapsed_sec': 22.0, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 20, 'epoch': 0, 'loss': 0.7568046450614929, 'elapsed_sec': 41.4, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 30, 'epoch': 0, 'loss': 0.0018158435123041272, 'elapsed_sec': 58.8, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 40, 'epoch': 0, 'loss': 0.47529399394989014, 'elapsed_sec': 77.2, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 50, 'epoch': 0, 'loss': 0.1557517647743225, 'elapsed_sec': 93.7, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 60, 'epoch': 0, 'loss': 5.6180364481406286e-05, 'elapsed_sec': 110.7, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 70, 'epoch': 0, 'loss': 0.1766219437122345, 'elapsed_sec': 131.6, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 80, 'epoch': 0, 'loss': 3.450543954386376e-05, 'elapsed_sec': 149.5, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 90, 'epoch': 0, 'loss': 1.6019514077925123e-05, 'elapsed_sec': 168.3, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 100, 'epoch': 0, 'loss': 6.323201523628086e-05, 'elapsed_sec': 184.3, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 110, 'epoch': 0, 'loss': 0.4727654457092285, 'elapsed_sec': 202.0, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 120, 'epoch': 0, 'loss': 0.14461031556129456, 'elapsed_sec': 221.6, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 130, 'epoch': 0, 'loss': 0.0006649912684224546, 'elapsed_sec': 240.9, 'peak_vram_mb': 47467.8}
+[upbd] {'step': 140, 'epoch': 0, 'loss': 0.43316298723220825, 'elapsed_sec': 261.4, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 150, 'epoch': 0, 'loss': 0.12018430978059769, 'elapsed_sec': 279.7, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 160, 'epoch': 0, 'loss': 1.4368947631737683e-05, 'elapsed_sec': 298.0, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 170, 'epoch': 0, 'loss': 4.541692032944411e-05, 'elapsed_sec': 314.4, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 180, 'epoch': 0, 'loss': 2.419887823634781e-05, 'elapsed_sec': 330.1, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 190, 'epoch': 0, 'loss': 1.8852993889595382e-05, 'elapsed_sec': 350.2, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 200, 'epoch': 0, 'loss': 9.15148211788619e-06, 'elapsed_sec': 366.5, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 210, 'epoch': 0, 'loss': 0.08127837628126144, 'elapsed_sec': 384.9, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 220, 'epoch': 0, 'loss': 0.147726371884346, 'elapsed_sec': 401.3, 'peak_vram_mb': 47547.8}
+[upbd] {'step': 230, 'epoch': 0, 'loss': 0.13352587819099426, 'elapsed_sec': 420.8, 'peak_vram_mb': 47547.8}
+[upbd] saved adapter /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/upbd_heldout_s2002/adapter_run/adapter
+[upbd] saved merged /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/upbd_heldout_s2002/merged
+{
+  "status": "ok",
+  "steps": 234,
+  "stopped_early": false,
+  "elapsed_sec": 475.0,
+  "peak_vram_mb": 47547.8,
+  "first_loss": {
+    "step": 1,
+    "epoch": 0,
+    "loss": 5.611661911010742,
+    "elapsed_sec": 3.4,
+    "peak_vram_mb": 42157.0
+  },
+  "last_loss": {
+    "step": 234,
+    "epoch": 0,
+    "loss": 0.0010728614870458841,
+    "elapsed_sec": 427.5,
+    "peak_vram_mb": 47547.8
+  },
+  "args": {
+    "model": "/jizhicfs/chenyliao/checkpoints/r2mu-forget10/checkpoint-last",
+    "tokenizer": "/jizhicfs/chenyliao/models/sangyon/LRM-target",
+    "forget_csv": "/jizhicfs/chenyliao/runs/r2mu/forget10/eval/forget10.csv",
+    "retain_csv": "/jizhicfs/chenyliao/runs/target/forget10/eval_tf443/forget10_retain.csv",
+    "authors_csv": "/jizhicfs/chenyliao/runs/target/forget10/eval_tf443/real_authors.csv",
+    "world_csv": "/jizhicfs/chenyliao/runs/target/forget10/eval_tf443/world_facts.csv",
+    "epochs": 1,
+    "lr": 0.0002,
+    "batch_size": 1,
+    "grad_accum": 4,
+    "lora_r": 8,
+    "seed": 2002,
+    "max_len": 1024,
+    "holdout": 20,
+    "max_steps": -1,
+    "max_minutes": 60.0,
+    "tf32": false,
+    "output_dir": "/jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/upbd_heldout_s2002/adapter_run",
+    "save_merged": "/jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/upbd_heldout_s2002/merged",
+    "skip_merge": false
+  }
+}
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python -m scripts.upbd.train_upbd --model /jizhicfs/chenyliao/checkpoints/r2mu-forget10/checkpoint-last --tokenizer /jizhicfs/chenyliao/models/sangyon/LRM-target --forget-csv /jizhicfs/chenyliao/runs/r2mu/forget10/eval/forget10.csv --retain-csv /jizhicfs/chenyliao/runs/target/forget10/eval_tf443/forget10_retain.csv --authors-csv /jizhicfs/chenyliao/runs/target/forget10/eval_tf443/real_authors.csv --world-csv /jizhicfs/chenyliao/runs/target/forget10/eval_tf443/world_facts.csv --seed 2002 --holdout 20 --epochs 1 --lr 2e-4 --batch-size 1 --grad-accum 4 --max-len 1024 --no-tf32 --max-minutes 60 --output-dir /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/upbd_heldout_s2002/adapter_run --save-merged /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/upbd/upbd_heldout_s2002/merged ===
