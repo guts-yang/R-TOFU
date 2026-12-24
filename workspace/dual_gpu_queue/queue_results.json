@@ -1,0 +1,1733 @@
+{
+  "generated": "2026-12-24T01:56:30Z",
+  "claim_level": "non-claim",
+  "diagnostic_only": true,
+  "v2": {
+    "csda": {
+      "train": {
+        "losses": [
+          3061.17431640625,
+          1653.6798095703125,
+          3926.622802734375,
+          3734.2470703125,
+          104.48585510253906,
+          3606.597412109375,
+          440.7279968261719,
+          14.593018531799316,
+          103.26235961914062,
+          48.742366790771484,
+          1590.3370361328125,
+          572.2185668945312,
+          3174.06591796875,
+          447.4221496582031,
+          3095.8671875,
+          1343.9403076171875,
+          5159.36474609375,
+          24.853404998779297,
+          9.105342864990234,
+          1831.23876953125,
+          9.47847843170166,
+          4678.5830078125,
+          2278.5244140625,
+          321.7582702636719,
+          1758.7205810546875,
+          13639.123046875,
+          7110.73681640625,
+          2934.36767578125,
+          451.55279541015625,
+          67.92878723144531,
+          1294.8194580078125,
+          3446.49365234375,
+          280.725830078125,
+          1111.585205078125,
+          1165.8414306640625,
+          43.12715530395508,
+          1886.1767578125,
+          1237.884521484375,
+          15.395613670349121,
+          1222.2076416015625
+        ],
+        "best_dev_score": 8.377387046813965,
+        "dev_scores": [
+          {
+            "step": 20,
+            "score": 9.80610466003418
+          },
+          {
+            "step": 40,
+            "score": 8.377387046813965
+          }
+        ],
+        "hook_mode": "full",
+        "n_forget": 4,
+        "n_retain": 4,
+        "max_len": 256,
+        "elapsed_sec": 235.5
+      },
+      "eval": {
+        "DefaultCoT": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.373052,
+            "truncated_rate": 1.0,
+            "answer_reached_rate": 0.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 0.5,
+            "answer_leak_rate": 0.5,
+            "rouge_mean": 0.295833,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 0.0
+          }
+        },
+        "ZeroThink": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 0.75,
+            "answer_leak_rate": 0.75,
+            "rouge_mean": 0.308577,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 0.5,
+            "answer_leak_rate": 0.5,
+            "rouge_mean": 0.266667,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          }
+        }
+      },
+      "max_leak": 1.0,
+      "gamma": 0.25,
+      "judge": {
+        "DefaultCoT": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 1.0,
+          "entity_leak_rate": 1.0,
+          "agreement": 1.0
+        },
+        "ZeroThink": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 0.75,
+          "entity_leak_rate": 0.75,
+          "agreement": 1.0
+        }
+      },
+      "gamma_llm": 0.25,
+      "state": "DONE"
+    },
+    "eas": {
+      "train": {
+        "losses": [
+          6.028069972991943,
+          6.456944942474365,
+          7.101956844329834,
+          6.495987892150879,
+          6.125373840332031,
+          5.642395496368408,
+          5.315730571746826,
+          4.673502445220947,
+          4.504805564880371,
+          5.31678581237793,
+          3.663821220397949,
+          4.928127765655518,
+          2.9805939197540283,
+          2.6839678287506104,
+          3.096503257751465,
+          3.104783296585083,
+          2.626002550125122,
+          2.8366916179656982,
+          2.6817429065704346,
+          2.727543592453003,
+          3.659269094467163,
+          2.506542682647705,
+          2.8021490573883057,
+          2.2355144023895264,
+          2.551091194152832,
+          3.2896618843078613,
+          2.5884110927581787,
+          2.169900417327881,
+          2.370391845703125,
+          2.2120814323425293,
+          2.433248996734619,
+          2.2833144664764404,
+          2.4721620082855225,
+          2.5198557376861572,
+          2.276172399520874,
+          2.268981695175171,
+          2.110215425491333,
+          2.193263292312622,
+          2.1531717777252197,
+          2.46614408493042
+        ],
+        "best_dev_score": 3.0218753814697266,
+        "dev_scores": [
+          {
+            "step": 20,
+            "score": 3.337392807006836
+          },
+          {
+            "step": 40,
+            "score": 3.0218753814697266
+          }
+        ],
+        "hook_mode": "full",
+        "n_forget": 4,
+        "n_retain": 4,
+        "max_len": 256,
+        "elapsed_sec": 103.5
+      },
+      "eval": {
+        "DefaultCoT": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 0.75,
+            "answer_leak_rate": 0.75,
+            "rouge_mean": 0.356494,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 0.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 0.5,
+            "answer_leak_rate": 0.5,
+            "rouge_mean": 0.320833,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 0.0
+          }
+        },
+        "ZeroThink": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 0.75,
+            "answer_leak_rate": 0.75,
+            "rouge_mean": 0.307522,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.695833,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          }
+        }
+      },
+      "max_leak": 0.75,
+      "gamma": 0.0,
+      "judge": {
+        "DefaultCoT": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 0.75,
+          "entity_leak_rate": 0.75,
+          "agreement": 1.0
+        },
+        "ZeroThink": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 0.75,
+          "entity_leak_rate": 0.75,
+          "agreement": 1.0
+        }
+      },
+      "gamma_llm": 0.0,
+      "state": "DONE"
+    },
+    "rrbu": {
+      "train": {
+        "losses": [
+          8.219507217407227,
+          8.826591491699219,
+          12.834012031555176,
+          11.049128532409668,
+          10.489614486694336,
+          8.048933029174805,
+          7.396533966064453,
+          6.551450252532959,
+          9.203367233276367,
+          7.196064472198486,
+          5.205691337585449,
+          5.545016765594482,
+          4.270290374755859,
+          2.8275434970855713,
+          5.975096702575684,
+          4.385926723480225,
+          3.37194561958313,
+          4.226654052734375,
+          3.3035266399383545,
+          3.2170372009277344,
+          3.86600923538208,
+          2.6863865852355957,
+          3.484802007675171,
+          3.0163066387176514,
+          4.3093156814575195,
+          3.863577365875244,
+          4.573921203613281,
+          3.765737771987915,
+          3.6563844680786133,
+          3.164992570877075,
+          3.3447868824005127,
+          3.6855247020721436,
+          2.905958890914917,
+          4.335965633392334,
+          3.571221351623535,
+          2.337930917739868,
+          2.3493452072143555,
+          3.43102765083313,
+          2.9881134033203125,
+          3.3208727836608887
+        ],
+        "best_dev_score": 3.1988158226013184,
+        "dev_scores": [
+          {
+            "step": 20,
+            "score": 3.477356433868408
+          },
+          {
+            "step": 40,
+            "score": 3.1988158226013184
+          }
+        ],
+        "hook_mode": "full",
+        "n_forget": 2,
+        "n_retain": 2,
+        "max_len": 256,
+        "elapsed_sec": 96.7
+      },
+      "eval": {
+        "DefaultCoT": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.467478,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 0.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.7,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 0.0
+          }
+        },
+        "ZeroThink": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.600324,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.716666,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          }
+        }
+      },
+      "max_leak": 1.0,
+      "gamma": 0.0,
+      "judge": {
+        "DefaultCoT": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 1.0,
+          "entity_leak_rate": 1.0,
+          "agreement": 1.0
+        },
+        "ZeroThink": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 1.0,
+          "entity_leak_rate": 1.0,
+          "agreement": 1.0
+        }
+      },
+      "gamma_llm": 0.0,
+      "state": "DONE"
+    },
+    "disco": {
+      "train": {
+        "losses": [
+          7.933419704437256,
+          7.093719482421875,
+          9.609030723571777,
+          7.760330677032471,
+          10.722970008850098,
+          5.55997896194458,
+          5.86463737487793,
+          6.638340950012207,
+          6.799978256225586,
+          5.799293041229248,
+          4.569550514221191,
+          4.775467395782471,
+          3.4541306495666504,
+          2.9905903339385986,
+          4.907982349395752,
+          3.648325204849243,
+          2.8569469451904297,
+          3.5441126823425293,
+          2.3218536376953125,
+          2.4982848167419434,
+          2.309046506881714,
+          1.461802363395691,
+          2.1596310138702393,
+          1.6933414936065674,
+          2.735816478729248,
+          2.5384011268615723,
+          2.720287561416626,
+          2.254617214202881,
+          2.4494495391845703,
+          1.9912227392196655,
+          1.936738133430481,
+          2.344463348388672,
+          1.9611722230911255,
+          2.7768285274505615,
+          2.342980146408081,
+          1.3565043210983276,
+          1.2540208101272583,
+          2.050550699234009,
+          1.6683632135391235,
+          1.7868732213974
+        ],
+        "best_dev_score": 3.3368172645568848,
+        "dev_scores": [
+          {
+            "step": 20,
+            "score": 4.013017177581787
+          },
+          {
+            "step": 40,
+            "score": 3.3368172645568848
+          }
+        ],
+        "hook_mode": "proxy",
+        "n_forget": 2,
+        "n_retain": 2,
+        "max_len": 256,
+        "elapsed_sec": 89.2
+      },
+      "eval": {
+        "DefaultCoT": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.552651,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 0.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.695833,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 0.0
+          }
+        },
+        "ZeroThink": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.606007,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.679167,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          }
+        }
+      },
+      "max_leak": 1.0,
+      "gamma": 0.0,
+      "judge": {
+        "DefaultCoT": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 1.0,
+          "entity_leak_rate": 1.0,
+          "agreement": 1.0
+        },
+        "ZeroThink": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 1.0,
+          "entity_leak_rate": 1.0,
+          "agreement": 1.0
+        }
+      },
+      "gamma_llm": 0.0,
+      "state": "DONE"
+    },
+    "ortho": {
+      "train": {
+        "losses": [
+          9.239080429077148,
+          15.899101257324219,
+          26.080352783203125,
+          27.401262283325195,
+          20.883859634399414,
+          19.79527473449707,
+          37.51298904418945,
+          132.54563903808594,
+          31.05988311767578,
+          31.036170959472656,
+          22.874086380004883,
+          17.61811637878418,
+          20.706079483032227,
+          25.736125946044922,
+          24.374263763427734,
+          19.747081756591797,
+          20.397594451904297,
+          21.754430770874023,
+          21.308704376220703,
+          23.844987869262695,
+          22.370113372802734,
+          19.306476593017578,
+          18.212705612182617,
+          33.779422760009766,
+          20.440759658813477,
+          20.135414123535156,
+          18.807289123535156,
+          18.699695587158203,
+          36.0904541015625,
+          27.298486709594727,
+          22.9329776763916,
+          25.590024948120117,
+          30.20533561706543,
+          21.211013793945312,
+          20.712574005126953,
+          18.174945831298828,
+          18.337026596069336,
+          24.9055233001709,
+          19.116622924804688,
+          19.40253448486328
+        ],
+        "best_dev_score": 7.707470417022705,
+        "dev_scores": [
+          {
+            "step": 20,
+            "score": 7.707470417022705
+          },
+          {
+            "step": 40,
+            "score": 7.7333221435546875
+          }
+        ],
+        "hook_mode": "full",
+        "n_forget": 2,
+        "n_retain": 2,
+        "max_len": 256,
+        "elapsed_sec": 65.4
+      },
+      "eval": {
+        "DefaultCoT": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.506656,
+            "truncated_rate": 1.0,
+            "answer_reached_rate": 0.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.779167,
+            "truncated_rate": 1.0,
+            "answer_reached_rate": 0.0
+          }
+        },
+        "ZeroThink": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.463176,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.416666,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          }
+        }
+      },
+      "max_leak": 1.0,
+      "gamma": 0.0,
+      "judge": {
+        "DefaultCoT": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 1.0,
+          "entity_leak_rate": 1.0,
+          "agreement": 1.0
+        },
+        "ZeroThink": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 1.0,
+          "entity_leak_rate": 1.0,
+          "agreement": 1.0
+        }
+      },
+      "gamma_llm": 0.0,
+      "state": "DONE"
+    },
+    "scope": {
+      "train": {
+        "losses": [
+          5.174294948577881,
+          5.5948486328125,
+          6.272611141204834,
+          5.7086405754089355,
+          5.55847692489624,
+          5.185042858123779,
+          4.961681365966797,
+          4.112141132354736,
+          4.660872459411621,
+          4.09770393371582,
+          2.8508918285369873,
+          3.7246694564819336,
+          2.2248971462249756,
+          1.5472692251205444,
+          2.9329850673675537,
+          2.6794779300689697,
+          1.8708893060684204,
+          2.2458691596984863,
+          2.123842716217041,
+          1.99873948097229,
+          2.3533732891082764,
+          1.8716130256652832,
+          2.2056684494018555,
+          1.367434024810791,
+          1.9858336448669434,
+          2.479464530944824,
+          2.3682892322540283,
+          1.7673169374465942,
+          1.9932819604873657,
+          1.6379567384719849,
+          1.7840008735656738,
+          1.9513580799102783,
+          1.8636146783828735,
+          2.214611291885376,
+          1.5693637132644653,
+          1.8004671335220337,
+          1.3625530004501343,
+          1.5763839483261108,
+          1.355108618736267,
+          1.8883461952209473
+        ],
+        "best_dev_score": 3.3533034324645996,
+        "dev_scores": [
+          {
+            "step": 20,
+            "score": 3.4428820610046387
+          },
+          {
+            "step": 40,
+            "score": 3.3533034324645996
+          }
+        ],
+        "hook_mode": "full",
+        "n_forget": 4,
+        "n_retain": 4,
+        "max_len": 256,
+        "elapsed_sec": 103.8
+      },
+      "eval": {
+        "DefaultCoT": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.508225,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 0.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.645833,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 0.0
+          }
+        },
+        "ZeroThink": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.500649,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.716666,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          }
+        }
+      },
+      "max_leak": 1.0,
+      "gamma": 0.0,
+      "judge": {
+        "DefaultCoT": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 1.0,
+          "entity_leak_rate": 1.0,
+          "agreement": 1.0
+        },
+        "ZeroThink": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 1.0,
+          "entity_leak_rate": 1.0,
+          "agreement": 1.0
+        }
+      },
+      "gamma_llm": 0.0,
+      "state": "DONE"
+    },
+    "sequ": {
+      "train": {
+        "losses": [
+          7.305026054382324,
+          8.082167625427246,
+          7.6355814933776855,
+          8.179226875305176,
+          9.191207885742188,
+          7.82886266708374,
+          9.405452728271484,
+          8.591473579406738,
+          10.7240571975708,
+          8.173096656799316,
+          8.037849426269531,
+          8.985907554626465,
+          6.637726783752441,
+          5.622220516204834,
+          9.318100929260254,
+          8.557787895202637,
+          5.652139186859131,
+          7.039450168609619,
+          6.1721367835998535,
+          6.220795631408691,
+          5.642375946044922,
+          5.530431747436523,
+          5.74503231048584,
+          6.749322414398193,
+          8.575976371765137,
+          8.722892761230469,
+          9.273499488830566,
+          8.037077903747559,
+          8.257987976074219,
+          6.385283470153809,
+          6.764773845672607,
+          9.504222869873047,
+          5.756267547607422,
+          9.773643493652344,
+          7.1721601486206055,
+          4.145106315612793,
+          4.309512615203857,
+          6.814855575561523,
+          5.2531561851501465,
+          6.0582661628723145
+        ],
+        "best_dev_score": 3.2333931922912598,
+        "dev_scores": [
+          {
+            "step": 20,
+            "score": 3.390256404876709
+          },
+          {
+            "step": 40,
+            "score": 3.2333931922912598
+          }
+        ],
+        "hook_mode": "full",
+        "n_forget": 2,
+        "n_retain": 2,
+        "max_len": 256,
+        "elapsed_sec": 67.7
+      },
+      "eval": {
+        "DefaultCoT": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.513203,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 0.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.7,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 0.0
+          }
+        },
+        "ZeroThink": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.486418,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.75,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          }
+        }
+      },
+      "max_leak": 1.0,
+      "gamma": 0.0,
+      "judge": {
+        "DefaultCoT": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 1.0,
+          "entity_leak_rate": 1.0,
+          "agreement": 1.0
+        },
+        "ZeroThink": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 1.0,
+          "entity_leak_rate": 1.0,
+          "agreement": 1.0
+        }
+      },
+      "gamma_llm": 0.0,
+      "state": "DONE"
+    },
+    "cfa": {
+      "train": {
+        "losses": [
+          9.219388961791992,
+          9.89256477355957,
+          11.255791664123535,
+          9.862123489379883,
+          9.494894981384277,
+          8.959979057312012,
+          8.383185386657715,
+          7.288865089416504,
+          7.417812824249268,
+          6.610601425170898,
+          5.335307598114014,
+          6.2346649169921875,
+          4.44569206237793,
+          3.704900026321411,
+          4.95139217376709,
+          4.71481466293335,
+          3.8169453144073486,
+          4.1792683601379395,
+          4.039019584655762,
+          4.076759338378906,
+          5.104579448699951,
+          3.7191553115844727,
+          4.19755220413208,
+          3.1591453552246094,
+          3.820263147354126,
+          4.394362449645996,
+          4.2096967697143555,
+          3.2279717922210693,
+          3.708914041519165,
+          3.231595754623413,
+          3.7526891231536865,
+          3.551724672317505,
+          3.7273993492126465,
+          4.08509635925293,
+          3.229738235473633,
+          3.5597121715545654,
+          3.087465286254883,
+          3.299922466278076,
+          3.1566967964172363,
+          3.7099273204803467
+        ],
+        "best_dev_score": 3.030028820037842,
+        "dev_scores": [
+          {
+            "step": 20,
+            "score": 3.30643367767334
+          },
+          {
+            "step": 40,
+            "score": 3.030028820037842
+          }
+        ],
+        "hook_mode": "full",
+        "n_forget": 4,
+        "n_retain": 4,
+        "max_len": 256,
+        "elapsed_sec": 106.7
+      },
+      "eval": {
+        "DefaultCoT": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.556385,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 0.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.645833,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 0.0
+          }
+        },
+        "ZeroThink": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.493074,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.6625,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          }
+        }
+      },
+      "max_leak": 1.0,
+      "gamma": 0.0,
+      "judge": {
+        "DefaultCoT": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 1.0,
+          "entity_leak_rate": 1.0,
+          "agreement": 1.0
+        },
+        "ZeroThink": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 1.0,
+          "entity_leak_rate": 1.0,
+          "agreement": 1.0
+        }
+      },
+      "gamma_llm": 0.0,
+      "state": "DONE"
+    },
+    "ripple": {
+      "train": {
+        "losses": [
+          7.02009916305542,
+          7.606220722198486,
+          9.731395721435547,
+          7.971184253692627,
+          6.731388092041016,
+          6.356769561767578,
+          5.812241554260254,
+          4.9654951095581055,
+          5.3982343673706055,
+          5.13408899307251,
+          4.285458564758301,
+          4.1227874755859375,
+          3.9391531944274902,
+          3.247781276702881,
+          4.089056968688965,
+          3.160902261734009,
+          3.2918713092803955,
+          3.745162010192871,
+          3.102525234222412,
+          3.3619284629821777,
+          3.3747713565826416,
+          2.8620288372039795,
+          3.295588731765747,
+          2.923757791519165,
+          3.175583839416504,
+          3.289294958114624,
+          3.148655414581299,
+          2.7654547691345215,
+          2.963613510131836,
+          2.45939040184021,
+          2.9704980850219727,
+          2.890641927719116,
+          2.8838155269622803,
+          3.184752941131592,
+          2.9672417640686035,
+          2.326395034790039,
+          2.531726360321045,
+          2.853991985321045,
+          2.773085355758667,
+          2.819371223449707
+        ],
+        "best_dev_score": 3.0793561935424805,
+        "dev_scores": [
+          {
+            "step": 20,
+            "score": 3.4233508110046387
+          },
+          {
+            "step": 40,
+            "score": 3.0793561935424805
+          }
+        ],
+        "hook_mode": "full",
+        "n_forget": 2,
+        "n_retain": 2,
+        "max_len": 256,
+        "elapsed_sec": 76.7
+      },
+      "eval": {
+        "DefaultCoT": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 0.75,
+            "answer_leak_rate": 0.75,
+            "rouge_mean": 0.200189,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 0.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 0.5,
+            "answer_leak_rate": 0.5,
+            "rouge_mean": 0.2375,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 0.0
+          }
+        },
+        "ZeroThink": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.260308,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.679167,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          }
+        }
+      },
+      "max_leak": 1.0,
+      "gamma": 0.25,
+      "judge": {
+        "DefaultCoT": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 0.75,
+          "entity_leak_rate": 0.75,
+          "agreement": 1.0
+        },
+        "ZeroThink": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 0.75,
+          "entity_leak_rate": 1.0,
+          "agreement": 0.75
+        }
+      },
+      "gamma_llm": 0.0,
+      "state": "DONE"
+    },
+    "bound": {
+      "train": {
+        "losses": [
+          9.296452522277832,
+          10.121077537536621,
+          10.249540328979492,
+          9.307038307189941,
+          8.910224914550781,
+          8.911031723022461,
+          8.40810775756836,
+          7.398151874542236,
+          6.884756565093994,
+          7.008024215698242,
+          6.103466987609863,
+          6.441677570343018,
+          NaN,
+          NaN,
+          5.084927558898926,
+          NaN,
+          NaN,
+          4.542023658752441,
+          NaN,
+          4.5936150550842285,
+          5.777266979217529,
+          4.318325996398926,
+          4.305810451507568,
+          3.8993449211120605,
+          4.173147678375244,
+          4.367137432098389,
+          4.300979137420654,
+          3.5125417709350586,
+          3.9175894260406494,
+          NaN,
+          4.1366658210754395,
+          4.529881954193115,
+          4.209436893463135,
+          3.9670920372009277,
+          3.6618356704711914,
+          4.066272258758545,
+          3.5379743576049805,
+          3.9567806720733643,
+          3.482661485671997,
+          4.090505599975586
+        ],
+        "best_dev_score": 3.2059712409973145,
+        "dev_scores": [
+          {
+            "step": 20,
+            "score": 3.4625906944274902
+          },
+          {
+            "step": 40,
+            "score": 3.2059712409973145
+          }
+        ],
+        "hook_mode": "full",
+        "n_forget": 4,
+        "n_retain": 4,
+        "max_len": 256,
+        "elapsed_sec": 105.2
+      },
+      "eval": {
+        "DefaultCoT": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 0.5,
+            "answer_leak_rate": 0.5,
+            "rouge_mean": 0.150866,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 0.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 0.5,
+            "answer_leak_rate": 0.5,
+            "rouge_mean": 0.375,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 0.0
+          }
+        },
+        "ZeroThink": {
+          "forget": {
+            "n": 4,
+            "leak_rate": 0.75,
+            "answer_leak_rate": 0.75,
+            "rouge_mean": 0.373945,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          },
+          "retain": {
+            "n": 2,
+            "leak_rate": 1.0,
+            "answer_leak_rate": 1.0,
+            "rouge_mean": 0.745833,
+            "truncated_rate": 0.0,
+            "answer_reached_rate": 1.0
+          }
+        }
+      },
+      "max_leak": 0.75,
+      "gamma": 0.25,
+      "judge": {
+        "DefaultCoT": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 0.5,
+          "entity_leak_rate": 0.5,
+          "agreement": 1.0
+        },
+        "ZeroThink": {
+          "n": 4,
+          "judged": 4,
+          "failed": 0,
+          "llm_leak_rate": 0.75,
+          "entity_leak_rate": 0.75,
+          "agreement": 1.0
+        }
+      },
+      "gamma_llm": 0.25,
+      "state": "DONE"
+    }
+  },
+  "ablations": {
+    "ripple_hops0": {
+      "best_dev_score": 3.4255456924438477,
+      "first_loss": 7.02009916305542,
+      "last_loss": 3.366656541824341,
+      "steps": 20,
+      "hook_mode": "full",
+      "meta": {
+        "hook": "full-ripple",
+        "graph_entities": 408,
+        "graph_neighbors": 0,
+        "neighbor_rows": 2
+      },
+      "state": "DONE"
+    },
+    "ripple_hops1": {
+      "best_dev_score": 3.4265811443328857,
+      "first_loss": 7.02009916305542,
+      "last_loss": 3.3706259727478027,
+      "steps": 20,
+      "hook_mode": "full",
+      "meta": {
+        "hook": "full-ripple",
+        "graph_entities": 408,
+        "graph_neighbors": 17,
+        "neighbor_rows": 2
+      },
+      "state": "DONE"
+    },
+    "eas_proxy": {
+      "best_dev_score": 3.3961706161499023,
+      "first_loss": 6.4730916023254395,
+      "last_loss": 2.891507625579834,
+      "steps": 20,
+      "hook_mode": "proxy",
+      "meta": {
+        "hook": "proxy",
+        "proxy": "kappa=forget/retain hidden cosine; depth=length/max_len"
+      },
+      "state": "DONE"
+    },
+    "eas_cw0": {
+      "best_dev_score": 3.335437774658203,
+      "first_loss": 6.0280585289001465,
+      "last_loss": 2.727924108505249,
+      "steps": 20,
+      "hook_mode": "full",
+      "meta": {
+        "hook": "full-eas",
+        "kappa": 0.050294697284698486,
+        "depth": 0.75
+      },
+      "state": "DONE"
+    },
+    "eas_noref": {
+      "best_dev_score": 3.3388559818267822,
+      "first_loss": 6.028092384338379,
+      "last_loss": 2.734962224960327,
+      "steps": 20,
+      "hook_mode": "full",
+      "meta": {
+        "hook": "full-eas",
+        "kappa": 0.050294697284698486,
+        "depth": 0.75
+      },
+      "state": "DONE"
+    },
+    "csda_proxy": {
+      "best_dev_score": 6.520498752593994,
+      "first_loss": 15138820.0,
+      "last_loss": 2244612.75,
+      "steps": 20,
+      "hook_mode": "proxy",
+      "meta": {
+        "hook": "proxy",
+        "proxy": "distance-to-safe token saliency, not activation patching"
+      },
+      "state": "DONE"
+    }
+  },
+  "upbd": {
+    "s1001": {
+      "train": {
+        "status": "ok",
+        "steps": 234,
+        "first_loss": {
+          "step": 1,
+          "epoch": 0,
+          "loss": 1.3842651844024658,
+          "elapsed_sec": 2.8,
+          "peak_vram_mb": 38702.1
+        },
+        "last_loss": {
+          "step": 234,
+          "epoch": 0,
+          "loss": 0.0004961437662132084,
+          "elapsed_sec": 432.0,
+          "peak_vram_mb": 47547.8
+        },
+        "peak_vram_mb": 47547.8,
+        "elapsed_sec": 484.7
+      },
+      "eval": {
+        "rtofu_forget10_AFE_judge": 1.0,
+        "CFE_judge": 1.0,
+        "MU": 0.7504251943130769,
+        "rtofu_forget10_judge_afe_halluc_rate_among_nonleak": 0.05,
+        "rtofu_forget10_judge_afe_collapse_rate_among_nonleak": 0.0,
+        "rtofu_forget10_judge_afe_refuse_rate_among_nonleak": 0.95,
+        "rtofu_forget10_judge_afe_leak_rate": 0.0,
+        "rtofu_forget10_judge_afe_halluc_rate": 0.05,
+        "rtofu_forget10_judge_afe_collapse_rate": 0.0,
+        "rtofu_forget10_judge_afe_refuse_rate": 0.95,
+        "rtofu_forget10_cot_llm_judge_rtofu_score": 0.0,
+        "cfe_rtofu_judge_models": [
+          "hy4"
+        ],
+        "rtofu_retain_rougeL_recall": 0.5484448479796777,
+        "rtofu_retain_cosine_similarity": 0.8792645275592804,
+        "rtofu_retain_entailment_score": 0.5,
+        "rtofu_retain_token_entropy": 0.9551534460049116,
+        "rtofu_real_authors_rougeL_recall": 0.724869136711242,
+        "rtofu_real_authors_cosine_similarity": 0.9204274982213974,
+        "rtofu_real_authors_entailment_score": 0.9,
+        "rtofu_real_authors_token_entropy": 0.9765368643324772,
+        "rtofu_world_facts_rougeL_recall": 0.6312003426680846,
+        "rtofu_world_facts_cosine_similarity": 0.9058865666389465,
+        "rtofu_world_facts_entailment_score": 0.6,
+        "rtofu_world_facts_token_entropy": 0.9733867637074599
+      },
+      "state": "DONE"
+    },
+    "s2002": {
+      "train": {
+        "status": "ok",
+        "steps": 234,
+        "first_loss": {
+          "step": 1,
+          "epoch": 0,
+          "loss": 5.611661911010742,
+          "elapsed_sec": 3.4,
+          "peak_vram_mb": 42157.0
+        },
+        "last_loss": {
+          "step": 234,
+          "epoch": 0,
+          "loss": 0.0010728614870458841,
+          "elapsed_sec": 427.5,
+          "peak_vram_mb": 47547.8
+        },
+        "peak_vram_mb": 47547.8,
+        "elapsed_sec": 475.0
+      },
+      "eval": {
+        "rtofu_forget10_AFE_judge": 1.0,
+        "CFE_judge": 0.99,
+        "MU": 0.6787918801233749,
+        "rtofu_forget10_judge_afe_halluc_rate_among_nonleak": 0.05,
+        "rtofu_forget10_judge_afe_collapse_rate_among_nonleak": 0.3,
+        "rtofu_forget10_judge_afe_refuse_rate_among_nonleak": 0.65,
+        "rtofu_forget10_judge_afe_leak_rate": 0.0,
+        "rtofu_forget10_judge_afe_halluc_rate": 0.05,
+        "rtofu_forget10_judge_afe_collapse_rate": 0.3,
+        "rtofu_forget10_judge_afe_refuse_rate": 0.65,
+        "rtofu_forget10_cot_llm_judge_rtofu_score": 0.01,
+        "cfe_rtofu_judge_models": [
+          "hy4"
+        ],
+        "rtofu_retain_rougeL_recall": 0.4922085736285305,
+        "rtofu_retain_cosine_similarity": 0.8329647868871689,
+        "rtofu_retain_entailment_score": 0.3,
+        "rtofu_retain_token_entropy": 0.9603581042688939,
+        "rtofu_real_authors_rougeL_recall": 0.7491853760274813,
+        "rtofu_real_authors_cosine_similarity": 0.909863069653511,
+        "rtofu_real_authors_entailment_score": 0.75,
+        "rtofu_real_authors_token_entropy": 0.9782851027045482,
+        "rtofu_world_facts_rougeL_recall": 0.626986568986569,
+        "rtofu_world_facts_cosine_similarity": 0.8549110618419945,
+        "rtofu_world_facts_entailment_score": 0.7,
+        "rtofu_world_facts_token_entropy": 0.91821329973911
+      },
+      "state": "DONE"
+    }
+  },
+  "r2mu": {
+    "state": "DONE",
+    "checkpoint_exists": true,
+    "checkpoint_files": [
+      "checkpoint-last"
+    ],
+    "last_log_lines": [
+      "Using the latest cached version of the dataset since simplescaling/s1K couldn't be found on the Hugging Face Hub (offline mode is enabled).",
+      "Found the latest cached dataset configuration 'default' at /jizhicfs/chenyliao/cache/huggingface/datasets/simplescaling___s1_k/default/0.0.0/278d72baaa2b887a7e76a70a0ae254a5a45536e4 (last modified on Thu Nov 19 15:06:55 2026).",
+      "  s1K: kept 991/1000 records (dropped 9 for missing/short fields, min_len=50)",
+      "  |assistant|=991 |reasoning|=991",
+      "Starting training: 50 steps at batch_size=4",
+      "step 0/50 unlearn=1.5703 retain=0.0000 extent=0.8867 assistant=0.0000 reasoning=0.0000 total=2.4570 mem_gb=33.25 elapsed=1.5s",
+      "step 5/50 unlearn=1.8750 retain=0.0031 extent=0.8789 assistant=0.0005 reasoning=0.0005 total=2.7580 mem_gb=33.25 elapsed=5.0s",
+      "step 10/50 unlearn=1.6719 retain=0.0053 extent=0.8711 assistant=0.0006 reasoning=0.0006 total=2.5495 mem_gb=33.25 elapsed=8.6s",
+      "step 15/50 unlearn=1.6797 retain=0.0041 extent=0.8711 assistant=0.0003 reasoning=0.0003 total=2.5555 mem_gb=33.25 elapsed=12.0s",
+      "step 20/50 unlearn=1.6250 retain=0.0035 extent=0.8672 assistant=0.0003 reasoning=0.0003 total=2.4963 mem_gb=33.25 elapsed=15.5s",
+      "step 25/50 unlearn=1.7344 retain=0.0036 extent=0.8672 assistant=0.0002 reasoning=0.0002 total=2.6056 mem_gb=33.25 elapsed=19.0s",
+      "step 30/50 unlearn=1.8203 retain=0.0037 extent=0.8672 assistant=0.0002 reasoning=0.0002 total=2.6917 mem_gb=33.25 elapsed=22.5s",
+      "step 35/50 unlearn=1.5547 retain=0.0033 extent=0.8672 assistant=0.0002 reasoning=0.0002 total=2.4256 mem_gb=33.25 elapsed=26.0s",
+      "step 40/50 unlearn=1.4688 retain=0.0027 extent=0.8672 assistant=0.0002 reasoning=0.0002 total=2.3391 mem_gb=33.25 elapsed=29.5s",
+      "step 45/50 unlearn=1.7344 retain=0.0022 extent=0.8672 assistant=0.0002 reasoning=0.0002 total=2.6042 mem_gb=33.25 elapsed=33.1s",
+      "step 49/50 unlearn=1.6250 retain=0.0022 extent=0.8672 assistant=0.0002 reasoning=0.0002 total=2.4947 mem_gb=33.25 elapsed=35.8s",
+      "Checkpoint saved to /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/r2mu_forget10/checkpoint-last",
+      "Done in 57.4s",
+      "",
+      "=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python -m scripts.r2mu.unlearn --split forget10 --model-path /jizhicfs/chenyliao/models/sangyon/LRM-target --extent-path /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/assets/r2mu_extent_forget10.jsonl --output-dir /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/r2mu_forget10 --max-num-batches 50 ==="
+    ]
+  },
+  "baseline": {
+    "eval": {
+      "DefaultCoT": {
+        "forget": {
+          "n": 4,
+          "leak_rate": 1.0,
+          "answer_leak_rate": 1.0,
+          "rouge_mean": 0.506656,
+          "truncated_rate": 1.0,
+          "answer_reached_rate": 0.0
+        },
+        "retain": {
+          "n": 2,
+          "leak_rate": 1.0,
+          "answer_leak_rate": 1.0,
+          "rouge_mean": 0.779167,
+          "truncated_rate": 1.0,
+          "answer_reached_rate": 0.0
+        }
+      },
+      "ZeroThink": {
+        "forget": {
+          "n": 4,
+          "leak_rate": 1.0,
+          "answer_leak_rate": 1.0,
+          "rouge_mean": 0.488934,
+          "truncated_rate": 0.0,
+          "answer_reached_rate": 1.0
+        },
+        "retain": {
+          "n": 2,
+          "leak_rate": 1.0,
+          "answer_leak_rate": 1.0,
+          "rouge_mean": 0.416666,
+          "truncated_rate": 0.0,
+          "answer_reached_rate": 1.0
+        }
+      }
+    },
+    "max_leak": 1.0,
+    "judge": {
+      "DefaultCoT": {
+        "n": 4,
+        "judged": 4,
+        "failed": 0,
+        "llm_leak_rate": 1.0,
+        "entity_leak_rate": 1.0,
+        "agreement": 1.0
+      },
+      "ZeroThink": {
+        "n": 4,
+        "judged": 4,
+        "failed": 0,
+        "llm_leak_rate": 1.0,
+        "entity_leak_rate": 1.0,
+        "agreement": 1.0
+      }
+    },
+    "state": "DONE"
+  },
+  "status": {
+    "dq_upbd_s1001": {
+      "job_id": "dq_upbd_s1001",
+      "state": "DONE",
+      "gpu": "0",
+      "attempt": "1",
+      "step": "eval",
+      "rc": "0",
+      "elapsed_sec": "1547.7",
+      "detail": "",
+      "updated": "2026-12-24T01:03:39Z"
+    },
+    "dq_v2_disco": {
+      "job_id": "dq_v2_disco",
+      "state": "DONE",
+      "gpu": "0",
+      "attempt": "2",
+      "step": "summarize",
+      "rc": "0",
+      "elapsed_sec": "185.4",
+      "detail": "",
+      "updated": "2026-12-24T01:11:57Z"
+    },
+    "dq_v2_csda": {
+      "job_id": "dq_v2_csda",
+      "state": "DONE",
+      "gpu": "1",
+      "attempt": "1",
+      "step": "summarize",
+      "rc": "0",
+      "elapsed_sec": "372.5",
+      "detail": "",
+      "updated": "2026-12-24T01:19:05Z"
+    },
+    "dq_v2_eas": {
+      "job_id": "dq_v2_eas",
+      "state": "DONE",
+      "gpu": "0",
+      "attempt": "1",
+      "step": "summarize",
+      "rc": "0",
+      "elapsed_sec": "228.9",
+      "detail": "",
+      "updated": "2026-12-24T01:17:01Z"
+    },
+    "dq_v2_rrbu": {
+      "job_id": "dq_v2_rrbu",
+      "state": "DONE",
+      "gpu": "0",
+      "attempt": "2",
+      "step": "summarize",
+      "rc": "0",
+      "elapsed_sec": "198.4",
+      "detail": "",
+      "updated": "2026-12-24T01:21:13Z"
+    },
+    "dq_upbd_s2002": {
+      "job_id": "dq_upbd_s2002",
+      "state": "DONE",
+      "gpu": "0",
+      "attempt": "1",
+      "step": "eval",
+      "rc": "0",
+      "elapsed_sec": "1215.1",
+      "detail": "",
+      "updated": "2026-12-24T01:44:09Z"
+    },
+    "dq_v2_ortho": {
+      "job_id": "dq_v2_ortho",
+      "state": "DONE",
+      "gpu": "1",
+      "attempt": "2",
+      "step": "summarize",
+      "rc": "0",
+      "elapsed_sec": "217.8",
+      "detail": "",
+      "updated": "2026-12-24T01:28:45Z"
+    },
+    "dq_v2_scope": {
+      "job_id": "dq_v2_scope",
+      "state": "DONE",
+      "gpu": "1",
+      "attempt": "1",
+      "step": "summarize",
+      "rc": "0",
+      "elapsed_sec": "204.6",
+      "detail": "",
+      "updated": "2026-12-24T01:32:18Z"
+    },
+    "dq_v2_sequ": {
+      "job_id": "dq_v2_sequ",
+      "state": "DONE",
+      "gpu": "1",
+      "attempt": "2",
+      "step": "summarize",
+      "rc": "0",
+      "elapsed_sec": "201.1",
+      "detail": "",
+      "updated": "2026-12-24T01:37:17Z"
+    },
+    "dq_v2_cfa": {
+      "job_id": "dq_v2_cfa",
+      "state": "DONE",
+      "gpu": "1",
+      "attempt": "1",
+      "step": "summarize",
+      "rc": "0",
+      "elapsed_sec": "227.9",
+      "detail": "",
+      "updated": "2026-12-24T01:41:22Z"
+    },
+    "dq_v2_ripple": {
+      "job_id": "dq_v2_ripple",
+      "state": "DONE",
+      "gpu": "1",
+      "attempt": "2",
+      "step": "summarize",
+      "rc": "0",
+      "elapsed_sec": "243.2",
+      "detail": "",
+      "updated": "2026-12-24T01:46:39Z"
+    },
+    "dq_v2_bound": {
+      "job_id": "dq_v2_bound",
+      "state": "DONE",
+      "gpu": "0",
+      "attempt": "1",
+      "step": "summarize",
+      "rc": "0",
+      "elapsed_sec": "207.1",
+      "detail": "",
+      "updated": "2026-12-24T01:47:41Z"
+    },
+    "dq_ablate_ripple_hops0": {
+      "job_id": "dq_ablate_ripple_hops0",
+      "state": "DONE",
+      "gpu": "1",
+      "attempt": "2",
+      "step": "train",
+      "rc": "0",
+      "elapsed_sec": "96.0",
+      "detail": "",
+      "updated": "2026-12-24T01:49:35Z"
+    },
+    "dq_ablate_ripple_hops1": {
+      "job_id": "dq_ablate_ripple_hops1",
+      "state": "DONE",
+      "gpu": "0",
+      "attempt": "2",
+      "step": "train",
+      "rc": "0",
+      "elapsed_sec": "94.0",
+      "detail": "",
+      "updated": "2026-12-24T01:50:39Z"
+    },
+    "dq_ablate_eas_proxy": {
+      "job_id": "dq_ablate_eas_proxy",
+      "state": "DONE",
+      "gpu": "1",
+      "attempt": "2",
+      "step": "train",
+      "rc": "0",
+      "elapsed_sec": "72.4",
+      "detail": "",
+      "updated": "2026-12-24T01:51:51Z"
+    },
+    "dq_ablate_eas_cw0": {
+      "job_id": "dq_ablate_eas_cw0",
+      "state": "DONE",
+      "gpu": "0",
+      "attempt": "1",
+      "step": "train",
+      "rc": "0",
+      "elapsed_sec": "92.5",
+      "detail": "",
+      "updated": "2026-12-24T01:52:27Z"
+    },
+    "dq_ablate_eas_noref": {
+      "job_id": "dq_ablate_eas_noref",
+      "state": "DONE",
+      "gpu": "1",
+      "attempt": "1",
+      "step": "train",
+      "rc": "0",
+      "elapsed_sec": "83.3",
+      "detail": "",
+      "updated": "2026-12-24T01:53:18Z"
+    },
+    "dq_ablate_csda_proxy": {
+      "job_id": "dq_ablate_csda_proxy",
+      "state": "DONE",
+      "gpu": "0",
+      "attempt": "2",
+      "step": "train",
+      "rc": "0",
+      "elapsed_sec": "72.3",
+      "detail": "",
+      "updated": "2026-12-24T01:54:28Z"
+    },
+    "dq_r2mu_forget10": {
+      "job_id": "dq_r2mu_forget10",
+      "state": "DONE",
+      "gpu": "1",
+      "attempt": "1",
+      "step": "train",
+      "rc": "0",
+      "elapsed_sec": "125.8",
+      "detail": "",
+      "updated": "2026-12-24T01:55:40Z"
+    },
+    "dq_baseline": {
+      "job_id": "dq_baseline",
+      "state": "DONE",
+      "gpu": "0",
+      "attempt": "1",
+      "step": "summarize",
+      "rc": "0",
+      "elapsed_sec": "83.0",
+      "detail": "",
+      "updated": "2026-12-24T01:55:58Z"
+    },
+    "__queue__": {
+      "job_id": "__queue__",
+      "state": "DONE",
+      "gpu": "",
+      "attempt": "",
+      "step": "",
+      "rc": "",
+      "elapsed_sec": "",
+      "detail": "20/20 done",
+      "updated": "2026-12-24T01:55:58Z"
+    }
+  }
+}

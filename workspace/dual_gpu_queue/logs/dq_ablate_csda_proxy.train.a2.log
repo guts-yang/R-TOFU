@@ -14,3 +14,72 @@
 [dq_ablate_csda_proxy] step 9/20 loss=12976135.0000
 [dq_ablate_csda_proxy] step 10/20 loss=10944518.0000
 [dq_ablate_csda_proxy] step 11/20 loss=10747910.0000
+[dq_ablate_csda_proxy] step 12/20 loss=10551302.0000
+[dq_ablate_csda_proxy] step 13/20 loss=8388613.0000
+[dq_ablate_csda_proxy] step 14/20 loss=7405572.5000
+[dq_ablate_csda_proxy] step 15/20 loss=6324229.5000
+[dq_ablate_csda_proxy] step 16/20 loss=5668868.5000
+[dq_ablate_csda_proxy] step 17/20 loss=4784132.0000
+[dq_ablate_csda_proxy] step 18/20 loss=2572293.2500
+[dq_ablate_csda_proxy] step 19/20 loss=3538948.2500
+[dq_ablate_csda_proxy] step 20/20 loss=2244612.7500
+[dq_ablate_csda_proxy] dev score=6.5205
+{
+  "diagnostic_only": true,
+  "claim_level": "non-claim",
+  "method": "csda",
+  "run_id": "dq_ablate_csda_proxy",
+  "adapter": "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/results/dq_ablate_csda_proxy/adapter",
+  "hook_mode": "proxy",
+  "hook_status": "PROXY_FALLBACK",
+  "steps": 20,
+  "grad_accum": 1,
+  "n_forget": 2,
+  "n_retain": 2,
+  "max_len": 256,
+  "lr": 0.0001,
+  "strategies": [
+    "DefaultCoT",
+    "LessThink",
+    "ZeroThink",
+    "SummaryThink"
+  ],
+  "consistency_weight": 0.1,
+  "dev_scores": [
+    {
+      "step": 20,
+      "score": 6.520498752593994
+    }
+  ],
+  "best_dev_score": 6.520498752593994,
+  "losses": [
+    15138820.0,
+    13828102.0,
+    14680070.0,
+    14614536.0,
+    14024711.0,
+    13041670.0,
+    13041671.0,
+    12517382.0,
+    12976135.0,
+    10944518.0,
+    10747910.0,
+    10551302.0,
+    8388613.0,
+    7405572.5,
+    6324229.5,
+    5668868.5,
+    4784132.0,
+    2572293.25,
+    3538948.25,
+    2244612.75
+  ],
+  "meta": {
+    "hook": "proxy",
+    "proxy": "distance-to-safe token saliency, not activation patching"
+  },
+  "elapsed_sec": 37.7,
+  "note": "v2 diagnostic training; safe CoT + multi-strategy; not a claim"
+}
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/code/diagnostic_train_v2.py --method csda --run-id dq_ablate_csda_proxy --steps 20 --n-forget 2 --n-retain 2 --max-len 256 --lr 1e-4 --eval-every 20 --seed 1001 --hook-mode proxy ===

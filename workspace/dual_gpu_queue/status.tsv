@@ -16,7 +16,7 @@ dq_ablate_ripple_hops1	DONE	0	2	train	0	94.0		2026-12-24T01:50:39Z
 dq_ablate_eas_proxy	DONE	1	2	train	0	72.4		2026-12-24T01:51:51Z
 dq_ablate_eas_cw0	DONE	0	1	train	0	92.5		2026-12-24T01:52:27Z
 dq_ablate_eas_noref	DONE	1	1	train	0	83.3		2026-12-24T01:53:18Z
-dq_ablate_csda_proxy	RUNNING	0	2	train				2026-12-24T01:53:16Z
-dq_r2mu_forget10	RUNNING	1	1	train				2026-12-24T01:53:35Z
-dq_baseline	PENDING		0					2026-12-24T01:23:54Z
-__queue__	STARTED						20 jobs	2026-12-24T01:23:54Z
+dq_ablate_csda_proxy	DONE	0	2	train	0	72.3		2026-12-24T01:54:28Z
+dq_r2mu_forget10	DONE	1	1	train	0	125.8		2026-12-24T01:55:40Z
+dq_baseline	DONE	0	1	summarize	0	83.0		2026-12-24T01:55:58Z
+__queue__	DONE						20/20 done	2026-12-24T01:55:58Z

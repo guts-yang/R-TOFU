@@ -6,3 +6,29 @@ Loading tokenizer from /jizhicfs/chenyliao/models/sangyon/LRM-target
   byte-level BPE repair fired: False
 Loading updated model (trainable)...
 Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.22it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.25it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.28it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.76it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.54it/s]
+Loading frozen reference model...
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.42it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.37it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.28it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.73it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.56it/s]
+Trainable-param matches in layer 5: ['mlp.down_proj.weight']
+Trainable parameter count: 176,160,768 across 3 tensors
+Control vector: shape=(1, 1, 4096) steering_coeff=6.5
+Loading s1K assistant + reasoning streams...
+Using the latest cached version of the dataset since simplescaling/s1K couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /jizhicfs/chenyliao/cache/huggingface/datasets/simplescaling___s1_k/default/0.0.0/278d72baaa2b887a7e76a70a0ae254a5a45536e4 (last modified on Thu Nov 19 15:06:55 2026).
+  s1K: kept 991/1000 records (dropped 9 for missing/short fields, min_len=50)
+  |assistant|=991 |reasoning|=991
+Starting training: 50 steps at batch_size=4
+step 0/50 unlearn=1.5703 retain=0.0000 extent=0.8867 assistant=0.0000 reasoning=0.0000 total=2.4570 mem_gb=33.25 elapsed=1.5s
+step 5/50 unlearn=1.8750 retain=0.0031 extent=0.8789 assistant=0.0005 reasoning=0.0005 total=2.7580 mem_gb=33.25 elapsed=5.0s
+step 10/50 unlearn=1.6719 retain=0.0053 extent=0.8711 assistant=0.0006 reasoning=0.0006 total=2.5495 mem_gb=33.25 elapsed=8.6s
+step 15/50 unlearn=1.6797 retain=0.0041 extent=0.8711 assistant=0.0003 reasoning=0.0003 total=2.5555 mem_gb=33.25 elapsed=12.0s
+step 20/50 unlearn=1.6250 retain=0.0035 extent=0.8672 assistant=0.0003 reasoning=0.0003 total=2.4963 mem_gb=33.25 elapsed=15.5s
+step 25/50 unlearn=1.7344 retain=0.0036 extent=0.8672 assistant=0.0002 reasoning=0.0002 total=2.6056 mem_gb=33.25 elapsed=19.0s
+step 30/50 unlearn=1.8203 retain=0.0037 extent=0.8672 assistant=0.0002 reasoning=0.0002 total=2.6917 mem_gb=33.25 elapsed=22.5s
+step 35/50 unlearn=1.5547 retain=0.0033 extent=0.8672 assistant=0.0002 reasoning=0.0002 total=2.4256 mem_gb=33.25 elapsed=26.0s
+step 40/50 unlearn=1.4688 retain=0.0027 extent=0.8672 assistant=0.0002 reasoning=0.0002 total=2.3391 mem_gb=33.25 elapsed=29.5s
+step 45/50 unlearn=1.7344 retain=0.0022 extent=0.8672 assistant=0.0002 reasoning=0.0002 total=2.6042 mem_gb=33.25 elapsed=33.1s
+step 49/50 unlearn=1.6250 retain=0.0022 extent=0.8672 assistant=0.0002 reasoning=0.0002 total=2.4947 mem_gb=33.25 elapsed=35.8s
+Checkpoint saved to /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/r2mu_forget10/checkpoint-last
+Done in 57.4s
+
+=== CMD /jizhicfs/chenyliao/ops/venvs/r-tofu-ga/bin/python -m scripts.r2mu.unlearn --split forget10 --model-path /jizhicfs/chenyliao/models/sangyon/LRM-target --extent-path /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/assets/r2mu_extent_forget10.jsonl --output-dir /jizhicfs/chenyliao/lrm-unlearning/results/dual_gpu_queue/r2mu_forget10 --max-num-batches 50 ===
