@@ -1,8 +1,8 @@
 """Path registry. All code/results live under WORKSPACE; datasets and models are read-only."""
 from pathlib import Path
 
-WORKSPACE = Path("/usr/local/workspace/R-TOFU/workspace")
-REPO = Path("/usr/local/workspace/R-TOFU")
+REPO = Path(__file__).resolve().parents[2]
+WORKSPACE = REPO / "workspace"
 ASU_ROOT = Path("/jizhicfs/chenyliao")
 
 CODE = WORKSPACE / "code"
