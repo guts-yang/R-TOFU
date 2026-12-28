@@ -7,3 +7,6 @@ workspace/logs
 workspace/results
 
 .agent
+
+# idea 流程调用日志（含完整 prompt/response，约 1.5 MB，本地留存即可）
+workspace/idea-stage/benchmark-auto/.aris/cache/

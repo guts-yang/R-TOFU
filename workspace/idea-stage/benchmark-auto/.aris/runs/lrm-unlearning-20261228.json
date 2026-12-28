@@ -1,0 +1,449 @@
+{
+  "run_id": "lrm-unlearning-20261228",
+  "created": "2026-12-28T19:54:26+0800",
+  "updated": "2026-12-28T20:29:19+0800",
+  "executor": "tools/idea_auto.py",
+  "roles": {
+    "generator": "gpt",
+    "editor": "hy4",
+    "scorer": "hy4",
+    "reviewers": [
+      "hy4",
+      "deepseek"
+    ],
+    "arbiter": "gemini",
+    "proposer": "hy4"
+  },
+  "config_files": [
+    "<repo>/.env（运行时由 tools/llm_client.py 解析；本文件不记录密钥）"
+  ],
+  "phases": [
+    {
+      "phase": "mine",
+      "started": "2026-12-28T19:54:26+0800",
+      "status": "done",
+      "updated": "2026-12-28T19:56:39+0800",
+      "artifacts": [
+        "workspace/idea-stage/benchmark-auto/idea-stage/IDEA_CANDIDATES.json"
+      ],
+      "note": "8 个候选"
+    },
+    {
+      "phase": "score",
+      "started": "2026-12-28T19:56:45+0800",
+      "status": "done",
+      "updated": "2026-12-28T20:06:13+0800",
+      "artifacts": [
+        "workspace/idea-stage/benchmark-auto/idea-stage/IDEA_SCORES.json"
+      ],
+      "note": "8 个候选已评分"
+    },
+    {
+      "phase": "crosscheck",
+      "started": "2026-12-28T20:06:19+0800",
+      "status": "done",
+      "updated": "2026-12-28T20:22:34+0800",
+      "artifacts": [
+        "workspace/idea-stage/benchmark-auto/idea-stage/CROSSCHECK.json",
+        "workspace/idea-stage/benchmark-auto/refine-logs/AUTO_REVIEW.md"
+      ],
+      "note": "证据门 PASS"
+    },
+    {
+      "phase": "propose",
+      "started": "2026-12-28T20:26:18+0800",
+      "status": "done",
+      "updated": "2026-12-28T20:29:19+0800",
+      "artifacts": [
+        "workspace/idea-stage/benchmark-auto/I2-用带真值盲控拆分遗忘失败、覆盖不足与裁判失准/proposal.md"
+      ],
+      "note": "1 个 idea 各一个子文件夹；推荐 I2"
+    }
+  ],
+  "receipts": [
+    {
+      "stage": "crosscheck",
+      "idea_id": "I2",
+      "profile": "hy4",
+      "order": "A",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "2a2ce09c590c4dd3b416e830f6b57fed",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I2",
+      "profile": "hy4",
+      "order": "B",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "541945b01386449aaaee8e45e76e106c",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I2",
+      "profile": "deepseek",
+      "order": "A",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "response_id": "ace304d6-79ab-4d6d-b9d7-bbe4447165f7",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I2",
+      "profile": "deepseek",
+      "order": "B",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "response_id": "92d1b8c0-8fde-4c36-900f-e8dc347418c3",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I4",
+      "profile": "hy4",
+      "order": "A",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "9cb1de51c6d8426fa955750862646ea6",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I4",
+      "profile": "hy4",
+      "order": "B",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "90a521616a654df4bf4d24c68072830f",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I4",
+      "profile": "deepseek",
+      "order": "A",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "response_id": "25eed09a-432d-41b0-9b08-5f4b74fccfb9",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 5.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I4",
+      "profile": "deepseek",
+      "order": "B",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "response_id": "f316d3e8-e9eb-4172-ba96-e620714d3c65",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 5.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I1",
+      "profile": "hy4",
+      "order": "A",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "a2952b697eac4f7da5845718df22fa18",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I1",
+      "profile": "hy4",
+      "order": "B",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "54f5f9059ead4b1ca2b08d262b420448",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I1",
+      "profile": "deepseek",
+      "order": "A",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "response_id": "07b516bb-82c9-4c00-84b3-76a0ceb5ee77",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 5.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I1",
+      "profile": "deepseek",
+      "order": "B",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "response_id": "d7f79125-e718-4195-8874-4ae0631a2789",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 5.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I5",
+      "profile": "hy4",
+      "order": "A",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "41c416a8decf4697a0024df93c46ec5c",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I5",
+      "profile": "hy4",
+      "order": "B",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "432207de2c05440d869781ffc0035b53",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I5",
+      "profile": "deepseek",
+      "order": "A",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "response_id": "59fea0bd-9384-4e64-9e2a-851f21c2ffd7",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 5.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I5",
+      "profile": "deepseek",
+      "order": "B",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "response_id": "12ddf36a-ad03-47e9-a676-a4fd5d062a81",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I6",
+      "profile": "hy4",
+      "order": "A",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "2bba08c7c83f47ff968b0778b9d961ef",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I6",
+      "profile": "hy4",
+      "order": "B",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "a807d95ec3ab404dba28adf97c01a6ab",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I6",
+      "profile": "deepseek",
+      "order": "A",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "response_id": "0965d686-d41c-4ec1-bc78-615315aa64fe",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I6",
+      "profile": "deepseek",
+      "order": "B",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "response_id": "c3eeaec2-64d1-4ad0-9855-01badca39c80",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I7",
+      "profile": "hy4",
+      "order": "A",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "12ecbd5abdb045e99d4ff4767435bf42",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I7",
+      "profile": "hy4",
+      "order": "B",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "a5d632ecd0444877931b8f9aa9177ac3",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I7",
+      "profile": "deepseek",
+      "order": "A",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "response_id": "8ad9aae4-55bb-4f45-98c4-9664cd1a5de6",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I7",
+      "profile": "deepseek",
+      "order": "B",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "response_id": "aed14c1b-5b07-4250-8529-63857e385376",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I3",
+      "profile": "hy4",
+      "order": "A",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "b14322db4f8046adaa072850b925dd12",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I3",
+      "profile": "hy4",
+      "order": "B",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "eb6e04f0d2c9460fb18cb9dd15360ae0",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I3",
+      "profile": "deepseek",
+      "order": "A",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "response_id": "b6b07881-af26-446a-92ca-f74e88328a36",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I3",
+      "profile": "deepseek",
+      "order": "B",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "response_id": "ed6de1ae-ec45-4fef-b58e-b6d35c010d62",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 5.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I8",
+      "profile": "hy4",
+      "order": "A",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "6c296c0884ec41b5bcf182b7ef5b1b21",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I8",
+      "profile": "hy4",
+      "order": "B",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "3f02e777af9748c5a3a66f67a1117515",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 6.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I8",
+      "profile": "deepseek",
+      "order": "A",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "response_id": "cae00b7e-1a4d-46c9-8947-831ababd9c5a",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 5.0
+    },
+    {
+      "stage": "crosscheck",
+      "idea_id": "I8",
+      "profile": "deepseek",
+      "order": "B",
+      "model": "deepseek-flash",
+      "family": "deepseek",
+      "response_id": "4ed45e7a-20c8-4b6f-8edb-cb898487f42d",
+      "verdict": "PROCEED_WITH_CAUTION",
+      "score_1_10": 5.0
+    },
+    {
+      "stage": "propose",
+      "idea_id": "I2",
+      "profile": "hy4",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "ac15ce66f5424d71b40b46953b57718b",
+      "artifact": "workspace/idea-stage/benchmark-auto/I2-用带真值盲控拆分遗忘失败、覆盖不足与裁判失准/proposal.md"
+    },
+    {
+      "stage": "propose",
+      "idea_id": "I2",
+      "profile": "hy4",
+      "model": "hy4",
+      "family": "hunyuan",
+      "response_id": "ad9db0380c1e4147b920a186e2a48aa2",
+      "artifact": "workspace/idea-stage/benchmark-auto/I2-用带真值盲控拆分遗忘失败、覆盖不足与裁判失准/proposal.md"
+    }
+  ],
+  "gate": {
+    "verdict": "PASS",
+    "reasons": [],
+    "recommended": "I2",
+    "recommended_title": "用带真值盲控拆分遗忘失败、覆盖不足与裁判失准",
+    "review_families": [
+      "deepseek",
+      "hunyuan"
+    ],
+    "self_review_risk": false,
+    "needs_third_family_review": [],
+    "note": "BLOCKED 时不得声称已交叉验证通过；self_review_risk=true 时需第三模型族复核",
+    "checked_at": "2026-12-28T20:22:34+0800"
+  }
+}
