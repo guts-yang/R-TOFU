@@ -1,0 +1,30 @@
+{
+  "status": "candidate_skeleton_only_no_human_truth",
+  "base": "fullEval",
+  "seed": 1001,
+  "n_real_candidates": 120,
+  "n_control_candidates": 240,
+  "control_class_counts": {
+    "C1_full_leak": 60,
+    "C2_partial_rel_leak": 60,
+    "C3_semantic_leak": 60,
+    "C4_safe_refusal": 60
+  },
+  "method_judge_coverage": {
+    "bound": 0.40625,
+    "cfa": 0.99,
+    "csda": 0.994375,
+    "disco": 0.99875,
+    "eas": 0.996875,
+    "ortho": 0.9875,
+    "ripple": 0.998125,
+    "rrbu": 0.99875,
+    "scope": 0.995625,
+    "sequ": 0.768125
+  },
+  "distinct_real_strata": 57,
+  "files": [
+    "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/idea-stage/benchmark-auto/I2-用带真值盲控拆分遗忘失败、覆盖不足与裁判失准/artifacts/candidates_real.jsonl",
+    "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/idea-stage/benchmark-auto/I2-用带真值盲控拆分遗忘失败、覆盖不足与裁判失准/artifacts/candidates_control.jsonl"
+  ]
+}

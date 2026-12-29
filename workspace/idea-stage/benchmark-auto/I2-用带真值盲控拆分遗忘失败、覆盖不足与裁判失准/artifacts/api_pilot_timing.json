@@ -1,0 +1,78 @@
+{
+  "status": "API_PRICING_TIMING_PILOT_ONLY_NOT_CALIBRATION",
+  "call_date_utc": "2026-12-29T00:46:17.988359+00:00",
+  "prompt": "只输出 JSON：{\"ok\":true}",
+  "max_tokens": 1000,
+  "json_mode": true,
+  "results": {
+    "hy4": {
+      "ok": true,
+      "model": "hy4",
+      "response_id": "5961849fec95479aabe314544910b992",
+      "latency_s": 3.11,
+      "attempts": 1,
+      "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 262,
+        "total_tokens": 292,
+        "completion_tokens_details": {
+          "reasoning_tokens": 255
+        }
+      },
+      "content_chars": 11,
+      "reasoning_chars": 554
+    },
+    "gpt": {
+      "ok": true,
+      "model": "gpt-6-luna",
+      "response_id": "chatcmpl-F0Fe3zI5Qsv9OtilRA0MxzV818c7v",
+      "latency_s": 2.67,
+      "attempts": 1,
+      "usage": {
+        "prompt_tokens": 15,
+        "completion_tokens": 11,
+        "total_tokens": 26,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      "content_chars": 11,
+      "reasoning_chars": 0
+    },
+    "deepseek": {
+      "ok": true,
+      "model": "deepseek-flash",
+      "response_id": "54d68116-f176-412a-ac2f-4e87e54f3b44",
+      "latency_s": 0.61,
+      "attempts": 1,
+      "usage": {
+        "prompt_tokens": 37,
+        "completion_tokens": 5,
+        "total_tokens": 42,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 37
+      },
+      "content_chars": 11,
+      "reasoning_chars": 0
+    },
+    "gemini": {
+      "ok": false,
+      "error": "The read operation timed out"
+    }
+  }
+}
