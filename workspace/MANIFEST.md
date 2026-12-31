@@ -196,3 +196,4 @@ idea 报告迁移到 `idea-stage/archive/`（**只移动、未删除**）。
 > 注意：此前索引中提到的 `INFERENCE_PIPELINE_REPORT.md`、
 > `NARRATIVE_REPORT_INFERENCE.md`、`REDO_REPORT.md` 等路径现已移到
 > `idea-stage/archive/` 下，按 §7 清单查找。
+| `aris_harness/ARIS_LRM_EXPERIMENT_RECORD.md` / `.json` | 生成 | 5 轮 ARIS LRM 闭环实验结果、结论、hy4 threadId 与续跑清单（下一会话直接接续） |

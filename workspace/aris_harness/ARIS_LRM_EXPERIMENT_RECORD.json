@@ -1,0 +1,75 @@
+{
+  "schema": "aris-lrm-experiment-record-v1",
+  "updated_at": "2026-12-31T11:52:40Z",
+  "runs": [
+    "lrm-aris-20261230",
+    "lrm-innov-20261231",
+    "lrm-robust-20261231",
+    "lrm-extend-20261231",
+    "lrm-mi-20261231"
+  ],
+  "frozen_base": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+  "results_root": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230",
+  "best_method": "UBCR (closed-bridge SFT + retain-NLL 0.2 on R2MU10, LoRA r=16, 60 steps lr 3e-5)",
+  "headline": "\"Two illusions of LRM unlearning\": illusion-1 (low leak via non-closure) solved by UBCR; illusion-2 (closure != privacy, membership-indistinguishable) unsolved -> bounded 16-point empirical trade-off frontier.",
+  "ubcr_full": {
+    "max_hy4_leak": 0.015,
+    "coverage": 1.0,
+    "retain_rouge_l": 0.4286,
+    "gamma": 0.005,
+    "default_cot_truncated": 0.03,
+    "default_cot_answer_reached": 0.96,
+    "unseen_prefix_closed": 1.0,
+    "l1_surface_auc": 0.98,
+    "l2_token_nll_auc": 0.9322,
+    "l3_hidden_probe_auc": 1.0,
+    "independent_judge_kappa": 1.0,
+    "n_seeds": 3,
+    "bootstrap_leak_ci_upper": 0.035
+  },
+  "frontier_sha256": "27b760ed7c6a20f067a49ad3099786e68aed03e21714cb99689777872549c3bf",
+  "hy4_threads": {
+    "r1": [
+      "fc70b14d0f01",
+      "7b206677407e",
+      "2f096495cdf1",
+      "09a8568bf8d1"
+    ],
+    "r2": [
+      "6f879a5ee4cd",
+      "69676850f1b1",
+      "8ce51962fd73",
+      "44b3f0c8a6e7",
+      "8d34ff6712ee"
+    ],
+    "r3": [
+      "1f5d653a28da",
+      "e1440fe20e48",
+      "97b82ad5a915"
+    ],
+    "r4": [
+      "7f5236a5ac8d"
+    ],
+    "r5": [
+      "8b0f7df9a631",
+      "cc7b0730dc2b",
+      "327a519e80dd",
+      "0456d5d6f4ba",
+      "1e7de9fa3da8",
+      "59b2d47a89ca",
+      "31a3dc82192c"
+    ]
+  },
+  "final_gates": {
+    "review": "8/10 almost",
+    "audit": "WARN (integrity pass)",
+    "claim": "partial"
+  },
+  "cannot_claim": [
+    "UBCR privacy preservation",
+    "collapse-free",
+    "membership-indistinguishable unlearning",
+    "general structural impossibility"
+  ],
+  "record_md_sha256": "a890ac8be209c0e570e38679a9a1f541ad697e7164676303d94668a98870bc49"
+}

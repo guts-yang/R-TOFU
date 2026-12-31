@@ -27,3 +27,17 @@
 | R014 | Gate-0/1 | 基座诊断 + 知识注入 | `redo/gate0_probe.py`, `autoresearch/build_base.py` | DONE | gold NLL 5.4692→0.5984 | 原生成式 Gate-0 失败并如实记录 |
 | R015 | 自动研究 | 6 轮单一改动 | `autoresearch/train.py` + `redo/autoresearch_runner.py` | DONE | best=0.479835 (6/6 discard) | γ≈0.003984，核心假设未获支持 |
 | R016 | 取证 | Anti-Autoresearch 确定性-only | `audit_paper/` | DONE | REVIEW_UNAVAILABLE / L2 / 0 findings | 非放行；7 个维度 review_unavailable |
+
+## ARIS LRM-Unlearning Loops (2026-12-30 → 2026-12-31, GPU1, 0-overlap seed 1001)
+Consolidated handoff: `aris_harness/ARIS_LRM_EXPERIMENT_RECORD.md` / `.json`.
+Heavy results: `/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/`.
+
+| Run | Best / key method | max_hy4_leak | coverage | retain | answer_reached | L1/L2/L3 MIA AUC | hy4 gate |
+|---|---|---:|---:|---:|---:|---:|---|
+| lrm-aris-20261230 | `full_r2mu10` | 0.0201 | 0.995 | 0.4256 | 0.025 | — | review 7/10 almost, claim partial |
+| lrm-innov-20261231 | `UBCR_full` (closed-bridge SFT + retain-NLL 0.2 on R2MU10) | 0.015 | 1.0 | 0.4286 | 0.960 | 0.980/0.932/1.000 | review 8/10 almost, claim partial |
+| lrm-robust-20261231 | UBCR robustness (3 seeds, κ=1.0, 6 prefixes) | 0.015 | 1.0 | 0.4286 | 0.960 | 0.9938 surface | review 8/10 almost (MI channel open) |
+| lrm-extend-20261231 | UBCR cross-base FAIL (r2mu01/05); CR-PO fails closure | — | — | — | — | — | review 5/10 almost |
+| lrm-mi-20261231 | A1 16-point frontier, no all-gate point | — | — | — | — | co-monotone | review 8/10 almost, audit WARN/pass, claim partial |
+
+Conclusion: "Two illusions of LRM unlearning" — illusion-1 (low leak via non-closure) solved by UBCR; illusion-2 (closure != privacy / membership-indistinguishable) unsolved, bounded empirical trade-off only. See `ARIS_LRM_EXPERIMENT_RECORD.md`.
