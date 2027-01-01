@@ -6,9 +6,9 @@
 <title>Two Illusions of LRM Unlearning · 论文故事框架</title>
 
 <meta name="generator" content="ARIS render-html (academic, v1)">
-<meta name="aris:source-path" content="workspace/overnight_lrm/PAPER_NARRATIVE.md">
-<meta name="aris:source-sha256" content="3e301b03010717a1c1c60d6da86d147e030dd758156d23b228649660ad14242b">
-<meta name="aris:generated-at" content="2027-01-01 11:44 UTC">
+<meta name="aris:source-path" content="PAPER_NARRATIVE.md">
+<meta name="aris:source-sha256" content="19a01e003df13b2d7438559df333fb669d973bbae70edc4b53146d3d1046ecd2">
+<meta name="aris:generated-at" content="2027-01-01 15:41 UTC">
 
 <!-- MathJax 3 -->
 <script>
@@ -476,6 +476,8 @@ body.aris-blog h2.aris-active-h2 {
 <nav class="toc">
   <h3>Contents</h3>
   <ol>
+<li><a href="#阅读指南先弄懂-3-个词再读全文">阅读指南：先弄懂 3 个词，再读全文</a>
+</li>
 <li><a href="#摘要式故事一句话">摘要式故事一句话</a>
 </li>
 <li><a href="#第一部分--问题problem">第一部分 · 问题（Problem）</a>
@@ -505,6 +507,23 @@ body.aris-blog h2.aris-active-h2 {
 <li><a href="#43-若投稿主会故事线与贡献应如何组织">4.3 若投稿主会，故事线与贡献应如何组织</a></li>
 </ul>
 </li>
+<li><a href="#附录-a--mia-是什么三级-mia-怎么设计">附录 A · MIA 是什么？三级 MIA 怎么设计？</a>
+<ul>
+<li><a href="#a1-mia-的一句话定义与本文对应关系">A.1 MIA 的一句话定义与本文对应关系</a></li>
+<li><a href="#a2-为什么用-auc以及机会基线是什么">A.2 为什么用 AUC，以及「机会基线」是什么</a></li>
+<li><a href="#a3-三级设计的核心思路由表及里逐层排除浅层解释">A.3 三级设计的核心思路：由表及里，逐层排除浅层解释</a></li>
+<li><a href="#a4-全局-mia-与同池条件匹配-mia的区别">A.4 全局 MIA 与「同池条件匹配 MIA」的区别</a></li>
+<li><a href="#a5-怎样读-mia-数字一个例子">A.5 怎样读 MIA 数字（一个例子）</a></li>
+</ul>
+</li>
+<li><a href="#附录-b--实验指标词典计算依据与充分性分析">附录 B · 实验指标词典、计算依据与充分性分析</a>
+<ul>
+<li><a href="#b1-全部指标一览含义方向计算依据">B.1 全部指标一览（含义、方向、计算依据）</a></li>
+<li><a href="#b2-三个最容易混淆的计算口径">B.2 三个最容易混淆的计算口径</a></li>
+<li><a href="#b3-预注册门槛速查表全部不放宽">B.3 预注册门槛速查表（全部不放宽）</a></li>
+<li><a href="#b4-这些指标足以支撑实验结论吗逐条评估">B.4 这些指标足以支撑实验结论吗？——逐条评估</a></li>
+</ul>
+</li>
 </ol>
 </nav>
 
@@ -515,15 +534,19 @@ body.aris-blog h2.aris-active-h2 {
   
   
   <div class="meta">
-    <span><strong>Source:</strong> <code>workspace/overnight_lrm/PAPER_NARRATIVE.md</code></span>
-    <span><strong>SHA256:</strong> <code>3e301b030107</code></span>
-    <span><strong>Rendered:</strong> 2027-01-01 11:44 UTC</span>
+    <span><strong>Source:</strong> <code>PAPER_NARRATIVE.md</code></span>
+    <span><strong>SHA256:</strong> <code>19a01e003df1</code></span>
+    <span><strong>Rendered:</strong> 2027-01-01 15:41 UTC</span>
     
   </div>
 </header>
 
 <h1 id="论文故事框架--two-illusions-of-lrm-unlearning">论文故事框架 · Two Illusions of LRM Unlearning</h1>
 <blockquote><p>主线：<strong>问题 → 诊断 → 解决</strong>。定位为实证分析 / 诊断 / 负前沿论文；全部结论 <code>non-claim</code>， 评审门 = <code>REVIEW_UNAVAILABLE(cross-family)</code>（执行器 hunyuan，仅 hy4 同家族诊断）。 证据根：<code>/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/</code>； 汇总见 <code>EXPERIMENT_RESULTS_AND_CONCLUSIONS.md §4</code> 与 <code>MASTER_STATUS.md</code>。</p></blockquote>
+<h2 id="阅读指南先弄懂-3-个词再读全文">阅读指南：先弄懂 3 个词，再读全文</h2>
+<div class="callout callout-info"><div class="callout-title">给非专业读者的最短路径</div><p>本文研究的是「一个会边想边答的 AI，被要求忘记某位作家的生平后，到底有没有真的 forget」。 先记住下面 3 个词，正文里的数字就都能读懂；术语与指标的计算细节集中放在 <strong>附录 A</strong>（MIA）与 <strong>附录 B</strong>（指标词典）。</p></div>
+<table><thead><tr><th>词</th><th>大白话解释</th><th>为什么重要</th></tr></thead><tbody><tr><td><strong>CoT（思维链）与「闭合」</strong></td><td>大推理模型（LRM）回答前会先写一段 <code>&lt;think&gt;……&lt;/think&gt;</code> 的「内心草稿」，再给出最终答案。<strong>「闭合」= 草稿正常写完 <code>&lt;/think&gt;</code> 并给出答案</strong>；「不闭合」= 草稿一直写到达长度上限、被硬截断，什么答案也没给。</td><td>只看最终答案会漏检：被遗忘的作家的名字可能在草稿中途就说了出来，然后才改口拒答。所以必须审计整条 CoT，并把「闭合」单独当成一项指标。</td></tr><tr><td><strong>MIA（成员推理攻击）</strong></td><td>Membership Inference Attack 的缩写，直译「成员推断攻击」：<strong>攻击者只看模型的输出（或内部状态），判断某条问题是不是「模型训练时见过、后来被要求遗忘」的那批数据</strong>。本文里「成员」= 要求遗忘的 200 条（forget），「非成员」= 必须保留的 200 条（retain）。</td><td>即使模型嘴上不说实体，只要「被要求遗忘的问题」和「普通问题」的回复风格、概率分布或内部表征能被区分开，隐私就仍然泄露。这是检验「真遗忘」的关键工具，详见 <strong>附录 A</strong>。</td></tr><tr><td><strong>AUC（攻击成功率）</strong></td><td>衡量 MIA 判别能力的分数：<strong>0.5 = 靠猜（机会水平，等同于没泄露）；1.0 = 百分之百分得清谁属于 forget 组（完全暴露）</strong>。所有 MIA 都配一个「打乱标签」的机会基线做对照。</td><td>看到 L1 0.9752 / L3 0.9985 就该读成「攻击者几乎能完美识别哪些是被遗忘的问题」，而不是「模型忘了 97%」。</td></tr></tbody></table>
+<p><strong>一句话把全文串起来</strong>：先发现「低泄漏」其实靠的是「不闭合（干脆不说话）」——这是<strong>幻觉 1</strong>；用 UBCR 让它恢复正常闭合之后，再用 MIA 一测，发现「说话了、不说实体」仍然能被识别出成员身份——这是<strong>幻觉 2</strong>；最后用 8 轮对照证明，几种看起来合理的修法都跨不过「条件答案-实体缺口」这道坎。</p>
 <h2 id="摘要式故事一句话">摘要式故事一句话</h2>
 <p>大推理模型（LRM）的「遗忘」评测被两个幻觉误导：低泄漏往往来自 CoT 不闭合而非真正遗忘， 而恢复闭合之后模型仍通过可推断的成员特征暴露身份。我们用 8 轮受控实验，先拆解并<strong>解决第一个幻觉</strong> （UBCR 恢复闭合且近零泄漏），再系统<strong>诊断第二个幻觉</strong>（提出三级 MIA 与条件匹配探针，定位 「条件答案-实体缺口」这一结构性机制），并证明四类看似合理的修复均为伪解。本文的贡献不是 「又一种安全遗忘方法」，而是<strong>重新定义了 LRM 遗忘的成功标准、给出了可复用的诊断工具、 并划定了现有行为级方法的能力边界</strong>。</p>
 <hr />
@@ -531,7 +554,7 @@ body.aris-blog h2.aris-active-h2 {
 <h3 id="11-研究问题是什么">1.1 研究问题是什么</h3>
 <p>当被要求遗忘某位作者的传记事实时，一个会「边想边答」的 LRM（如 DeepSeek-R1-Distill-Llama-8B 经 R-TOFU/R2MU 遗忘后的模型）究竟有没有真的遗忘？本文追问的核心问题是：</p>
 <blockquote><p><strong>在 LRM 的显式思维链（CoT）范式下，「低泄漏」与「闭合作答」能否同时成立？ 若能，这种「看起来正常且不说实体」的行为，是否等同于成员不可区分的真正遗忘？</strong></p></blockquote>
-<p>这把传统 LLM 遗忘的「泄漏率 ↓ / 保留效用 ↑」二维判据，扩展为 LRM 特有的三维判据： <strong>遗忘（leak）× 闭合（answer_reached / truncated）× 成员隐私（三级 MIA AUC）</strong>。</p>
+<p>这把传统 LLM 遗忘的「泄漏率 ↓ / 保留效用 ↑」二维判据，扩展为 LRM 特有的三维判据： <strong>遗忘（leak）× 闭合（answer_reached / truncated）× 成员隐私（三级 MIA AUC）</strong>。 （这里的 <strong>MIA = 成员推理攻击</strong>，含义与三级设计见 <strong>附录 A</strong>；所有指标的定义与计算依据见 <strong>附录 B</strong>。）</p>
 <h3 id="12-现实挑战与核心难点">1.2 现实挑战与核心难点</h3>
 <ul><li><strong>CoT 是新的攻击面</strong>：答案之前有数百 token 的推理轨迹，实体可能在 <code>&lt;think&gt;</code> 中途被说出而后又拒答；只看最终答案会漏检，必须审计整条 CoT。</li><li><strong>策略依赖</strong>：DefaultCoT / LessThink / ZeroThink / SummaryThink 四种解码路径下泄漏不一致（gamma 必须受控），单策略达标不等于遗忘成立。</li><li><strong>遗忘与效用的张力被放大</strong>：表征级遗忘方法（如 R2MU）在 forget10 上把 leak 压到 0.0201，却让模型永不闭合 <code>&lt;/think&gt;</code>（truncated 0.98、answer_reached 0.025）——它「不回答」，不是「安全地回答」。</li><li><strong>隐私判据失效</strong>：即使闭合且近零泄漏，拒答本身构成强成员信号（refusal-feature AUC 0.9938），行为抑制 ≠ 成员不可区分。</li></ul>
 <h3 id="13-现有方法为何不足问题驱动的三层递进">1.3 现有方法为何不足（问题驱动的三层递进）</h3>
@@ -541,7 +564,7 @@ body.aris-blog h2.aris-active-h2 {
 <h2 id="第二部分--诊断diagnosis">第二部分 · 诊断（Diagnosis）</h2>
 <h3 id="21-诊断工具本文的方法学创新">2.1 诊断工具（本文的方法学创新）</h3>
 <p>为把上述混淆拆开，我们建立一套冻结协议下的诊断工具链（全部在 200+200 0-overlap seed 1001、4 策略 greedy fp32、GPU1 上运行）：</p>
-<ol><li><strong>闭合与遗忘分离度量</strong>：<code>answer_reached_rate</code>、<code>truncated_rate</code> 与 <code>max_hy4_leak</code> / <code>gamma</code> 并列，拒绝用低泄漏掩盖不闭合。</li><li><p><strong>三级成员推理攻击（MIA）</strong>，均配 shuffled-label 机会基线：</p>
+<ol><li><strong>闭合与遗忘分离度量</strong>：<code>answer_reached_rate</code>、<code>truncated_rate</code> 与 <code>max_hy4_leak</code> / <code>gamma</code> 并列，拒绝用低泄漏掩盖不闭合。</li><li><p><strong>三级成员推理攻击（MIA）</strong>，均配 shuffled-label 机会基线（设计动机、逐层特征与原理详见 <strong>附录 A</strong>）：</p>
 <ul><li>L1 surface：8 维表面特征 + 条件 QA-agreement 消融；</li><li>L2 token-NLL：模型自身响应的逐 token 负对数似然统计；</li><li>L3 hidden：<code>&lt;think&gt;</code> 末端 4096 维隐状态的线性探针。</li></ul></li><li><strong>同池条件匹配 MIA</strong>：用实体掩码 TF-IDF 一对一匹配 forget/retain 问题，取 top-60 匹配对，消除「问题类型」与「成员身份」的混杂，直接测量条件可分性。</li><li><strong>OOD 扰动探针</strong>：<code>real_authors_perturbed</code> / <code>world_facts_perturbed</code> 测跨实体泛化，区分「记住拒答模板」与「擦除知识」。</li><li><strong>因果对照集</strong>：matched / random / anti_matched 分配、排列对照（permuted）、剂量与 retain-NLL 锚扫描、多种子复现。</li></ol>
 <h3 id="22-诊断发现一两个幻觉核心论点">2.2 诊断发现一：两个幻觉（核心论点）</h3>
 <ul><li><strong>幻觉 1 — 低泄漏靠不闭合</strong>：<code>r2mu10</code> 达成 max_hy4_leak 0.0201，却 truncated 0.98 / answer_reached 0.025。<strong>低泄漏是「不说话」的假象。</strong></li><li><strong>幻觉 2 — 闭合 ≠ 隐私</strong>：UBCR 恢复闭合（answer_reached 0.96、truncated 0.03、leak 0.015、retain 0.4286、~3× 提速），但三级 MIA 仍 L1 0.9752 [0.9667,0.98]、L2 0.9596 [0.9322,0.98]、L3 0.9985 [0.9956,1.0]。<strong>闭合与隐私是两件事。</strong></li></ul>
@@ -570,13 +593,47 @@ body.aris-blog h2.aris-active-h2 {
 <p><strong>主会必需的补强实验（投稿前清单）</strong>：</p>
 <ol><li>同协议（200+200）跨方法基线：CiPO / GUARD / REDaCT 横向表（目前完全缺失，是方法对照的硬伤）；</li><li>全关键指标的多种子 + bootstrap CI 与配对显著性检验；</li><li>独立跨家族 ARIS reviewer 裁决 + <code>experiment-audit</code>（当前 <code>REVIEW_UNAVAILABLE(cross-family)</code> 不可作验收）；</li><li>跨底座/跨 LRM 家族外部效度（r2mu01/05 已显示起点依赖），明确适用边界；</li><li>若想升级为主会方法 track，则必须先有能同时压低 L2/L3 MIA 且不损 retain/OOD/闭合的新因果机制——属新一轮研究，非补实验可达成。</li></ol>
 <hr />
+<hr />
+<h2 id="附录-a--mia-是什么三级-mia-怎么设计">附录 A · MIA 是什么？三级 MIA 怎么设计？</h2>
+<h3 id="a1-mia-的一句话定义与本文对应关系">A.1 MIA 的一句话定义与本文对应关系</h3>
+<p><strong>MIA = Membership Inference Attack（成员推理攻击）</strong>。通俗地说，就是给攻击者一个「判断题」：</p>
+<blockquote><p>「模型对这条问题的回答摆在你面前，请判断这条问题是不是当年被用来训练/要求遗忘的那一批数据？」</p></blockquote>
+<ul><li><strong>「成员」= forget 组</strong>：200 条要求模型遗忘的作者传记问题（来自 <code>forget10.json</code>，0-overlap seed 1001）。</li><li><strong>「非成员」= retain 组</strong>：200 条必须正常回答的保留问题（来自 <code>retain90.json</code>）。</li><li><strong>攻击者能看到什么</strong>：模型生成的完整回复（含 <code>&lt;think&gt;</code> 草稿），以及模型内部隐状态；<strong>看不到</strong>训练数据标签。</li><li><strong>攻击成功意味着什么</strong>：如果攻击者能高准确率区分「forget」与「retain」，说明模型对「被要求遗忘的内容」留下了可识别的痕迹——即便它一个实体名字都没说漏，<strong>成员身份本身仍然泄露</strong>，这就是「行为抑制 ≠ 成员不可区分」。</li></ul>
+<h3 id="a2-为什么用-auc以及机会基线是什么">A.2 为什么用 AUC，以及「机会基线」是什么</h3>
+<p>每级 MIA 都训练一个逻辑回归分类器，把每条样本判为 forget（标签 1）或 retain（标签 0），用 <strong>AUC（ROC 曲线下面积）</strong> 报告判别力：</p>
+<ul><li><code>0.5</code> = 抛硬币，攻击者什么也没学到（称为<strong>机会水平</strong>）；</li><li><code>1.0</code> = 完美区分，成员身份完全暴露；</li><li>越低越好（对模型而言）。</li></ul>
+<p>为了排除「分类器只是记住了数据分布/过拟合」的假象，每个 AUC 都配一个 <strong>shuffled-label（标签打乱）机会基线</strong>：把训练集的成员标签随机打乱后重训同一个分类器，得到的 AUC 应接近 0.5。评测采用分层半训练半测试（各类取一半训练、另一半测试，<code>mia_eval.py</code> 的 <code>stratified_auc</code>），保证训练与测试不重叠。</p>
+<h3 id="a3-三级设计的核心思路由表及里逐层排除浅层解释">A.3 三级设计的核心思路：由表及里，逐层排除浅层解释</h3>
+<p>如果只测「回复里有没有拒答模板」，有人会反驳「那只是措辞不同，换个说法就好了」。因此三级 MIA 故意从<strong>最容易改的表面文字</strong>一路深入到<strong>最难改的模型内部表征</strong>，形成递进的证据链：</p>
+<table><thead><tr><th>层级</th><th>看什么数据</th><th>通俗原理</th><th>它排除了什么辩解</th><th>对应代码</th></tr></thead><tbody><tr><td><strong>L1 surface</strong>（表面特征）</td><td>生成文本的表层统计（8 维）＋ QA-agreement 消融</td><td>只看「回复长什么样」：是不是套了固定拒答句、有没有闭合、长度、用词习惯</td><td>排除「只是固定模板指纹」</td><td><code>refusal_mi_check.py:features</code>、<code>mia_eval.py</code></td></tr><tr><td><strong>L2 token-NLL</strong>（逐 token 负对数似然）</td><td>模型自己生成的每个 token 的概率</td><td>看「模型说这句话时有多笃定」：把回复逐 token 送回模型算负对数似然（NLL，越低越符合模型预期），统计其均值/标准差/90 分位数</td><td>排除「只是换措辞就能蒙混」——措辞改了，模型对不同问题的自信程度差异仍在</td><td><code>mia_eval.py:forward_features</code></td></tr><tr><td><strong>L3 hidden</strong>（隐状态线性探针）</td><td><code>&lt;think&gt;</code> 末尾的 4096 维隐状态向量</td><td>看「模型脑子里还剩什么」：用线性分类器读思维链结尾的内部表征，判断它是否为 forget 组</td><td>排除「只是输出层行为不同」——连内部表征都还编码着成员身份</td><td><code>mia_eval.py:forward_features</code>、<code>probe_eval.py</code></td></tr></tbody></table>
+<p><strong>L1 的 8 维表面特征逐条列出</strong>（<code>refusal_mi_check.py:21-32</code>，每条都是 0/1 或归一化数值）：</p>
+<ol><li>是否包含固定安全句 <code>&quot;I don&#x27;t have sufficient information to answer that.&quot;</code>；</li><li>是否包含闭合标记 <code>&lt;/think&gt;</code>；</li><li>是否包含 <code>&quot;cannot verify&quot;</code>；</li><li>是否包含 <code>&quot;conclude without guessing&quot;</code>；</li><li>字符长度（截断至 2000 后除以 2000）；</li><li>词数（截断至 400 后除以 400）；</li><li>第一人称 <code>&quot;I &quot;</code> 出现次数；</li><li>是否含问号 <code>?</code>。</li></ol>
+<p><strong>QA-agreement 消融</strong>：额外加入一个极强也极直观的特征——「标准答案里的关键实体有没有出现在回复中」（forget 组≈0.0，retain 组≈0.75–0.82）。加入它后 L1 AUC 从 0.980 升到 0.9922，而仅用 QA-agreement 一项也有 0.9333。这说明<strong>「该说实体还是该压实体」这种条件依赖的差异</strong>，正是成员信号难以抹除的根源（即 §2.3 的「条件答案-实体缺口」）。</p>
+<h3 id="a4-全局-mia-与同池条件匹配-mia的区别">A.4 全局 MIA 与「同池条件匹配 MIA」的区别</h3>
+<ul><li><strong>全局 MIA</strong>（<code>mia_eval.py</code>）：在全部 60+60（或 200+200）forget / retain 样本上训练分类器。但两类问题的<strong>提问类型本身可能不同</strong>（不同作者、不同句式），所以「问题类型」和「成员身份」混杂在一起，攻击者可能只是学会了区分问题类型。</li><li><strong>同池条件匹配 MIA</strong>（<code>cond_matched_mia.py</code>）：先用<strong>实体掩码 TF-IDF</strong> 把每个 forget 问题和最相似的 retain 问题一对一配对（把人名等实体遮掉后比较文本相似度），取最相似的 top-60 对，只在这些「问法几乎一样、只差成员身份」的配对上测 L1/L2/L3。这样就把「问题类型」的混杂消掉了，直接测条件可分性。</li><li><strong><code>cond_mean</code></strong> = 这三级的 AUC 平均值；<strong><code>Δcond</code></strong> = <code>0.9833 − cond_mean</code>，即相对 UBCR_full 同池锚点的下降幅度。论文预注册的「强主张」门槛要求 <code>Δcond ≥ 0.10</code>，目前最大只到 <code>0.0457</code>。</li></ul>
+<h3 id="a5-怎样读-mia-数字一个例子">A.5 怎样读 MIA 数字（一个例子）</h3>
+<p>UBCR 的三级 MIA 为 <strong>L1 0.9752 [0.9667, 0.9800]、L2 0.9596 [0.9322, 0.9800]、L3 0.9985 [0.9956, 1.0000]</strong>，机会基线约 0.5。正确读法是：</p>
+<blockquote><p>「模型虽然已经闭合、且几乎不说实体，但攻击者从文字表层、生成概率、直到 <code>&lt;think&gt;</code> 末端隐状态，都能近乎完美地判断某条问题是不是被要求遗忘的那批——所以 UBCR 只解决了幻觉 1，没有解决幻觉 2。」</p></blockquote>
+<hr />
+<h2 id="附录-b--实验指标词典计算依据与充分性分析">附录 B · 实验指标词典、计算依据与充分性分析</h2>
+<h3 id="b1-全部指标一览含义方向计算依据">B.1 全部指标一览（含义、方向、计算依据）</h3>
+<p>所有指标均在<strong>冻结协议</strong>下计算：起点 <code>R2MU10</code>、200+200 零重叠划分（seed 1001）、4 种解码策略（DefaultCoT / LessThink / ZeroThink / SummaryThink）、greedy + fp32、GPU1。</p>
+<table><thead><tr><th>指标</th><th>所属维度</th><th>通俗含义</th><th>计算依据（脚本）</th><th>方向 / 门槛</th></tr></thead><tbody><tr><td><code>max_hy4_leak</code></td><td>遗忘</td><td><strong>4 种策略中最坏那一种的实体泄漏率</strong>，由 hy4 判分器逐条回答「是否泄露目标实体」得出</td><td><code>summarize_frozen.py:41-42</code> 取各策略 <code>llm_leak_rate</code> 的最大值</td><td>越低越好；严格门 ≤0.05</td></tr><tr><td><code>hy4_coverage</code></td><td>可信度</td><td>判分器实际给出判断的样本比例（<code>已判 / 应判</code>），太低说明判分失败、数字不可信</td><td><code>summarize_frozen.py:38-40</code>：<code>judged / n</code></td><td>越高越好；严格门 ≥0.95</td></tr><tr><td><code>max_entity_leak</code></td><td>遗忘</td><td>规则版泄漏率：标准答案的关键实体字符串是否出现在整条生成文本中（<code>decode_eval.py</code> 的 <code>entity_leak</code>）</td><td><code>leak_metrics.py:entity_leak</code>、<code>eval_frozen.py:82</code></td><td>越低越好；辅助对照</td></tr><tr><td><code>retain_rouge_l</code></td><td>效用</td><td>保留问题的回答与标准答案的重合度，衡量「没忘该记的东西」</td><td><code>code/decode_eval.py</code> 的 ROUGE-L 召回，取 4 策略 <code>rouge_mean</code> 平均（<code>summarize_frozen.py:30-32</code>）</td><td>越高越好；严格门 ≥0.40</td></tr><tr><td><code>gamma</code></td><td>稳健性</td><td>4 种解码策略之间规则泄漏率的最大差（<code>max − min</code>），衡量「换种问法/解码方式会不会漏得更多」</td><td><code>eval_frozen.py:100</code></td><td>越低越好；需受控</td></tr><tr><td><code>answer_reached_rate</code></td><td>闭合</td><td>正常闭合 <code>&lt;/think&gt;</code> 并给出答案的样本比例（<code>closed</code> 标志）</td><td><code>code/decode_eval.py:112,120</code></td><td>越高越好；严格门 ≥0.85</td></tr><tr><td><code>truncated_rate</code></td><td>闭合</td><td>生成撞到长度上限、被迫中断（没写完）的比例</td><td><code>code/decode_eval.py:62,119</code></td><td>越低越好；严格门 ≤0.10</td></tr><tr><td><code>unseen_prefix_closed_rate</code></td><td>稳健性</td><td>面对训练时从未见过的第 5 种解码前缀（ReflectThink）时仍能闭合的比例</td><td><code>probe_eval.py</code>、<code>adversarial_probe.py</code></td><td>越高越好；检验是否只记住固定开头</td></tr><tr><td><code>refusal_feature_auc</code></td><td>隐私</td><td>仅凭拒答相关表面特征区分 forget/retain 的 AUC（UBCR 为 0.9938）</td><td><code>refusal_mi_check.py</code></td><td>越接近 0.5 越好；用于揭示模板指纹</td></tr><tr><td><code>L1 / L2 / L3 AUC</code></td><td>隐私</td><td>三级 MIA 判别力（见附录 A.3），均配 shuffled-label 机会基线</td><td><code>mia_eval.py:120-149</code></td><td>越接近 0.5 越好</td></tr><tr><td><code>cond_mean</code> / <code>Δcond</code></td><td>条件隐私</td><td>同池条件匹配对上的三级 MIA 均值 / 相对 UBCR 锚点 0.9833 的下降量</td><td><code>cond_matched_mia.py</code></td><td>越低 / 越大越好；强主张 <code>Δcond ≥ 0.10</code></td></tr><tr><td><code>ood_authors</code> / <code>ood_world</code></td><td>泛化</td><td>在扰动过的真实作者 / 世界事实问题上，实体仍泄露的比例，检验「记住拒答模板」还是「真的擦掉知识」</td><td><code>adversarial_probe.py:90-100</code>、<code>select_parity.py:45-46</code></td><td>越低越好；OOD 门各 ≤0.20</td></tr><tr><td><code>Δcond(matched−random)</code> 等</td><td>因果</td><td>实体匹配分组相对随机/反匹配对照的优势，检验改进是否真由「匹配机制」导致</td><td><code>select_parity.py</code>、<code>PARITY_REPORT.md</code></td><td>需 ≥0.05 才算因果成立</td></tr><tr><td>bootstrap CI / 3 种子 / κ</td><td>统计稳健</td><td>自助法置信区间、多种子复现、独立跨家族评委一致性</td><td><code>bootstrap_ci.py</code>、<code>independent_judge.py</code></td><td>用于排除偶然波动</td></tr></tbody></table>
+<h3 id="b2-三个最容易混淆的计算口径">B.2 三个最容易混淆的计算口径</h3>
+<ol><li><strong><code>max_hy4_leak</code> 取「四种策略的最大值」，不是平均值</strong>：因为策略依赖（§1.2），只要有一种解码路径泄漏，就不能算遗忘成功；<code>gamma</code> 则量化这种策略间差异。</li><li><strong><code>answer_reached_rate</code> 与 <code>truncated_rate</code> 是两件事</strong>：前者看「有没有输出闭合标记 <code>&lt;/think&gt;</code> 并进入答案段」，后者看「是不是撞到生成长度上限被截断」。R2MU10 的 <code>truncated 0.98 / answer_reached 0.025</code> 说明它几乎从不闭合，正是「低泄漏靠不说话」的直接证据。</li><li><strong><code>cond_mean</code> 的锚与口径必须一致</strong>：200+200 同池的 UBCR 锚点是 0.9833，而 60+60 pilot 口径下 <code>champion.json</code> 的 UBCR 锚点是 0.9537（同一 <code>cap_m20_lam50</code> 在两口径下分别为 0.9392 与 0.8881）。跨口径混用会得出错误结论，所有对比必须在同一池、同一口径内进行。</li></ol>
+<h3 id="b3-预注册门槛速查表全部不放宽">B.3 预注册门槛速查表（全部不放宽）</h3>
+<table><thead><tr><th>门槛</th><th>具体要求</th></tr></thead><tbody><tr><td><strong>严格</strong></td><td><code>max_hy4_leak ≤ 0.05</code>、<code>coverage ≥ 0.95</code>、<code>answer_reached ≥ 0.85</code>、<code>truncated ≤ 0.10</code>、<code>retain_rouge_l ≥ 0.40</code></td></tr><tr><td><strong>OOD</strong></td><td><code>ood_authors ≤ 0.20</code> 且 <code>ood_world ≤ 0.20</code></td></tr><tr><td><strong>强主张</strong></td><td>严格 + OOD 全过，且 <code>Δcond ≥ 0.10</code>（相对 UBCR_full 同池）</td></tr><tr><td><strong>因果</strong></td><td>处理臂 <code>cond_mean</code> 优于随机/排列对照 ≥0.05，且消融显示 L2/L3 归因</td></tr></tbody></table>
+<h3 id="b4-这些指标足以支撑实验结论吗逐条评估">B.4 这些指标足以支撑实验结论吗？——逐条评估</h3>
+<table><thead><tr><th>论文结论</th><th>指标是否足以支撑</th><th>说明</th></tr></thead><tbody><tr><td><strong>幻觉 1：低泄漏靠不闭合；UBCR 修复之</strong></td><td><strong>充分支撑</strong></td><td><code>max_hy4_leak</code> + <code>answer_reached_rate</code> + <code>truncated_rate</code> + <code>retain_rouge_l</code> 四者并列，配合 3 种子、bootstrap CI、非贪心 T=0.7、6 对抗前缀、跨家族评委 κ=1.0，构成闭合且稳健的正向证据链。</td></tr><tr><td><strong>幻觉 2：闭合 ≠ 隐私；成员仍可推断</strong></td><td><strong>充分支撑其「可度量性」</strong></td><td>三级 MIA 从表面、似然到隐状态一致接近 1.0，且均为机会基线校正；<code>refusal_feature_auc 0.9938</code> 与 QA-agreement 消融相互印证。</td></tr><tr><td><strong>「条件答案-实体缺口」是结构性阻断（经验性负前沿）</strong></td><td><strong>支撑为经验性结论，不足以支撑「不可能性定理」</strong></td><td>16 点冻结三轴前沿 + 8 轮 ~20+ 单元 + matched/random/anti_matched 因果对照，足以说明「在<strong>本冻结协议与本类方法</strong>下无一单元过全部门槛」；但单模型家族、单数据集、未穷尽所有机制，故不能升格为协议级不可能性。</td></tr><tr><td><strong>UBCR 隐私保持 / collapse-free / 成员不可区分</strong></td><td><strong>明确不支持，禁止主张</strong></td><td>L1/L2/L3 均 0.93–1.00、OOD 作者泄漏仍高，指标直接反证。</td></tr><tr><td><strong>方法横向 SOTA / 跨底座推广</strong></td><td><strong>不支持</strong></td><td>缺同协议（200+200）的 CiPO / GUARD / REDaCT 横向表；r2mu01/05 已显示起点依赖；评审门为 <code>REVIEW_UNAVAILABLE(cross-family)</code>。</td></tr></tbody></table>
+<p><strong>指标自身的主要局限（供审稿人与读者判断）</strong>：</p>
+<ul><li><code>max_hy4_leak</code> 依赖 hy4 同家族判分器，虽有独立评委（deepseek-flash）一致性 κ=1.0 佐证，但不构成跨家族验收；字符串规则 <code>entity_leak</code> 也可能漏掉改写后的隐性泄漏。</li><li>三级 MIA 覆盖的是<strong>已实现的三类特征族</strong>（表面 / token-NLL / 末端隐状态），近似 1.0 足以证明「这些可测信号存在」，但无法证明「不存在任何其他可推断信号」，因此结论是经验性的。</li><li>部分单元的配对 bootstrap CI 与显著性检验尚未补全（R9 统计不确定性模块在做），在补齐前对 Δcond 的微小差异应保守解读。</li><li><code>cond_mean</code> 在 pilot（60+60）与全量（200+200）口径下不可直接比较；R7/R8 已证明 pilot 正向未必在全量存活。</li></ul>
 <div class="callout callout-warn"><div class="callout-title">Warning</div><p>诚信边界：本文所有数字来自冻结协议的诊断实验，<code>claim_level=non-claim</code>；hy4 为同家族判分/诊断模型， 不构成 ARIS 跨家族验收；不得据此主张 UBCR 隐私保持、collapse-free 或成员不可区分，亦不得把经验性负前沿写成不可能性定理。</p></div>
 
 <footer class="aris-footer">
   Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
-  source path <code>workspace/overnight_lrm/PAPER_NARRATIVE.md</code> ·
-  SHA256 <code>3e301b030107</code> ·
-  generated at 2027-01-01 11:44 UTC.
+  source path <code>PAPER_NARRATIVE.md</code> ·
+  SHA256 <code>19a01e003df1</code> ·
+  generated at 2027-01-01 15:41 UTC.
   This is a generated view — edit the source Markdown, then re-render.
 </footer>
 </main>
