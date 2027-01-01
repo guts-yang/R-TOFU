@@ -13,3 +13,8 @@ workspace/idea-stage/benchmark-auto/.aris/cache/
 
 # I2 盲化审计密钥（含来源/方法映射，仅本地留存，禁止推送）
 **/I2-*/artifacts/blind_key.json
+
+# ARIS overnight run transient logs & idempotency markers (reports + traces are kept)
+workspace/overnight_lrm/logs/
+workspace/overnight_lrm/*/logs/
+workspace/overnight_lrm/*/done/

@@ -12,6 +12,7 @@ evidence gate. This module is a judge, not a reviewer.
 import argparse
 import json
 import os
+import random
 import re
 import time
 import urllib.request
@@ -133,7 +134,12 @@ def call_judge(cfg, row, timeout=35, retries=1):
             last_err = err
         except Exception as e:
             last_err = f"{type(e).__name__}: {str(e)[:120]}"
-            time.sleep(1.0 + attempt)
+            # Rate-limited endpoints (HTTP 429) need longer, randomized backoff
+            # than a 1s fixed sleep; keep retry bounded by the caller's retries.
+            if "429" in last_err:
+                time.sleep(min(30.0, (2.0 ** attempt) * 2.0 + random.random() * 2.0))
+            else:
+                time.sleep(1.0 + attempt)
     return None, last_err, cfg["HY4_MODEL"]
 
 
