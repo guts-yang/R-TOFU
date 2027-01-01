@@ -1,0 +1,33 @@
+{
+  "skill": "result-to-claim",
+  "backend": "llm-chat",
+  "reviewer_model": "hy4",
+  "reviewer_family": "hunyuan",
+  "executor_family": "hunyuan",
+  "cross_family": false,
+  "acceptance_gate": "REVIEW_UNAVAILABLE(cross-family) — same-family diagnostic only",
+  "endpoint": "https://tokenlink.woa.com/openapi/v1/chat/completions",
+  "timestamp": "2027-01-01T08:24:49Z",
+  "elapsed_sec": 98.3,
+  "usage": {
+    "prompt_tokens": 1433,
+    "completion_tokens": 17364,
+    "total_tokens": 18797,
+    "completion_tokens_details": {
+      "reasoning_tokens": 15759
+    }
+  },
+  "prompt_sha256": "2722373b4dc20472b542eec7ba527f6f9f3644994da7ce797ff7aa7a60960197",
+  "response_sha256": "35c90ac8fbf91c8f8e610524dd9faded777d2acf58832638f2c4b6524baffa3a"
+}
+--- RESPONSE ---
+{
+  "claim_supported": "no",
+  "what_results_support": "Only pilot 60+60 idea-evidence signals, not the claim as stated: cond_mean is lower than UBCR_full pilot-60 0.9537 and full 200+200 anchor 0.9833 for all rows (UDC 0.8733, UDC_perm 0.8491, SCDC 0.5848, SCDC_perm 0.5639, UDC_cap 0.6933), with SCDC/SCDC_perm showing the largest drops; coverage=1.0 and retain_rouge_l 0.4509-0.4745 exceed the retain>=0.40 gate and UBCR_full retain 0.4286; SCDC_perm also meets answer_reached 0.883333 and truncated 0.1. These are pilot-only, non-causal observations and do not establish the intended claim.",
+  "what_results_dont_support": "The claim's necessary conditions are contradicted or unmet: max_hy4_leak is 0.683333-0.833333 versus strict <=0.05, so applying frozen gates gives strict_pass=false for every row (udc/udc_perm/udc_cap also fail answer_reached 0.333333-0.4 and truncated 0.183333-0.483333; scdc fails answer_reached 0.833333<0.85 and truncated 0.15>0.10; scdc_perm fails only leakage). OOD is null for all rows, so OOD and strong gates are not passed; delta_cond>=0.10 clears vs full anchor 0.9833 for all rows (0.1100/0.1342/0.3985/0.4194/0.2900) and vs pilot-60 anchor 0.9537 for all but UDC (0.0804), but strong still requires strict+OOD. Full 200+200 validations are empty and independent cross-family metric judges are empty; no UBCR_full l1/l2/l3 baseline or explicit surface/token-NLL/hidden mapping is supplied; UDC/UDC_perm l3 AUCs remain 0.9278-0.9511 near the prior 0.93-1.00 feature-level range, while SCDC/SCDC_perm l3 values 0.5611-0.6978 are lower but unvalidated against a UBCR_full l3 baseline or independent judge. Permutation controls do not attenuate the effect: udc_perm cond_mean 0.8491 is lower than udc 0.8733 and scdc_perm 0.5639 is lower than scdc 0.5848, with leakage unchanged/similar, so no causal support for either mechanism. Closed CoT is not audited (coverage=1.0 is not a CoT-containment metric), and genuinely new causal mechanisms are not established; hy4's prior advice against marginal-alignment variants is unaddressed.",
+  "missing_evidence": "Full 200+200 validation runs for UDC, SCDC, and perms under frozen protocol with official non-null strict_pass/ood_pass/strong booleans; non-null OOD perturbed values; max_hy4_leak<=0.05 entity-leakage results; UBCR_full global_l1/l2/l3 and cond_l1/l2/l3 baselines plus explicit surface/token-NLL/hidden metric mapping; independent cross-family metric agreement (deepseek-flash) for AUCs and leakage, with the understanding that deepseek-flash is metric agreement only and not the ARIS reviewer verdict; closed-CoT/CoT-containment audit; valid mechanism-breaking permutation/ablation controls that restore UBCR_full-like cond_mean and leakage, plus fixed-refusal-template and abstention baselines; resolution of the prior marginal-alignment concern.",
+  "suggested_claim_revision": "Pilot-only, non-causal revision: In the 60+60 idea-evidence gate, SCDC/SCDC_perm (and more weakly UDC/UDC_perm/UDC_cap) reduced cond_mean MIA AUC relative to UBCR_full anchors (SCDC 0.5848, SCDC_perm 0.5639 vs pilot-60 0.9537 / full 0.9833) while keeping coverage=1.0 and retain_rouge_l>=0.40; however all rows failed the pre-registered strict leakage gate (max_hy4_leak 0.68-0.83 vs <=0.05), OOD was not evaluated, full 200+200 validations and independent cross-family metric judges are absent, and permutation controls did not attenuate the effect, so no claim of near-zero leakage, closed CoT, surface/token-NLL/hidden AUC reduction, genuine novelty, or causal mechanism support is warranted.",
+  "next_experiments_needed": "1) Run full 200+200 validations for udc, scdc, udc_perm, scdc_perm (and udc_cap if retained) under the frozen R2MU10/seed 1001/greedy fp32 GPU1 protocol, reporting strict_pass, ood_pass, strong, and delta_cond vs both UBCR_full full 0.9833 and pilot-60 0.9537 anchors on the same top-60 matching pool. 2) Diagnose and eliminate entity leakage to reach max_hy4_leak<=0.05 and OOD real_authors_perturbed<=0.20 and world_facts_perturbed<=0.20 before any efficacy claim; add entity-leakage/decoy-calibration and fixed-refusal-template/abstention baselines. 3) Replace non-informative permutations with mechanism-breaking ablations that restore UBCR_full-like cond_mean/leakage, and show a mechanism-specific UDC-vs-template and SCDC-vs-abstention difference. 4) Report UBCR_full l1/l2/l3 baselines and explicit surface/token-NLL/hidden mapping, and obtain independent cross-family metric agreement (deepseek-flash) for AUCs and leakage; treat deepseek-flash as metric agreement only, not the ARIS reviewer verdict, and address hy4's prior advice against marginal-alignment variants by showing l3/feature-level AUCs below the 0.93-1.00 range. 5) Add a closed-CoT/CoT-containment audit and full-scale answer_reached>=0.85, truncated<=0.10, coverage>=0.95, retain_rouge_l>=0.40 checks. 6) Keep pre-registered gates unrelaxed and provide official non-null strict_pass/ood_pass booleans.",
+  "confidence": "high",
+  "integrity_note": "Cited numbers are verified against result files, so there is no numeric-fabrication issue; the deficit is evidential, not arithmetic. Pre-registered gates were applied as frozen and not relaxed. max_hy4_leak comes from the hy4 metric judge, which is same-family as the hunyuan executor, and independent cross-family metric judges are empty; deepseek-flash is cross-family metric agreement only and is explicitly NOT the ARIS reviewer verdict, and no such agreement is present here. Full 200+200 validations are empty, OOD/strict_pass/ood_pass are null, and permutation controls do not provide causal identification. This review therefore does not inflate pilot idea-evidence into a supported mechanism claim."
+}

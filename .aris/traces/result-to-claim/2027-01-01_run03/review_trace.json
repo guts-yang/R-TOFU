@@ -1,0 +1,22 @@
+{
+  "skill": "result-to-claim",
+  "backend": "llm-chat",
+  "reviewer_model": "hy4",
+  "reviewer_family": "hunyuan",
+  "executor_family": "hunyuan",
+  "cross_family": false,
+  "acceptance_gate": "REVIEW_UNAVAILABLE(cross-family) — same-family diagnostic only",
+  "endpoint": "https://tokenlink.woa.com/openapi/v1/chat/completions",
+  "timestamp": "2027-01-01T08:22:00Z",
+  "elapsed_sec": 25.6,
+  "usage": {
+    "prompt_tokens": 570,
+    "completion_tokens": 4143,
+    "total_tokens": 4713,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3382
+    }
+  },
+  "prompt_sha256": "5f57138306f8fb89e572da46edee18d4283977b3741f837efe9d821eb481be02",
+  "response_sha256": "ea679a9d4f87dc0819710cc715152d719bfee2e287d6df8c64d5753e5cc455d4"
+}

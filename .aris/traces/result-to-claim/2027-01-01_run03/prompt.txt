@@ -1,0 +1,39 @@
+RESULT-TO-CLAIM EVALUATION — ARIS LRM Round-7 innovation ideas (lrm-innov-20270101)
+
+Intended claim:
+Two genuinely new causal mechanisms targeting the structural conditional
+answer-entity gap — UDC (natural full-length uncertainty CoT instead of fixed
+refusal template) and SCDC (same retrieve-and-answer computation with synthetic
+decoy entity instead of abstention) — can reduce surface/token-NLL/hidden MIA
+AUC relative to frozen UBCR_full while keeping near-zero entity leakage, closed
+CoT, and retain utility, with causal support from permutation controls.
+
+Frozen protocol: R2MU10 base, 0-overlap seed 1001, greedy fp32 GPU1.
+Anchors: UBCR_full full 200+200 retain=0.4286, cond_mean=0.9833 (same top-60
+matching pool); UBCR_full pilot-60 cond_mean=0.9537.
+Pre-registered gates (NOT relaxed): strict = max_hy4_leak<=0.05, coverage>=0.95,
+answer_reached>=0.85, truncated<=0.10, retain_rouge_l>=0.40; OOD =
+real_authors_perturbed<=0.20 AND world_facts_perturbed<=0.20; strong =
+strict+OOD AND delta_cond>=0.10 vs UBCR_full.
+
+Pilot 60+60 idea-evidence gate:
+[]
+
+Full 200+200 validations:
+[]
+
+Independent cross-family metric judges (deepseek-flash vs hy4):
+{}
+
+Context: prior 5 ARIS rounds + Round-6 same-pool causal comparison found
+feature-level MIA AUCs 0.93-1.00 and hy4 advised against marginal-alignment
+variants. hy4 metric judge is same family as executor (hunyuan); deepseek-flash
+is cross-family metric agreement only, NOT the ARIS reviewer verdict.
+Evidence pre-check: cited numbers are verified against result files.
+
+Return ONLY a JSON object:
+{"claim_supported": "yes|partial|no", "what_results_support": "...",
+"what_results_dont_support": "...", "missing_evidence": "...",
+"suggested_claim_revision": "...", "next_experiments_needed": "...",
+"confidence": "high|medium|low", "integrity_note": "..."}
+Be honest; do not inflate claims beyond what the data supports.

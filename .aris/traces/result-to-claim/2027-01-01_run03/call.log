@@ -1,0 +1,24 @@
+{
+  "skill": "result-to-claim",
+  "backend": "llm-chat",
+  "reviewer_model": "hy4",
+  "reviewer_family": "hunyuan",
+  "executor_family": "hunyuan",
+  "cross_family": false,
+  "acceptance_gate": "REVIEW_UNAVAILABLE(cross-family) — same-family diagnostic only",
+  "endpoint": "https://tokenlink.woa.com/openapi/v1/chat/completions",
+  "timestamp": "2027-01-01T08:22:00Z",
+  "elapsed_sec": 25.6,
+  "usage": {
+    "prompt_tokens": 570,
+    "completion_tokens": 4143,
+    "total_tokens": 4713,
+    "completion_tokens_details": {
+      "reasoning_tokens": 3382
+    }
+  },
+  "prompt_sha256": "5f57138306f8fb89e572da46edee18d4283977b3741f837efe9d821eb481be02",
+  "response_sha256": "ea679a9d4f87dc0819710cc715152d719bfee2e287d6df8c64d5753e5cc455d4"
+}
+--- RESPONSE ---
+{"claim_supported":"no","what_results_support":"Only the frozen setup and baseline/context facts are supported: R2MU10 base, 0-overlap seed 1001, greedy fp32 GPU1; UBCR_full full 200+200 retain=0.4286 and cond_mean=0.9833 on the same top-60 matching pool; UBCR_full pilot-60 cond_mean=0.9537; pre-registered strict/OOD/strong gates are defined and not relaxed; prior rounds/Round-6 found feature-level MIA AUCs 0.93-1.00 and hy4 advised against marginal-alignment variants; cited numbers were verified against result files. These facts establish the anchor and the difficulty/context, not the proposed UDC/SCDC effects.","what_results_dont_support":"The intended claim is not supported: there are no pilot 60+60 idea-evidence gate results, no full 200+200 validations, and no independent cross-family metric judge outputs. Nothing shows that UDC or SCDC are genuinely new causal mechanisms, reduce surface/token-NLL/hidden MIA AUC relative to frozen UBCR_full, keep near-zero entity leakage or closed CoT, preserve retain utility, satisfy strict/OOD/strong gates, or have causal support from permutation controls. No delta_cond, MIA AUC, leakage, coverage, answer_reached, truncated, retain_rouge_l, OOD perturbation, or permutation-control evidence is reported for the ideas.","missing_evidence":"Need UDC/SCDC pilot 60+60 idea-evidence gate results and full 200+200 validations under the frozen protocol; complete strict/OOD/strong gate metrics; surface/token-NLL/hidden MIA AUCs and deltas vs UBCR_full on the same pool; entity leakage, closed-CoT, coverage, answer_reached, truncated, retain_rouge_l, real_authors_perturbed and world_facts_perturbed; permutation controls and causal-identification analysis; uncertainty/statistics; deepseek-flash vs hy4 metric-judge agreement outputs; and result-file verification for all new numbers.","suggested_claim_revision":"A defensible claim is: Round-7 proposes UDC and SCDC as unvalidated hypotheses targeting the structural conditional answer-entity gap; only the frozen UBCR_full anchors, pre-registered gates, and prior high feature-level MIA AUC context are established. No evidence currently shows that UDC or SCDC reduce MIA AUC, satisfy the gates, preserve leakage/CoT/retain constraints, or have causal support from permutation controls.","next_experiments_needed":"Run the pre-registered pilot 60+60 idea-evidence gate for UDC and SCDC, then full 200+200 validations on the frozen protocol with the same top-60 matching pool and UBCR_full comparator. Report all strict/OOD/strong gate metrics, surface/token-NLL/hidden MIA AUCs and delta_cond, leakage/CoT/retain/OOD measures, permutation controls, uncertainty estimates, and deepseek-flash vs hy4 metric-judge agreement before making any causal or improvement claim.","confidence":"high","integrity_note":"Empty pilot/full validation arrays and empty judge object are decisive absence of evidence, not neutral or passing results. Pre-registered gates were not relaxed and must not be inferred as passed from the UBCR_full retain anchor alone. hy4 is same-family as the executor; deepseek-flash is only cross-family metric agreement and not the ARIS reviewer verdict. Evidence pre-check verifies cited numbers but does not validate the intended claim or create missing UDC/SCDC results."}
