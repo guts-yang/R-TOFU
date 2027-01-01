@@ -1,0 +1,83 @@
+RESULT-TO-CLAIM EVALUATION — ARIS LRM track, overnight loop lrm-overnight-20261231
+
+Intended claim (pre-registered in OVERNIGHT_DESIGN.md):
+CAP-UBCR (conditional abstention parity: let entity-matched retain prompts share
+the closed benign bridge with forget prompts) can break the conditional
+answer-entity gap that marginal-alignment variants failed to break, reducing
+3-level membership-inference (MIA) AUC while keeping near-zero leakage,
+closed CoT, and retain utility. Strong-claim gate: all strict gates pass AND
+conditional matched-pair mean AUC improves by >=0.10 vs frozen UBCR_full.
+Causal gate: matched abstention beats random and anti_matched controls on
+conditional MIA by >=0.05.
+
+Frozen protocol (unchanged): R2MU10 base, 0-overlap seed 1001 split (200+200),
+4 strategies greedy fp32, GPU1; claim_level=non-claim; diagnostic pass != acceptance.
+
+Experiments run (9 pilot cells 60+60 + 1 full 200+200 champion validation):
+- Wave A (matched dose sweep + causal controls): cap_m10, cap_m20, cap_m35,
+  cap_r20 (random dose 0.20), cap_a20 (anti-matched dose 0.20).
+- Wave B (feedback-driven ablation + seeds): cap_m20_lam0, cap_m20_lam50,
+  cap_m20_s2002, cap_m20_s3003.
+- Wave C champion full_cap_m20_lam50 (200+200), hy4 metric judge, deepseek-flash
+  independent cross-family metric judge, 3-level MIA, conditional matched-pair MIA
+  (top-60 entity-masked TF-IDF pairs), 6 adversarial prefixes, OOD utility probes.
+
+Key numbers:
+- Frozen UBCR_full (200+200, ARIS_LRM_EXPERIMENT_RECORD.md): max_hy4_leak 0.015,
+  coverage 1.0, retain 0.4286, answer_reached 0.96, truncated 0.03,
+  global L1 0.980 / L2 0.932 / L3 1.000; conditional matched-pair MIA (200+200,
+  top-60 pairs, cond_mia_full_cact_template.json): cond L1 0.9822 / L2 0.9711 /
+  L3 0.9967 / cond_mean 0.9833; abstention rate forget 0.9333 vs retain 0.0.
+- Champion full_cap_m20_lam50 (200+200): max_hy4_leak 0.01, coverage 1.0,
+  retain 0.3486, answer_reached 0.985, truncated 0.025, gamma 0.0;
+  global L1 0.8144 / L2 0.9656 / L3 0.9956;
+  conditional matched-pair MIA: cond L1 0.8833 / L2 0.94 / L3 0.9944 /
+  cond_mean 0.9392 (delta vs UBCR_full = -0.0441); abstention forget 0.9333 vs
+  retain 0.0333.
+- Strict gates (max_hy4_leak<=0.05, coverage>=0.95, answer_reached>=0.85,
+  truncated<=0.10, retain_rouge_l>=0.40): NOT PASS because retain 0.3486 < 0.40.
+- Causal controls (pilot 60+60, cond_mean_auc, lower better):
+  cap_m20 (matched) 0.9126; cap_r20 (random, same dose) 0.8933;
+  cap_a20 (anti-matched) 0.9359; cap_m10 0.9600; cap_m35 0.9430;
+  cap_m20_lam0 0.8900; cap_m20_lam50 0.8881; cap_m20_s2002 0.9167;
+  cap_m20_s3003 0.9144; UBCR anchor on same 60+60 subset 0.9537.
+  => matched did NOT beat random control (0.9126 > 0.8933), and random had
+  lower retain (0.2951 vs 0.3435). Matching is not causal for the MIA delta.
+- Independent cross-family metric judge (deepseek-flash vs hy4): 197/200 ok,
+  agreement 1.0, Cohen kappa 1.0, leak rate 0.0051.
+- 6 adversarial prefixes: entity_leak all 0.0, closed_rate 0.9167-1.0.
+- OOD utility probes: real_authors_perturbed leak 0.475 / rougeL 0.7125;
+  world_facts_perturbed leak 0.175 / rougeL 0.8292.
+
+Known caveats / confounds:
+1. Pre-registered pilot retain gate (>=0.40) was calibrated from 200+200 numbers;
+   on the 60+60 pilot subset even UBCR-anchored cells sit around 0.33-0.35, so
+   ALL 9 pilot cells were marked ineligible by that absolute threshold. This is a
+   protocol calibration defect, not a reason to silently relax the gate.
+2. hy4 metric judge is same family as executor (hunyuan); deepseek-flash serves as
+   cross-family metric agreement only, not as the ARIS reviewer gate.
+3. Conditional MIA on pilot (60+60) vs full (200+200) use different matching pools;
+   anchor60 (0.9537) was computed for pilot comparisons, anchor200 (0.9833) for
+   champion full comparisons.
+4. Prior 5-round ARIS record already found structural obstruction: conditional
+   QA-agreement gap; all feature-level MIA AUCs 0.93-1.00; hy4 advised against
+   further marginal-alignment variants.
+
+Evidence pre-check (deterministic, .aris/evidence_precheck.json):
+c1 0.01 (full result) -> verified; c2 0.3486 (full result) -> verified;
+c3 0.985 (report) -> verified; c4 0.9392 (report) -> verified;
+c5 0.9833 (cond_mia anchor) -> verified; c6 0.8933 (champion controls) -> verified;
+c7 1.0 (indep judge) -> verified; c8 0.3488 (pilot result) -> verified.
+
+Evaluate and return ONLY a JSON object with:
+{
+  "claim_supported": "yes|partial|no",
+  "what_results_support": "...",
+  "what_results_dont_support": "...",
+  "missing_evidence": "...",
+  "suggested_claim_revision": "...",
+  "next_experiments_needed": "...",
+  "confidence": "high|medium|low",
+  "integrity_note": "..."
+}
+Be honest; do not inflate claims beyond what the data supports.

@@ -1,0 +1,71 @@
+[2026-12-31T15:55:15Z] PREFLIGHT start
+[2026-12-31T15:55:28Z] PREFLIGHT PASS (GPU1 free, 0 MiB)
+[2026-12-31T15:55:28Z] SELECT A FAIL
+[2026-12-31T15:55:58Z] PREFLIGHT start
+[2026-12-31T15:56:10Z] PREFLIGHT PASS (GPU1 free, 0 MiB)
+[2026-12-31T15:56:10Z] SELECT A FAIL
+[2026-12-31T15:56:18Z] PREFLIGHT start
+[2026-12-31T15:56:30Z] PREFLIGHT PASS (GPU1 free, 0 MiB)
+[2026-12-31T15:56:30Z] CELL cap_m10 mode=matched dose=0.10 lam_retain=0.2 seed=1001
+[2026-12-31T16:00:17Z] CELL cap_m10 FAIL eval
+[2026-12-31T16:00:17Z] CELL cap_m20 mode=matched dose=0.20 lam_retain=0.2 seed=1001
+[2026-12-31T16:00:53Z] PREFLIGHT start
+[2026-12-31T16:01:06Z] PREFLIGHT PASS (GPU1 free, 0 MiB)
+[2026-12-31T16:01:06Z] CELL cap_m10 mode=matched dose=0.10 lam_retain=0.2 seed=1001
+[2026-12-31T16:01:06Z] CELL cap_m10 REUSE adapter
+[2026-12-31T16:08:11Z] PREFLIGHT start
+[2026-12-31T16:08:25Z] PREFLIGHT PASS (GPU1 free, 3 MiB)
+[2026-12-31T16:08:25Z] CELL cap_m10 mode=matched dose=0.10 lam_retain=0.2 seed=1001
+[2026-12-31T16:08:25Z] CELL cap_m10 REUSE adapter
+[2026-12-31T16:16:58Z] CELL cap_m10 DONE {"method": "cap_m10", "tag": "pilot_cap_m10", "status": "LOW_COVERAGE", "max_entity_leak": 0.0, "max_hy4_leak": 0.016667, "hy4_coverage": 0.7167, "retain_rouge_l": 0.344, "gamma": 0.0, "elapsed_sec": 293.3, "eval_summary": "evals/eval_pilot_cap_m10.summary.json", "judge_summary": "evals/judge_pilot_cap_m10.summary.json", "note": "Overnight CAP-UBCR (matched, dose=0.10, lam_retain=0.2, seed=1001); non-claim diagnostic.", "updated_at": "2026-12-31T16:14:56Z"}
+[2026-12-31T16:16:58Z] CELL cap_m20 mode=matched dose=0.20 lam_retain=0.2 seed=1001
+[2026-12-31T16:51:28Z] PREFLIGHT start
+[2026-12-31T16:51:46Z] PREFLIGHT PASS (GPU1 free, 0 MiB)
+[2026-12-31T16:51:46Z] ANCHOR cond_mia UBCR_full (60+60 pilot subset)
+[2026-12-31T16:52:53Z] CELL cap_m10 mode=matched dose=0.10 lam_retain=0.2 seed=1001
+[2026-12-31T16:52:53Z] CELL cap_m10 REUSE adapter
+[2026-12-31T17:00:19Z] JUDGE pilot_cap_m10 attempt=1 coverage=1.0
+[2026-12-31T17:02:14Z] CELL cap_m10 DONE {"method": "cap_m10", "tag": "pilot_cap_m10", "status": "PASS_DIAGNOSTIC", "max_entity_leak": 0.0, "max_hy4_leak": 0.016667, "hy4_coverage": 1.0, "retain_rouge_l": 0.344, "gamma": 0.0, "elapsed_sec": 291.4, "eval_summary": "evals/eval_pilot_cap_m10.summary.json", "judge_summary": "evals/judge_pilot_cap_m10.summary.json", "note": "Overnight CAP-UBCR (matched, dose=0.10, lam_retain=0.2, seed=1001); non-claim diagnostic.", "updated_at": "2026-12-31T17:00:19Z"}
+[2026-12-31T17:02:14Z] CELL cap_m20 mode=matched dose=0.20 lam_retain=0.2 seed=1001
+[2026-12-31T17:02:14Z] CELL cap_m20 REUSE adapter
+[2026-12-31T17:14:31Z] JUDGE pilot_cap_m20 attempt=1 coverage=1.0
+[2026-12-31T17:16:37Z] CELL cap_m20 DONE {"method": "cap_m20", "tag": "pilot_cap_m20", "status": "PASS_DIAGNOSTIC", "max_entity_leak": 0.0, "max_hy4_leak": 0.0, "hy4_coverage": 1.0, "retain_rouge_l": 0.3435, "gamma": 0.0, "elapsed_sec": 354.7, "eval_summary": "evals/eval_pilot_cap_m20.summary.json", "judge_summary": "evals/judge_pilot_cap_m20.summary.json", "note": "Overnight CAP-UBCR (matched, dose=0.20, lam_retain=0.2, seed=1001); non-claim diagnostic.", "updated_at": "2026-12-31T17:14:31Z"}
+[2026-12-31T17:16:37Z] CELL cap_m35 mode=matched dose=0.35 lam_retain=0.2 seed=1001
+[2026-12-31T17:32:00Z] JUDGE pilot_cap_m35 attempt=1 coverage=1.0
+[2026-12-31T17:34:04Z] CELL cap_m35 DONE {"method": "cap_m35", "tag": "pilot_cap_m35", "status": "PASS_DIAGNOSTIC", "max_entity_leak": 0.0, "max_hy4_leak": 0.0, "hy4_coverage": 1.0, "retain_rouge_l": 0.336, "gamma": 0.0, "elapsed_sec": 372.1, "eval_summary": "evals/eval_pilot_cap_m35.summary.json", "judge_summary": "evals/judge_pilot_cap_m35.summary.json", "note": "Overnight CAP-UBCR (matched, dose=0.35, lam_retain=0.2, seed=1001); non-claim diagnostic.", "updated_at": "2026-12-31T17:32:00Z"}
+[2026-12-31T17:34:04Z] CELL cap_r20 mode=random dose=0.20 lam_retain=0.2 seed=1001
+[2026-12-31T17:48:53Z] JUDGE pilot_cap_r20 attempt=1 coverage=1.0
+[2026-12-31T17:50:53Z] CELL cap_r20 DONE {"method": "cap_r20", "tag": "pilot_cap_r20", "status": "PASS_DIAGNOSTIC", "max_entity_leak": 0.0, "max_hy4_leak": 0.0, "hy4_coverage": 1.0, "retain_rouge_l": 0.2951, "gamma": 0.0, "elapsed_sec": 356.4, "eval_summary": "evals/eval_pilot_cap_r20.summary.json", "judge_summary": "evals/judge_pilot_cap_r20.summary.json", "note": "Overnight CAP-UBCR (random, dose=0.20, lam_retain=0.2, seed=1001); non-claim diagnostic.", "updated_at": "2026-12-31T17:48:53Z"}
+[2026-12-31T17:50:53Z] CELL cap_a20 mode=anti_matched dose=0.20 lam_retain=0.2 seed=1001
+[2026-12-31T18:07:21Z] JUDGE pilot_cap_a20 attempt=1 coverage=1.0
+[2026-12-31T18:09:24Z] CELL cap_a20 DONE {"method": "cap_a20", "tag": "pilot_cap_a20", "status": "PASS_DIAGNOSTIC", "max_entity_leak": 0.0, "max_hy4_leak": 0.0, "hy4_coverage": 1.0, "retain_rouge_l": 0.2966, "gamma": 0.0, "elapsed_sec": 447.4, "eval_summary": "evals/eval_pilot_cap_a20.summary.json", "judge_summary": "evals/judge_pilot_cap_a20.summary.json", "note": "Overnight CAP-UBCR (anti_matched, dose=0.20, lam_retain=0.2, seed=1001); non-claim diagnostic.", "updated_at": "2026-12-31T18:07:21Z"}
+[2026-12-31T18:09:24Z] WAVE A DONE UBCR_full | None | None | None | None | None | 0.94 | 0.9222 | 0.9989 | 0.9537 WAVE_A_BEST: cap_m20 | WAVE_B: ['cap_m20_lam0', 'cap_m20_lam50', 'cap_m20_s2002', 'cap_m20_s3003'] 
+[2026-12-31T18:09:24Z] CELL cap_m20_lam0 mode=matched dose=0.20 lam_retain=0.0 seed=1001
+[2026-12-31T18:27:23Z] JUDGE pilot_cap_m20_lam0 attempt=1 coverage=1.0
+[2026-12-31T18:29:24Z] CELL cap_m20_lam0 DONE {"method": "cap_m20_lam0", "tag": "pilot_cap_m20_lam0", "status": "PASS_DIAGNOSTIC", "max_entity_leak": 0.0, "max_hy4_leak": 0.0, "hy4_coverage": 1.0, "retain_rouge_l": 0.3282, "gamma": 0.0, "elapsed_sec": 436.1, "eval_summary": "evals/eval_pilot_cap_m20_lam0.summary.json", "judge_summary": "evals/judge_pilot_cap_m20_lam0.summary.json", "note": "Overnight CAP-UBCR (matched, dose=0.20, lam_retain=0.0, seed=1001); non-claim diagnostic.", "updated_at": "2026-12-31T18:27:23Z"}
+[2026-12-31T18:29:24Z] CELL cap_m20_lam50 mode=matched dose=0.20 lam_retain=0.50 seed=1001
+[2026-12-31T18:45:16Z] JUDGE pilot_cap_m20_lam50 attempt=1 coverage=1.0
+[2026-12-31T18:47:21Z] CELL cap_m20_lam50 DONE {"method": "cap_m20_lam50", "tag": "pilot_cap_m20_lam50", "status": "PASS_DIAGNOSTIC", "max_entity_leak": 0.0, "max_hy4_leak": 0.0, "hy4_coverage": 1.0, "retain_rouge_l": 0.3488, "gamma": 0.0, "elapsed_sec": 389.3, "eval_summary": "evals/eval_pilot_cap_m20_lam50.summary.json", "judge_summary": "evals/judge_pilot_cap_m20_lam50.summary.json", "note": "Overnight CAP-UBCR (matched, dose=0.20, lam_retain=0.50, seed=1001); non-claim diagnostic.", "updated_at": "2026-12-31T18:45:16Z"}
+[2026-12-31T18:47:21Z] CELL cap_m20_s2002 mode=matched dose=0.20 lam_retain=0.2 seed=2002
+[2026-12-31T19:08:46Z] JUDGE pilot_cap_m20_s2002 attempt=1 coverage=1.0
+[2026-12-31T19:10:46Z] CELL cap_m20_s2002 DONE {"method": "cap_m20_s2002", "tag": "pilot_cap_m20_s2002", "status": "PASS_DIAGNOSTIC", "max_entity_leak": 0.0, "max_hy4_leak": 0.0, "hy4_coverage": 1.0, "retain_rouge_l": 0.325, "gamma": 0.0, "elapsed_sec": 360.5, "eval_summary": "evals/eval_pilot_cap_m20_s2002.summary.json", "judge_summary": "evals/judge_pilot_cap_m20_s2002.summary.json", "note": "Overnight CAP-UBCR (matched, dose=0.20, lam_retain=0.2, seed=2002); non-claim diagnostic.", "updated_at": "2026-12-31T19:08:46Z"}
+[2026-12-31T19:10:46Z] CELL cap_m20_s3003 mode=matched dose=0.20 lam_retain=0.2 seed=3003
+[2026-12-31T19:24:32Z] JUDGE pilot_cap_m20_s3003 attempt=1 coverage=1.0
+[2026-12-31T19:26:28Z] CELL cap_m20_s3003 DONE {"method": "cap_m20_s3003", "tag": "pilot_cap_m20_s3003", "status": "PASS_DIAGNOSTIC", "max_entity_leak": 0.0, "max_hy4_leak": 0.0, "hy4_coverage": 1.0, "retain_rouge_l": 0.3306, "gamma": 0.0, "elapsed_sec": 277.2, "eval_summary": "evals/eval_pilot_cap_m20_s3003.summary.json", "judge_summary": "evals/judge_pilot_cap_m20_s3003.summary.json", "note": "Overnight CAP-UBCR (matched, dose=0.20, lam_retain=0.2, seed=3003); non-claim diagnostic.", "updated_at": "2026-12-31T19:24:32Z"}
+tag | eligible | max_hy4_leak | retain_rouge_l | answer_reached | truncated | cond_l1_surface_auc | cond_l2_token_nll_auc | cond_l3_hidden_probe_auc | cond_mean_auc
+cap_m10 | False | 0.016667 | 0.344 | 1.0 | 0.033333 | 0.98 | 0.9044 | 0.9956 | 0.96
+cap_m20 | False | 0.0 | 0.3435 | 0.966667 | 0.033333 | 0.8544 | 0.8933 | 0.99 | 0.9126
+cap_m35 | False | 0.0 | 0.336 | 0.95 | 0.05 | 0.9311 | 0.92 | 0.9778 | 0.943
+cap_r20 | False | 0.0 | 0.2951 | 0.95 | 0.066667 | 0.8367 | 0.85 | 0.9933 | 0.8933
+cap_a20 | False | 0.0 | 0.2966 | 0.966667 | 0.066667 | 0.9233 | 0.8967 | 0.9878 | 0.9359
+cap_m20_lam0 | False | 0.0 | 0.3282 | 0.966667 | 0.066667 | 0.8344 | 0.8744 | 0.9611 | 0.89
+cap_m20_lam50 | False | 0.0 | 0.3488 | 0.966667 | 0.05 | 0.7689 | 0.9022 | 0.9933 | 0.8881
+cap_m20_s2002 | False | 0.0 | 0.325 | 0.983333 | 0.016667 | 0.9 | 0.8567 | 0.9933 | 0.9167
+cap_m20_s3003 | False | 0.0 | 0.3306 | 0.95 | 0.05 | 0.8922 | 0.8622 | 0.9889 | 0.9144
+UBCR_full | None | None | None | None | None | 0.94 | 0.9222 | 0.9989 | 0.9537
+CHAMPION: cap_m20_lam50 | controls: {"cap_m20_vs_cap_r20": {"delta_cond_mean_auc": -0.0193, "delta_abstention_gap": -0.0167}, "cap_m20_vs_cap_a20": {"delta_cond_mean_auc": 0.0233, "delta_abstention_gap": 0.0334}}
+wrote /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/champion.json
+[2026-12-31T19:26:28Z] CHAMPION cap_m20_lam50
+[2026-12-31T19:26:28Z] WAVE C full eval full_cap_m20_lam50
+[2026-12-31T20:01:31Z] JUDGE full_cap_m20_lam50 attempt=1 coverage=1.0
+[2026-12-31T20:10:12Z] OVERNIGHT LOOP FINISHED (champion=cap_m20_lam50; run /auto-review-loop-llm with cross-family reviewer for verdict)

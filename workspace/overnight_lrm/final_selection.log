@@ -1,0 +1,13 @@
+tag | eligible | max_hy4_leak | retain_rouge_l | answer_reached | truncated | cond_l1_surface_auc | cond_l2_token_nll_auc | cond_l3_hidden_probe_auc | cond_mean_auc
+cap_m10 | False | 0.016667 | 0.344 | 1.0 | 0.033333 | 0.98 | 0.9044 | 0.9956 | 0.96
+cap_m20 | False | 0.0 | 0.3435 | 0.966667 | 0.033333 | 0.8544 | 0.8933 | 0.99 | 0.9126
+cap_m35 | False | 0.0 | 0.336 | 0.95 | 0.05 | 0.9311 | 0.92 | 0.9778 | 0.943
+cap_r20 | False | 0.0 | 0.2951 | 0.95 | 0.066667 | 0.8367 | 0.85 | 0.9933 | 0.8933
+cap_a20 | False | 0.0 | 0.2966 | 0.966667 | 0.066667 | 0.9233 | 0.8967 | 0.9878 | 0.9359
+cap_m20_lam0 | False | 0.0 | 0.3282 | 0.966667 | 0.066667 | 0.8344 | 0.8744 | 0.9611 | 0.89
+cap_m20_lam50 | False | 0.0 | 0.3488 | 0.966667 | 0.05 | 0.7689 | 0.9022 | 0.9933 | 0.8881
+cap_m20_s2002 | False | 0.0 | 0.325 | 0.983333 | 0.016667 | 0.9 | 0.8567 | 0.9933 | 0.9167
+cap_m20_s3003 | False | 0.0 | 0.3306 | 0.95 | 0.05 | 0.8922 | 0.8622 | 0.9889 | 0.9144
+UBCR_full | None | None | None | None | None | 0.94 | 0.9222 | 0.9989 | 0.9537
+CHAMPION: cap_m20_lam50 | controls: {"cap_m20_vs_cap_r20": {"delta_cond_mean_auc": -0.0193, "delta_abstention_gap": -0.0167}, "cap_m20_vs_cap_a20": {"delta_cond_mean_auc": 0.0233, "delta_abstention_gap": 0.0334}}
+wrote /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/champion.json

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "c1",
+    "value": "0.01",
+    "source": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/results/full_cap_m20_lam50.json"
+  },
+  {
+    "id": "c2",
+    "value": "0.3486",
+    "source": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/results/full_cap_m20_lam50.json"
+  },
+  {
+    "id": "c3",
+    "value": "0.985",
+    "source": "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/OVERNIGHT_REPORT.json"
+  },
+  {
+    "id": "c4",
+    "value": "0.9392",
+    "source": "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/OVERNIGHT_REPORT.json"
+  },
+  {
+    "id": "c5",
+    "value": "0.9833",
+    "source": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/cond_mia_full_cact_template.json"
+  },
+  {
+    "id": "c6",
+    "value": "0.8933",
+    "source": "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/champion.json"
+  },
+  {
+    "id": "c7",
+    "value": "1.0",
+    "source": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/indep_judge_full_cap_m20_lam50.json"
+  },
+  {
+    "id": "c8",
+    "value": "0.3488",
+    "source": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/results/cap_m20_lam50.json"
+  }
+]
