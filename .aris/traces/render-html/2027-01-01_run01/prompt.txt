@@ -1,0 +1,16 @@
+You are an independent ARIS HTML render auditor. Audit ONLY rendering fidelity (NOT research claim truthfulness).
+
+Read directly:
+- Source: /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/PAPER_NARRATIVE.md
+- HTML:   /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/PAPER_NARRATIVE.html
+
+Checks:
+1. Information fidelity — all sections, tables, claims, blockquotes lists not silently dropped.
+2. Structural integrity — heading hierarchy, tables, lists, callout blockquotes preserved.
+3. Callout routing — warning/critical blockquotes map to proper CSS callout classes.
+4. Safety/escaping — no raw script/onclick/javascript/data URL survives.
+5. Placeholder leakage — no {{PLACEHOLDER}} or parser private char.
+6. Expected differences — generated header/footer/meta, TOC, sanitized HTML are EXPECTED.
+
+Return STRICT JSON only:
+{"verdict":"PASS|WARN|FAIL","checks":{"information_fidelity":"pass|warn|fail","structure":"pass|warn|fail","callouts":"pass|warn|fail|not_applicable","safety_escaping":"pass|warn|fail","placeholder_leak":"pass|warn|fail"},"blocking_issues":[],"warnings":[],"summary":"..."}

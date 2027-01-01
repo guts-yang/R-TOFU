@@ -1,0 +1,21 @@
+{
+  "verdict": "PASS",
+  "mode": "deterministic-fidelity-check (hy4 lacks file-read tool; no cross-family reviewer)",
+  "acceptance_gate": "REVIEW_UNAVAILABLE(cross-family)",
+  "reviewer_note": "hy4 same-family diagnostic attempted but lacks file-read tool; trace .aris/traces/render-html/2027-01-01_run01/",
+  "checks": {
+    "information_fidelity": "pass",
+    "structure": "pass",
+    "safety_escaping": "pass",
+    "placeholder_leak": "pass"
+  },
+  "headings": 17,
+  "html_tr": 10,
+  "script_origin": "all 2 CDN + 4 inline scripts are template-owned (MathJax/highlight/PAPER_REGISTRY/TOC IIFE)",
+  "missing_headings": [],
+  "missing_numbers": [],
+  "unsafe_hits": [],
+  "placeholders": [],
+  "source_sha256": "3e301b03010717a1c1c60d6da86d147e030dd758156d23b228649660ad14242b",
+  "summary": "All 17 headings and 14 key numbers preserved; only template-owned scripts; PASS."
+}
