@@ -22,3 +22,19 @@
 2. 前沿复算：`python3 workspace/aris_harness/compile_mi_frontier.py` → 对照 `tracks/lrm-unlearning/mi_breakthrough/FRONTIER.summary.json` 的 sha256 与 CI。
 3. 原始结果根：`/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/`（`evals/`、`results/`、`mia_*.json`、`results_ledger.json`）；归档 `/usr/local/workspace/archives/unlearning-reproduction/lrm-*/`。
 4. 若要推进更强主张：需真正因果的 MI 缓解目标（loss/logit/hidden-state MIA parity 或对抗判别训练）及同协议跨方法基线（CiPO/GUARD/REDaCT），不得以边缘对齐变体继续。
+
+## 4. 2027-01-01 续验（R5–R8，同一冻结协议；全部 `non-claim`，hy4 仅同家族诊断）
+
+| 轮次 | 创新与单元 | 关键数字 / 结论 |
+|---|---|---|
+| R5 `lrm-overnight-20261231` | **CAP-UBCR**：条件弃答对齐（对与 forget 同构的 retain 子集共享闭合桥），9 pilot + 冠军全量 | 冠军 `cap_m20_lam50`：leak 0.01、coverage 1.0、retain 0.3486、answer_reached 0.985、truncated 0.025；同池条件匹配 MIA `cond_mean` 0.9392 vs UBCR_full 0.9833（Δ=0.0441，L1 0.982→0.883）；严格（retain<0.40）与因果（matched 未优于 random）门槛未过；hy4 诊断 `partial`/`no`（同家族不放行） |
+| R6 `lrm-parity-20270101` | 同池全量 200+200 三臂因果（matched/random/anti_matched，λ=0.5 单变量对齐）+ retain 锚/剂量前沿 + seed 2002 复现 | **0/6 严格+OOD 合格**：retain 最高 0.3999（lam200）、OOD 作者泄漏 0.35–0.50（>0.20）、Δcond 最大 0.0457（<0.10）；matched 优于 random 0.0382（<0.05）、与 anti_matched 持平；seed 2002 复现同样失败；hy4 诊断 `no`/high |
+| R7 `lrm-innov-20270101` | **UDC**（idkcot 自然长不确定推理）/ **SCDC**（合成诱饵实体、保留检索-作答结构）+ 排列对照 | 5/5 pilot 严重复燃实体泄漏 0.68–0.83；cond_mean 大幅下降（0.56–0.69）系泄漏驱动的伪改善；fail-closed 未做全量；hy4 诊断 `no`/high。机理**：恢复长推理或检索-作答会重新激活被遗忘实体** |
+| R8 `lrm-sbs-20270101` | **SBS**（保留极短不检索闭合桥，泛化 IDK 安全句随机措辞/长度去模板化）4 pilot + 2 全量 | pilot 4/4 过功能门（leak≤0.033、retain 0.435–0.439）；**全量未存活**：`full_sbs` retain 0.437/严格 pass 但 cond_mean 0.9945（差于 UBCR 0.9833）；`full_sbs_cap` cond_mean 0.9419（Δ=0.0414）但 retain 0.3329；两者 OOD 作者 0.425/0.375>0.20；hy4 诊断 `no`/high |
+
+### 4.1 当前最佳与发表判断（截至 2027-01-01）
+- **综合最强、唯一可靠方法**：UBCR（leak 0.015、retain 0.4286、闭合恢复、跨家族评委 κ=1.0、3 种子 + CI）。
+- **正向增量但各有代价**：CAP-matched/SBS_cap 压低表面 MIA（L1 0.982→0.883、Δcond 0.041–0.046）但损 retain/OOD；SBS 全量在 leak 0.015 下把 retain 提到 0.437 却未降 MIA。无一单元同时通过 严格+OOD+强主张+因果 全部门槛。
+- **结构性阻断未破**：三级 MIA（L3 hidden 0.99–1.00）、OOD 作者扰动泄漏（0.35–0.50）、条件答案-实体缺口仍在；UBCR/CAP/SBS 均属行为抑制，非成员不可区分。
+- **发表定位**：支持「Two Illusions of LRM Unlearning」实证负前沿/诊断论文（workshop/short/empirical-analysis）；**不足以支撑主会「安全遗忘新方法」主张**，除非出现真正打破条件缺口的新因果机制。
+- **评审门**：本会话执行器 hunyuan，受限仅 hy4 同家族诊断，ARIS 跨家族验收门 = `REVIEW_UNAVAILABLE(cross-family)`；各轮诊断 verdict/trace 见 `workspace/overnight_lrm/{OVERNIGHT_REPORT.md,parity_r6/,innov_r7/,innov_r8/,MASTER_STATUS.md}` 与 `R-TOFU/.aris/traces/result-to-claim/`；队列脚本在 `workspace/aris_harness/{train_cap,train_innov,cond_matched_mia,select_*,report_*,run_*}.py|sh`。
