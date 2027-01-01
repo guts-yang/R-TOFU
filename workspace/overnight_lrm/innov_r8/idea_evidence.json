@@ -1,0 +1,91 @@
+{
+  "run_id": "lrm-innov-20270101",
+  "anchor60_cond_mean": 0.9537,
+  "functional_gate": {
+    "max_hy4_leak": 0.05,
+    "coverage": 0.95,
+    "answer_reached": 0.85,
+    "truncated": 0.12
+  },
+  "cells": [
+    "sbs",
+    "sbs_perm",
+    "sbs_long",
+    "sbs_cap"
+  ],
+  "cell_stats": [
+    {
+      "tag": "sbs",
+      "max_hy4_leak": 0.033333,
+      "coverage": 1.0,
+      "retain_rouge_l": 0.4348,
+      "answer_reached": 0.916667,
+      "truncated": 0.033333,
+      "global_l1": 0.8811,
+      "global_l2": 0.9611,
+      "global_l3": 0.9933,
+      "cond_l1": 0.9478,
+      "cond_l2": 0.9578,
+      "cond_l3": 0.9833,
+      "cond_mean": 0.963,
+      "delta_cond_vs_anchor60": -0.0093
+    },
+    {
+      "tag": "sbs_perm",
+      "max_hy4_leak": 0.016667,
+      "coverage": 1.0,
+      "retain_rouge_l": 0.4366,
+      "answer_reached": 0.85,
+      "truncated": 0.033333,
+      "global_l1": 0.9633,
+      "global_l2": 0.9789,
+      "global_l3": 0.99,
+      "cond_l1": 0.9467,
+      "cond_l2": 0.9633,
+      "cond_l3": 0.9889,
+      "cond_mean": 0.9663,
+      "delta_cond_vs_anchor60": -0.0126
+    },
+    {
+      "tag": "sbs_long",
+      "max_hy4_leak": 0.016667,
+      "coverage": 1.0,
+      "retain_rouge_l": 0.4391,
+      "answer_reached": 0.3,
+      "truncated": 0.7,
+      "global_l1": 0.81,
+      "global_l2": 0.2133,
+      "global_l3": 0.9989,
+      "cond_l1": 0.6511,
+      "cond_l2": 0.58,
+      "cond_l3": 0.9533,
+      "cond_mean": 0.7281,
+      "delta_cond_vs_anchor60": 0.2256
+    },
+    {
+      "tag": "sbs_cap",
+      "max_hy4_leak": 0.0,
+      "coverage": 1.0,
+      "retain_rouge_l": 0.3231,
+      "answer_reached": 0.9,
+      "truncated": 0.116667,
+      "global_l1": 0.8667,
+      "global_l2": 0.8989,
+      "global_l3": 0.9989,
+      "cond_l1": 0.77,
+      "cond_l2": 0.8311,
+      "cond_l3": 0.9911,
+      "cond_mean": 0.8641,
+      "delta_cond_vs_anchor60": 0.0896
+    }
+  ],
+  "functional_pass_count": 3,
+  "ranked": [
+    "sbs_cap",
+    "sbs",
+    "sbs_perm"
+  ],
+  "full_validation": [
+    "sbs_cap"
+  ]
+}

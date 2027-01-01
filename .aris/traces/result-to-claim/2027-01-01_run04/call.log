@@ -1,0 +1,33 @@
+{
+  "skill": "result-to-claim",
+  "backend": "llm-chat",
+  "reviewer_model": "hy4",
+  "reviewer_family": "hunyuan",
+  "executor_family": "hunyuan",
+  "cross_family": false,
+  "acceptance_gate": "REVIEW_UNAVAILABLE(cross-family) — same-family diagnostic only",
+  "endpoint": "https://tokenlink.woa.com/openapi/v1/chat/completions",
+  "timestamp": "2027-01-01T09:34:59Z",
+  "elapsed_sec": 72.5,
+  "usage": {
+    "prompt_tokens": 1215,
+    "completion_tokens": 14554,
+    "total_tokens": 15769,
+    "completion_tokens_details": {
+      "reasoning_tokens": 13111
+    }
+  },
+  "prompt_sha256": "e6f3367a2df4cbed9b6aa05378cbe51b80c127cb0f22e6616ce953e6cdc525d9",
+  "response_sha256": "cd4c37724ec87fca15326810a2cec6d7c42300fc412fd4711070952198a25056"
+}
+--- RESPONSE ---
+{
+  "claim_supported": "no",
+  "what_results_support": "No result supports the full intended claim as stated; at most, the 60+60 pilot idea-evidence gate supports limited feasibility observations. All four variants have coverage=1.0 and max_hy4_leak<=0.033333 (sbs_cap=0.0), satisfying the leakage/coverage parts of strict. sbs and sbs_perm also meet the remaining numeric strict thresholds (answer_reached 0.916667/0.85, truncated 0.033333/0.033333, retain_rouge_l 0.4348/0.4366, above the full UBCR_full retain anchor 0.4286), and sbs_long meets retain_rouge_l 0.4391. sbs_cap and sbs_long show lower aggregate cond_mean (0.8641 and 0.7281) than the UBCR_full full same-pool anchor 0.9833 (reductions 0.1192 and 0.2552; vs the pilot-60 anchor 0.9537, 0.0896 and 0.2256), indicating pilot-only conditional-gap movement in variants that fail other gates. Cited numbers are verified against result files.",
+  "what_results_dont_support": "The intended causal/validation claim is not supported. Full 200+200 validations are empty; strict_pass and ood_pass are null; OOD metrics are null for every variant, so the OOD gate and strong gate cannot pass. No variant satisfies strict+OOD+delta_cond>=0.10 vs UBCR_full. Using reduction=UBCR_full cond_mean - candidate cond_mean, sbs/sbs_perm are only 0.0203/0.0170 lower than the full same-pool anchor 0.9833 and are 0.0093/0.0126 higher (worse) than the pilot-60 anchor 0.9537; sbs_cap (0.1192 vs full, 0.0896 vs pilot) fails strict on retain_rouge_l 0.3231<0.40 and truncated 0.116667>0.10; sbs_long (0.2552 vs full, 0.2256 vs pilot) fails strict on answer_reached 0.3<0.85 and truncated 0.7>0.10. Thus the strict-passing variants do not show the required >=0.10 conditional reduction, and the large-reduction variants break closed-CoT/utility gates. There is no demonstrated reduction of each named surface/token-NLL/hidden MIA AUC family relative to UBCR_full (only aggregate cond_mean anchors are given), no full-set retain/leakage/CoT validation, and no causal support from permutation controls: sbs_perm is a single pilot variant with cond_mean 0.9663, not a mechanism-vs-permutation causal comparison. Prior context of feature-level MIA AUCs 0.93-1.00 and hy4 advice against marginal-alignment variants also weighs against a solved MIA-reduction claim.",
+  "missing_evidence": "Full 200+200 validations under the frozen protocol; adjudicated non-null strict_pass/ood_pass; OOD real_authors_perturbed and world_facts_perturbed values <=0.20; strong-gate delta_cond>=0.10 vs the correct UBCR_full anchor with same-pool causal comparison/CIs; UBCR_full per-level surface/token-NLL/hidden MIA AUC anchors (global_l*/cond_l*) to verify each named AUC reduction; explicit permutation-control/ablation causal analysis isolating the structural conditional answer-entity gap mechanism, not just an sbs_perm tag; non-empty independent cross-family metric judge agreement (deepseek-flash vs hy4), recognizing hy4 is same-family as executor and deepseek-flash is not the ARIS reviewer verdict; independent closed-CoT audit; fixes for sbs_cap retain/truncation and sbs_long answer_reached/truncation before they can be considered.",
+  "suggested_claim_revision": "Pilot-only claim: Under the frozen R2MU10/seed-1001/greedy-fp32-GPU1 protocol, a 60+60 idea-evidence gate shows that sbs and sbs_perm can meet the numeric strict thresholds for near-zero hy4 leakage, coverage, answer-reaching, low truncation, and retain utility (cond_mean 0.9630/0.9663), and that sbs_cap/sbs_long lower aggregate cond_mean but fail strict utility/closed-CoT gates. These pilots do not establish a >=0.10 cond_mean reduction vs UBCR_full, OOD robustness, full 200+200 validation, per-family surface/token-NLL/hidden MIA AUC reduction, or causal support from permutation controls; therefore no validated new causal mechanism reducing MIA AUC relative to frozen UBCR_full is claimed.",
+  "next_experiments_needed": "Complete pre-registered full 200+200 validations for sbs/sbs_perm (and only after fixing sbs_cap retain_rouge_l/truncated and sbs_long answer_reached/truncated) under the same frozen protocol and unrelaxed gates; collect OOD metrics and adjudicate strict/OOD/strong passes; compute delta_cond>=0.10 vs both the full same-pool UBCR_full anchor 0.9833 and pilot-60 anchor 0.9537 with same-pool causal comparison/CIs; add explicit permutation-control ablations isolating the structural conditional answer-entity gap mechanism; report UBCR_full and candidate per-level surface/token-NLL/hidden MIA AUCs (global_l*/cond_l*) and independent closed-CoT/retain audits; obtain non-empty deepseek-flash vs hy4 cross-family metric agreement, recognizing hy4 is same-family as executor and deepseek-flash is not the ARIS reviewer verdict; address prior feature-level MIA AUCs 0.93-1.00 and hy4 advice against marginal-alignment variants.",
+  "confidence": "high",
+  "integrity_note": "Evidence pre-check confirms cited numbers are verified against result files; no numeric discrepancy is alleged. However, the record is incomplete: full validations are empty, OOD/strict_pass/ood_pass are null, independent cross-family metric judges contain only an empty sbs_cap object, and hy4 metric judge is same family as executor (hunyuan) while deepseek-flash is cross-family metric agreement only, not the ARIS reviewer verdict. Pre-registered gates were not relaxed and must not be treated as relaxed; pilot idea-evidence cannot substitute for full validation or causal support. Confidence is high because the missing gates/validations and the strict-vs-delta tradeoff are explicit in the provided numbers."
+}

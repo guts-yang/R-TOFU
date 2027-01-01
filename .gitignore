@@ -18,3 +18,4 @@ workspace/idea-stage/benchmark-auto/.aris/cache/
 workspace/overnight_lrm/logs/
 workspace/overnight_lrm/*/logs/
 workspace/overnight_lrm/*/done/
+workspace/overnight_lrm/done/
