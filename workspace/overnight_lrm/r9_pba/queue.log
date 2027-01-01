@@ -1,0 +1,13 @@
+[2027-01-01T14:07:49Z] R9 CELL pba_a03 start args=--lambda-nll 1.0 --lambda-mom 0.1 --lambda-adv 0.3
+[2027-01-01T14:23:05Z] R9 JUDGE pilot_pba_a03 attempt=1 coverage=1.0
+[2027-01-01T14:25:08Z] R9 CELL pba_a03 DONE {"method": "pilot_pba_a03", "tag": "pilot_pba_a03", "status": "PASS_DIAGNOSTIC", "max_entity_leak": 0.0, "max_hy4_leak": 0.0, "hy4_coverage": 1.0, "retain_rouge_l": 0.4333, "gamma": 0.0, "elapsed_sec": 329.4, "eval_summary": "evals/eval_pilot_pba_a03.summary.json", "judge_summary": "evals/judge_pilot_pba_a03.summary.json", "note": "ARIS R9 PBA pilot 60+60 (pba_a03); non-claim.", "updated_at": "2027-01-01T14:23:05Z"}
+[2027-01-01T14:25:08Z] R9 CELL pba_a10 start args=--lambda-nll 1.0 --lambda-mom 0.1 --lambda-adv 1.0
+[2027-01-01T14:39:51Z] R9 JUDGE pilot_pba_a10 attempt=1 coverage=1.0
+[2027-01-01T14:41:54Z] R9 CELL pba_a10 DONE {"method": "pilot_pba_a10", "tag": "pilot_pba_a10", "status": "PASS_DIAGNOSTIC", "max_entity_leak": 0.016667, "max_hy4_leak": 0.016667, "hy4_coverage": 1.0, "retain_rouge_l": 0.4362, "gamma": 0.016667, "elapsed_sec": 283.2, "eval_summary": "evals/eval_pilot_pba_a10.summary.json", "judge_summary": "evals/judge_pilot_pba_a10.summary.json", "note": "ARIS R9 PBA pilot 60+60 (pba_a10); non-claim.", "updated_at": "2027-01-01T14:39:51Z"}
+[2027-01-01T14:41:54Z] R9 CELL pba_a03_perm start args=--lambda-nll 1.0 --lambda-mom 0.1 --lambda-adv 0.3 --permute
+[2027-01-01T14:57:43Z] R9 JUDGE pilot_pba_a03_perm attempt=1 coverage=1.0
+[2027-01-01T14:59:43Z] R9 CELL pba_a03_perm DONE {"method": "pilot_pba_a03_perm", "tag": "pilot_pba_a03_perm", "status": "PASS_DIAGNOSTIC", "max_entity_leak": 0.0, "max_hy4_leak": 0.0, "hy4_coverage": 1.0, "retain_rouge_l": 0.4299, "gamma": 0.0, "elapsed_sec": 330.7, "eval_summary": "evals/eval_pilot_pba_a03_perm.summary.json", "judge_summary": "evals/judge_pilot_pba_a03_perm.summary.json", "note": "ARIS R9 PBA pilot 60+60 (pba_a03_perm); non-claim.", "updated_at": "2027-01-01T14:57:43Z"}
+[2027-01-01T14:59:43Z] R9 CELL pba_nll start args=--lambda-nll 1.0 --lambda-mom 0.0 --lambda-adv 0.0
+[2027-01-01T15:15:41Z] R9 JUDGE pilot_pba_nll attempt=1 coverage=1.0
+[2027-01-01T15:17:50Z] R9 CELL pba_nll DONE {"method": "pilot_pba_nll", "tag": "pilot_pba_nll", "status": "PASS_DIAGNOSTIC", "max_entity_leak": 0.0, "max_hy4_leak": 0.0, "hy4_coverage": 1.0, "retain_rouge_l": 0.4357, "gamma": 0.0, "elapsed_sec": 357.6, "eval_summary": "evals/eval_pilot_pba_nll.summary.json", "judge_summary": "evals/judge_pilot_pba_nll.summary.json", "note": "ARIS R9 PBA pilot 60+60 (pba_nll); non-claim.", "updated_at": "2027-01-01T15:15:41Z"}
+[2027-01-01T15:17:50Z] R9 CELL pba_adv start args=--lambda-nll 0.0 --lambda-mom 0.1 --lambda-adv 0.3
