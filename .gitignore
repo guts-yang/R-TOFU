@@ -19,3 +19,6 @@ workspace/overnight_lrm/logs/
 workspace/overnight_lrm/*/logs/
 workspace/overnight_lrm/*/done/
 workspace/overnight_lrm/done/
+workspace/overnight_lrm/*/queue.log
+workspace/overnight_lrm/*/selection.log
+workspace/overnight_lrm/*/features/

@@ -46,6 +46,14 @@ Wave A 单元（各 ~10 min，GPU1 幂等续跑）：
 优化目标 `cond_mean_auc`（60+60 同池 top-60 条件匹配 MIA，anchor60=0.9537，越低越好）。
 **fail-closed**：若没有任何处理臂同时通过功能门，则不进入全量 200+200，直接转第 6 节统计不确定性模块。
 
+**Wave B（自适应追加，Wave A 后冻结）**：若 Wave A 出现同时压低 L2/L3 的处理臂，则追加
+(i) 同超参排列对照 `pba_a10_perm`（使因果判据在匹配 λ_adv 下可比）；
+(ii) 对齐剂量扫描 `pba_a20`（λ_adv=2.0, λ_mom=0.3）、`pba_a20_mom`（λ_adv=2.0, λ_mom=0.5）、
+`pba_a10_nll2`（λ_nll=2.0, λ_mom=0.3, λ_adv=1.0）。全部沿用同一功能门与 fail-closed 规则。
+
+**Wave C（Wave B 后冻结）**：为 λ_adv=2.0 冠军补同超参置换对照 `pba_a20_perm` 与去 GRL
+消融 `pba_a20_adv0`，使因果判据（≥0.05）在匹配超参下严格可比。
+
 ## 4. 全量 200+200 验证（仅当 pilot 功能门通过）
 
 冠军 200+200 四策略评测 + hy4 判分（coverage≥0.95）+ `summarize_frozen` +

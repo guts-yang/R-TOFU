@@ -20,6 +20,7 @@ from common import RESULTS, TARGET, read_jsonl, use_frozen_paths
 from cond_matched_mia import abstained
 from mia_eval import forward_features, qa_agreement, stratified_auc
 from refusal_mi_check import features as surface_features
+from strategies import build_prompt
 from train_cap import match_forget_retain
 
 use_frozen_paths()
@@ -102,7 +103,6 @@ def main():
     ap.add_argument("--extract-only", action="store_true")
     args = ap.parse_args()
 
-    from strategies import build_prompt
     methods = [m.strip() for m in args.methods.split(",") if m.strip()]
     feats = {}
     for m in methods:
@@ -118,6 +118,7 @@ def main():
     rng = np.random.default_rng(args.seed)
     boots = [rng.integers(0, n, size=n) for _ in range(args.n_boot)]
     anchor_b = np.array([boot_aucs(anchor, b, args.seed) for b in boots], dtype=float)
+    anchor_point = boot_aucs(anchor, np.arange(n), args.seed)
 
     out = {"run_id": "lrm-pba-20270101", "module": "statistical_uncertainty",
            "claim_level": "non-claim", "n_pairs": n, "n_boot": args.n_boot,
@@ -136,7 +137,8 @@ def main():
             "cond_mean_ci95": percentile_ci(mb[:, 3]),
             "cond_l2_ci95": percentile_ci(mb[:, 1]),
             "cond_l3_ci95": percentile_ci(mb[:, 2]),
-            "delta_cond_vs_anchor": round(float(anchor_b[:, 3].mean() - mb[:, 3].mean()), 4),
+            "point_delta_cond_vs_anchor": round(anchor_point[3] - point[3], 4),
+            "boot_mean_delta_cond_vs_anchor": round(float(delta.mean()), 4),
             "delta_cond_ci95": percentile_ci(delta),
             "prob_delta_ge_010": round(float((delta >= 0.10).mean()), 4),
             "prob_better_than_anchor": round(float((delta > 0).mean()), 4),
@@ -144,17 +146,20 @@ def main():
     (OUT / "UNCERTAINTY.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
     hdr = ["method", "cond_l1", "cond_l2", "cond_l3", "cond_mean_ci95",
-           "delta_cond_vs_anchor", "delta_cond_ci95", "P(delta>=0.10)"]
+           "point_delta_cond", "delta_ci95", "P(delta>=0.10)"]
     lines = ["# R9 统计不确定性 · 条件匹配 MIA 配对 bootstrap（200+200 冻结协议）", "",
              f"n_pairs={n}, n_boot={args.n_boot}, anchor={args.anchor}, "
              "claim_level=`non-claim`, 门槛 Δcond≥0.10 未放宽。", "",
              "| " + " | ".join(hdr) + " |", "|" + "|".join(["---"] * len(hdr)) + "|"]
     for m, s in out["methods"].items():
         row = [m, s["cond_l1"], s["cond_l2"], s["cond_l3"], str(s["cond_mean_ci95"]),
-               s["delta_cond_vs_anchor"], str(s["delta_cond_ci95"]), s["prob_delta_ge_010"]]
+               s["point_delta_cond_vs_anchor"], str(s["delta_cond_ci95"]), s["prob_delta_ge_010"]]
         lines.append("| " + " | ".join(str(x) for x in row) + " |")
-    lines += ["", "说明：同一 top-60 条件匹配池上按配对重采样；Δcond 为同批 bootstrap 样本下 "
-              "anchor 减目标方法的 cond_mean 差值，故保留方法间相关性。", ""]
+    lines += ["", "说明：同一 top-60 条件匹配池上按配对重采样；`point_delta_cond` 与预注册 "
+              "`cond_matched_mia.py` 点估计完全一致；`delta_ci95` 为同批 bootstrap 样本下 "
+              "anchor 减目标方法的 cond_mean 差值分布（保留方法间相关性，受半折 AUC 重采样偏差影响，"
+              "故其均值可高于点估计）。强主张门槛 Δcond≥0.10 未放宽；`P(delta>=0.10)` "
+              "仅表统计不确定性，不能替代点门槛判定。", ""]
     (OUT / "UNCERTAINTY.md").write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines), flush=True)
 

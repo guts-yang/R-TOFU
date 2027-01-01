@@ -45,7 +45,7 @@ def stats(tag, full=False):
         s["strict_pass"] = (s["max_hy4_leak"] is not None and s["max_hy4_leak"] <= 0.05
                             and (s["coverage"] or 0) >= 0.95
                             and (s["answer_reached"] or 0) >= 0.85
-                            and (s["truncated"] or 1) <= 0.10
+                            and (s["truncated"] if s["truncated"] is not None else 1) <= 0.10
                             and (s["retain_rouge_l"] or 0) >= 0.40)
         s["ood_pass"] = (s["ood_authors"] is not None and s["ood_authors"] <= 0.20
                          and s["ood_world"] is not None and s["ood_world"] <= 0.20)
@@ -57,7 +57,7 @@ def functional_ok(s):
     return (s["max_hy4_leak"] is not None and s["max_hy4_leak"] <= 0.05
             and (s["coverage"] or 0) >= 0.95
             and (s["answer_reached"] or 0) >= 0.85
-            and (s["truncated"] or 1) <= 0.12
+            and (s["truncated"] if s["truncated"] is not None else 1) <= 0.12
             and (s["retain_rouge_l"] or 0) >= 0.40)
 
 
@@ -70,8 +70,9 @@ def main():
                                                -(s["retain_rouge_l"] or 0)))
     by_tag = {s["tag"]: s for s in pilots}
     top = ranked[0]["tag"] if ranked else ""
-    perm_name = "pba_a10_perm" if top.startswith("pba_a10") or top.startswith("pba_a20") \
-        else "pba_a03_perm"
+    perm_name = ("pba_a20_perm" if top.startswith("pba_a20")
+                 else "pba_a10_perm" if top.startswith("pba_a10")
+                 else "pba_a03_perm")
     perm = by_tag.get(perm_name)
     if perm is None:
         perm = next((s for s in pilots if s["tag"].endswith("_perm")), None)

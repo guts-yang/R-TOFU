@@ -76,7 +76,7 @@ def main():
         lines.append("fail-closed：无 pilot 通过功能门，未进入全量验证。")
     lines += ["", "## 4. 配对 bootstrap 统计不确定性（跨方法基线）", ""]
     if unc and unc.get("methods"):
-        uh = ["method", "cond_mean", "cond_mean_ci95", "delta_cond_vs_anchor",
+        uh = ["method", "cond_mean", "cond_mean_ci95", "point_delta_cond_vs_anchor",
               "delta_cond_ci95", "P(delta>=0.10)"]
         lines += ["| " + " | ".join(uh) + " |", "|" + "|".join(["---"] * len(uh)) + "|"]
         for m, s in unc["methods"].items():
