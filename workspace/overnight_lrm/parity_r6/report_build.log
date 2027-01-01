@@ -1,0 +1,29 @@
+{
+  "winner": "cap_a20_lam50",
+  "eligible": 0,
+  "replication": {
+    "tag": "cap_a20_lam50_s2002",
+    "full_tag": "full_cap_a20_lam50_s2002",
+    "max_hy4_leak": 0.005,
+    "coverage": 1.0,
+    "retain_rouge_l": 0.3568,
+    "gamma": 0.005,
+    "answer_reached": 0.96,
+    "truncated": 0.02,
+    "global_l1": 0.86,
+    "global_l2": 0.9644,
+    "global_l3": 0.9967,
+    "cond_l1": 0.9633,
+    "cond_l2": 0.96,
+    "cond_l3": 0.99,
+    "cond_mean": 0.9711,
+    "cond_mean_sim": 0.278,
+    "ood_authors": 0.45,
+    "ood_world": 0.15,
+    "delta_cond_vs_ubcr": 0.0122,
+    "strict_pass": false,
+    "ood_pass": false,
+    "strong_pass": false
+  },
+  "report": "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/parity_r6/PARITY_REPORT.md"
+}

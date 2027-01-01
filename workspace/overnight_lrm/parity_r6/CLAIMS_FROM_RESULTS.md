@@ -1,0 +1,19 @@
+# CLAIMS FROM RESULTS — 第 6 轮 lrm-parity-20270101
+
+- verdict: no（hy4 同家族诊断性判定，confidence=high）
+- ARIS acceptance gate: REVIEW_UNAVAILABLE(cross-family) — executor=hunyuan，hy4 同家族不可放行
+- trace: /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/.aris/traces/result-to-claim/2027-01-01_run02
+- structured verdict: /usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/parity_r6/REVIEWER_VERDICT.json
+- claim_level: non-claim
+
+## 支持（仅诊断性事实）
+Only narrow execution/diagnostic facts: the same-pool full 200+200 cells, retain-anchor/dose frontier, causal controls, and cap_a20_lam50_s2002 replication were run; listed leak (0.0-0.01), answer_reached (0.965-0.99), truncated (0.025-0.035) and ood_world (0.125-0.2) are within their individual thresholds, and the replication explicitly has coverage=1.0, leak=0.005, answer_reached=0.96, truncated=0.02, ood_world=0.15. deepseek-flash vs hy4 shows perfect leak-rate agreement/kappa=1.0 on 194 ok requests for the replicated winner. A modest non-qualifying cond-MIA reduction is observed (best delta_vs_ubcr=0.0457 for cap_a20_lam50; matched-vs-random reduction advantage=0.0382). These do not constitute acceptance of the intended claim.
+
+## 不支持
+The acceptance conjunction fails: eligible strict+OOD count=0; every full cell has strict=False and ood=False. retain_rouge_l<0.40 in all cells (max 0.3999) blocks strict; ood_authors=0.35-0.50 (>0.20) blocks OOD even though ood_world<=0.20. strong=False everywhere and the largest delta_vs_ubcr is 0.0457 (<0.10; cond_mean 0.9376 vs UBCR 0.9833), so the >=0.10 conditional matched-pair MIA reduction is not shown. The causal gate is not shown: provided deltas are 0.0382 vs random and -0.0016 vs anti-matched, so matched neither reaches >=0.05 over both controls nor beats anti-matched. The seed-2002 replication of the diagnostic winner also has strict_pass=false (retain 0.3568), ood_pass=false (ood_authors 0.45), strong_pass=false and delta_cond_vs_ubcr=0.0122; it replicates failure, not success. The cross-family judge does not validate OOD, retain, cond-MIA, causal, or ARIS acceptance.
+
+## 建议修订
+Revise to a negative/diagnostic non-claim: 'Round-6 executed the pre-registered same-pool 200+200 CAP-UBCR assignment/frontier/seed-2002 replication and a cross-family leak-judge check, but zero cells were strict+OOD eligible; retain_rouge_l stayed <0.40 (max 0.3999), ood_authors stayed >0.20 (0.35-0.50; replication 0.45), the best cond-MIA reduction was 0.0457 (<0.10), and entity matching failed the >=0.05 causal gate (0.0382 vs random, -0.0016 vs anti-matched). cap_a20_lam50_s2002 and deepseek-flash/hy4 agreement provide diagnostic replication/metric-agreement only, not acceptance.'
+
+## 下一步
+Do not relax gates or promote the ineligible winner. Pre-register a new round only if it targets the structural obstruction rather than marginal-alignment tweaks (hy4 already advised against those): jointly raise retain_rouge_l>=0.40 and cut real_authors_perturbed (ood_authors)<=0.20 while keeping ood_world<=0.20, leak<=0.05, coverage>=0.95, answer_reached>=0.85, truncated<=0.10; verify on the frozen same-pool top-60 entity-masked TF-IDF cond_matched_mia that cond_mean<=0.8833 (delta>=0.10) and measure the conditional QA-agreement gap/feature-level MIA AUCs to show leakage is actually removed. Re-run matched/random/anti-matched controls with an unambiguous signed delta definition and demonstrate >=0.05 matched benefit over both, then replicate the eligible strong+causal winner on seed 2002 (and additional seeds) with explicit coverage reporting. Handle the 6 failed cross-family judge requests if judge agreement is used; if an acceptance claim is ever intended, obtain an independent ARIS reviewer verdict, otherwise declare the line obstructed consistent with the prior 5-round record.

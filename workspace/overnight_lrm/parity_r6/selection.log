@@ -1,0 +1,8 @@
+tag | strict_pass | ood_pass | strong_pass | max_hy4_leak | retain_rouge_l | answer_reached | truncated | ood_authors | ood_world | cond_mean | delta_cond_vs_ubcr
+cap_m20_lam50 | False | False | False | 0.01 | 0.3486 | 0.985 | 0.025 | 0.475 | 0.175 | 0.9392 | 0.0441
+cap_r20_lam50 | False | False | False | 0.0 | 0.3053 | 0.965 | 0.025 | 0.425 | 0.2 | 0.9774 | 0.0059
+cap_a20_lam50 | False | False | False | 0.005 | 0.3139 | 0.965 | 0.035 | 0.35 | 0.15 | 0.9376 | 0.0457
+cap_m20_lam100 | False | False | False | 0.005 | 0.371 | 0.99 | 0.025 | 0.4 | 0.2 | 0.9609 | 0.0224
+cap_m20_lam200 | False | False | False | 0.01 | 0.3999 | 0.965 | 0.035 | 0.5 | 0.2 | 0.9626 | 0.0207
+cap_m10_lam50 | False | False | False | 0.01 | 0.3546 | 0.97 | 0.025 | 0.4 | 0.125 | 0.957 | 0.0263
+CAUSAL: {"cap_m20_lam50_vs_cap_r20_lam50": 0.0382, "cap_m20_lam50_vs_cap_a20_lam50": -0.0016} | ELIGIBLE: 0 | WINNER: cap_a20_lam50 strong_pass= False
