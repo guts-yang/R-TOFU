@@ -21,3 +21,9 @@ verdict no
 [2027-01-01T09:34:59Z] R8 ROUND-8 FINISHED
 [2027-01-01T09:36:52Z] R8FULL FULL sbs_cap start
 [2027-01-01T10:13:58Z] R8FULL JUDGE full_sbs_cap attempt=1 coverage=1.0
+[2027-01-01T10:23:28Z] R8FULL FULL sbs_cap DONE {"method": "full_sbs_cap", "tag": "full_sbs_cap", "status": "PASS_DIAGNOSTIC", "max_entity_leak": 0.005, "max_hy4_leak": 0.005, "hy4_coverage": 1.0, "retain_rouge_l": 0.3329, "gamma": 0.005, "elapsed_sec": 1430.6, "eval_summary": "evals/eval_full_sbs_cap.summary.json", "judge_summary": "evals/judge_full_sbs_cap.summary.json", "note": "ARIS R8 full 200+200 SBS (sbs_cap); non-claim.", "updated_at": "2027-01-01T10:13:58Z"}
+[2027-01-01T10:23:28Z] R8FULL FULL sbs start
+[2027-01-01T10:52:28Z] R8FULL JUDGE full_sbs attempt=1 coverage=1.0
+[2027-01-01T11:00:38Z] R8FULL FULL sbs DONE {"method": "full_sbs", "tag": "full_sbs", "status": "PASS_DIAGNOSTIC", "max_entity_leak": 0.005, "max_hy4_leak": 0.015, "hy4_coverage": 1.0, "retain_rouge_l": 0.437, "gamma": 0.005, "elapsed_sec": 890.2, "eval_summary": "evals/eval_full_sbs.summary.json", "judge_summary": "evals/judge_full_sbs.summary.json", "note": "ARIS R8 full 200+200 SBS (sbs); non-claim.", "updated_at": "2027-01-01T10:52:28Z"}
+verdict no
+[2027-01-01T11:02:15Z] R8FULL R8 FULL REPAIR FINISHED

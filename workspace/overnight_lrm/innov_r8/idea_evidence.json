@@ -86,6 +86,7 @@
     "sbs_perm"
   ],
   "full_validation": [
-    "sbs_cap"
+    "sbs_cap",
+    "sbs"
   ]
 }

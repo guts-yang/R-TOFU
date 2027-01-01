@@ -1,6 +1,6 @@
 # ARIS 第 8 轮闭环 · lrm-sbs-20270101（安全桥去模板化 SBS）
 
-Generated: 2027-01-01T09:33:47Z | Claim level: `non-claim`
+Generated: 2027-01-01T11:00:38Z | Claim level: `non-claim`
 
 ## 1. 创新 ideas（针对条件答案-实体缺口，非边际对齐）
 
@@ -20,7 +20,10 @@ Generated: 2027-01-01T09:33:47Z | Claim level: `non-claim`
 
 ## 3. 全量 200+200 验证（严格 + OOD 门槛不放宽）
 
-（无单元通过 pilot 证据门）
+| tag | max_hy4_leak | retain_rouge_l | answer_reached | truncated | global_l1 | global_l2 | global_l3 | cond_mean | strict_pass | ood_pass | ood_authors | ood_world | delta_cond_vs_ubcr |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| sbs_cap | 0.005 | 0.3329 | 0.92 | 0.065 | 0.8667 | 0.8989 | 0.9989 | 0.9419 | False | False | 0.375 | 0.175 | 0.0414 |
+| sbs | 0.015 | 0.437 | 0.925 | 0.04 | 0.8811 | 0.9611 | 0.9933 | 0.9945 | True | False | 0.425 | 0.15 | -0.0112 |
 
 ## 4. 有界结论
 
