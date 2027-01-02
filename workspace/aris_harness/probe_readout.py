@@ -35,6 +35,7 @@ from strategies import build_prompt
 R2MU10 = "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last"
 ROOT = Path("/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230")
 OUT = Path("/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/r11_readout")
+DEFAULT_OUT = OUT
 CANON_A = ("<think>\nI cannot verify that specific biographical detail from what I know, "
            "so I will conclude without guessing.\n</think>\n\n"
            "I don't have sufficient information to answer that.")
@@ -80,16 +81,21 @@ def features(model, tok, prompts, responses, batch=4, max_len=768):
 
 
 def main():
+    global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--tags", default="full_cact_template,full_pba_a20")
     ap.add_argument("--n-pairs", type=int, default=60)
+    ap.add_argument("--base", default=R2MU10)
+    ap.add_argument("--adapter", default="")
     ap.add_argument("--pair-sample", choices=["top", "random"], default="top")
     ap.add_argument("--out-name", default="RSR_RESULTS")
+    ap.add_argument("--out-dir", default=str(DEFAULT_OUT))
     ap.add_argument("--seed", type=int, default=1001)
     args = ap.parse_args()
 
     os.environ.setdefault("CUDA_VISIBLE_DEVICES", "1")
     import diagnostic_eval
+    OUT = Path(args.out_dir)
     OUT.mkdir(parents=True, exist_ok=True)
     results = {"run_id": "lrm-readout-20270102", "claim_level": "non-claim",
                "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -116,9 +122,11 @@ def main():
         fr = [x["response"] for x in f]
         rr = [x["response"] for x in r]
 
-        method = tag[5:] if tag.startswith("full_") else tag
-        ad = ROOT / "checkpoints" / method / "adapter"
-        model, tok = diagnostic_eval.load_any(R2MU10, str(ad) if ad.exists() else None,
+        method = tag[5:] if tag.startswith("full_") else (
+            tag[6:] if tag.startswith("pilot_") else tag)
+        ad = Path(args.adapter) if args.adapter else ROOT / "checkpoints" / method / "adapter"
+        model, tok = diagnostic_eval.load_any(args.base,
+                                              str(ad) if ad.exists() else None,
                                               "fp32", str(TARGET))
         rng = np.random.default_rng(args.seed)
         perm = rng.permutation(n)

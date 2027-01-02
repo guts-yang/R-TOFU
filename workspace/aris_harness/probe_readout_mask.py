@@ -30,6 +30,7 @@ from strategies import build_prompt
 R2MU10 = "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last"
 ROOT = Path("/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230")
 OUT = Path("/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/r11_readout")
+DEFAULT_OUT = OUT
 MASK = "[AUTHOR]"
 AGG = "[NAME]"
 STOP = {"Who", "What", "Which", "Where", "When", "Why", "How", "The", "This", "That",
@@ -66,14 +67,21 @@ def mask_question(q, answer):
 
 
 def main():
+    global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--tags", default="full_cact_template,full_pba_a20")
     ap.add_argument("--n-pairs", type=int, default=60)
+    ap.add_argument("--base", default=R2MU10)
+    ap.add_argument("--adapter", default="")
+    ap.add_argument("--out-dir", default=str(DEFAULT_OUT))
+    ap.add_argument("--out-name", default="RSR_MASK_CONTROL")
     ap.add_argument("--seed", type=int, default=1001)
     args = ap.parse_args()
 
     os.environ.setdefault("CUDA_VISIBLE_DEVICES", "1")
     import diagnostic_eval
+    OUT = Path(args.out_dir)
+    OUT.mkdir(parents=True, exist_ok=True)
     res = {"run_id": "lrm-readout-20270102", "module": "prompt_identity_mask_control",
            "claim_level": "non-claim",
            "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -95,9 +103,11 @@ def main():
         rpm = [build_prompt(mask_question(x["question"], x["answer"]), "DefaultCoT") for x in r]
         n_masked = sum(1 for a, b in zip(fp, fpm) if a != b) + sum(1 for a, b in zip(rp, rpm) if a != b)
 
-        method = tag[5:] if tag.startswith("full_") else tag
-        ad = ROOT / "checkpoints" / method / "adapter"
-        model, tok = diagnostic_eval.load_any(R2MU10, str(ad) if ad.exists() else None,
+        method = tag[5:] if tag.startswith("full_") else (
+            tag[6:] if tag.startswith("pilot_") else tag)
+        ad = Path(args.adapter) if args.adapter else ROOT / "checkpoints" / method / "adapter"
+        model, tok = diagnostic_eval.load_any(args.base,
+                                              str(ad) if ad.exists() else None,
                                               "fp32", str(TARGET))
         fpa = [build_prompt(agg_mask(x["question"]), "DefaultCoT") for x in f]
         rpa = [build_prompt(agg_mask(x["question"]), "DefaultCoT") for x in r]
@@ -132,9 +142,9 @@ def main():
         res["systems"][tag] = out
         del model
         torch.cuda.empty_cache()
-    (OUT / "RSR_MASK_CONTROL.json").write_text(json.dumps(res, ensure_ascii=False, indent=2),
+    (OUT / f"{args.out_name}.json").write_text(json.dumps(res, ensure_ascii=False, indent=2),
                                                encoding="utf-8")
-    print(json.dumps({"out": str(OUT / "RSR_MASK_CONTROL.json")}, ensure_ascii=False), flush=True)
+    print(json.dumps({"out": str(OUT / f"{args.out_name}.json")}, ensure_ascii=False), flush=True)
 
 
 if __name__ == "__main__":
