@@ -1,0 +1,47 @@
+{
+  "run_id": "lrm-readout-20270102",
+  "module": "prompt_identity_mask_control",
+  "claim_level": "non-claim",
+  "timestamp": "2027-01-02T08:23:06Z",
+  "note": "Tests hy4's unresolved alternative (prompt-label leakage): if L3 separability survives gold-entity masking of the prompt, author identity is not the carrier.",
+  "systems": {
+    "full_cact_template": {
+      "n_prompts_entity_masked": 47,
+      "prompt_only_unmasked": {
+        "l3_auc": 0.9878,
+        "l3_chance": 0.1478
+      },
+      "prompt_only_masked": {
+        "l3_auc": 0.9856,
+        "l3_chance": 0.2267
+      },
+      "canon_unmasked": {
+        "l3_auc": 0.9978,
+        "l3_chance": 0.2389
+      },
+      "canon_masked": {
+        "l3_auc": 0.9956,
+        "l3_chance": 0.2944
+      }
+    },
+    "full_pba_a20": {
+      "n_prompts_entity_masked": 43,
+      "prompt_only_unmasked": {
+        "l3_auc": 0.9989,
+        "l3_chance": 0.4178
+      },
+      "prompt_only_masked": {
+        "l3_auc": 0.9956,
+        "l3_chance": 0.3733
+      },
+      "canon_unmasked": {
+        "l3_auc": 0.9989,
+        "l3_chance": 0.3833
+      },
+      "canon_masked": {
+        "l3_auc": 0.9989,
+        "l3_chance": 0.3889
+      }
+    }
+  }
+}

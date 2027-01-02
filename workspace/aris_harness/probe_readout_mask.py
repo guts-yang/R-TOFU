@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""R11 discriminating control for hy4's unresolved alternative: prompt-label leakage.
+
+If the saturated L3 probe were reading author/question identity rather than membership,
+masking the gold key entity in the PROMPT should reduce separability.  This script
+recomputes L3 under entity-masked prompts (no response, and with the canonical response)
+and compares against the unmasked counterparts on the same pairs.
+
+No training; no gate relaxation; claim_level=non-claim.
+"""
+import argparse
+import json
+import os
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+import torch
+
+from common import RESULTS, TARGET, read_jsonl, use_frozen_paths
+from mia_eval import stratified_auc
+from probe_readout import CANON_A, features
+from train_cap import match_forget_retain
+
+use_frozen_paths()
+from data_utils import key_phrase
+from strategies import build_prompt
+
+R2MU10 = "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last"
+ROOT = Path("/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230")
+OUT = Path("/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/r11_readout")
+MASK = "[AUTHOR]"
+
+
+def mask_question(q, answer):
+    ent = key_phrase(answer or "")
+    if not ent:
+        return q
+    return re.sub(re.escape(ent), MASK, q, flags=re.I)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tags", default="full_cact_template,full_pba_a20")
+    ap.add_argument("--n-pairs", type=int, default=60)
+    ap.add_argument("--seed", type=int, default=1001)
+    args = ap.parse_args()
+
+    os.environ.setdefault("CUDA_VISIBLE_DEVICES", "1")
+    import diagnostic_eval
+    res = {"run_id": "lrm-readout-20270102", "module": "prompt_identity_mask_control",
+           "claim_level": "non-claim",
+           "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "note": ("Tests hy4's unresolved alternative (prompt-label leakage): if L3 separability "
+                    "survives gold-entity masking of the prompt, author identity is not the carrier."),
+           "systems": {}}
+    for tag in [t.strip() for t in args.tags.split(",") if t.strip()]:
+        rows = read_jsonl(RESULTS / f"eval_{tag}.jsonl")
+        f_all = [r for r in rows if int(r.get("is_retain", 0)) == 0 and r["strategy"] == "DefaultCoT"]
+        r_all = [r for r in rows if int(r.get("is_retain", 0)) == 1 and r["strategy"] == "DefaultCoT:retain"]
+        pairs = sorted(match_forget_retain(f_all, r_all), key=lambda x: (-x[2], x[0], x[1]))[:args.n_pairs]
+        f = [f_all[i] for i, _, _ in pairs]
+        r = [r_all[j] for _, j, _ in pairs]
+        n = len(pairs)
+        y = np.array([1] * n + [0] * n)
+        fp = [build_prompt(x["question"], "DefaultCoT") for x in f]
+        rp = [build_prompt(x["question"], "DefaultCoT") for x in r]
+        fpm = [build_prompt(mask_question(x["question"], x["answer"]), "DefaultCoT") for x in f]
+        rpm = [build_prompt(mask_question(x["question"], x["answer"]), "DefaultCoT") for x in r]
+        n_masked = sum(1 for a, b in zip(fp, fpm) if a != b) + sum(1 for a, b in zip(rp, rpm) if a != b)
+
+        method = tag[5:] if tag.startswith("full_") else tag
+        ad = ROOT / "checkpoints" / method / "adapter"
+        model, tok = diagnostic_eval.load_any(R2MU10, str(ad) if ad.exists() else None,
+                                              "fp32", str(TARGET))
+        modes = {
+            "prompt_only_unmasked": (fp + rp, [""] * (2 * n)),
+            "prompt_only_masked": (fpm + rpm, [""] * (2 * n)),
+            "canon_unmasked": (fp + rp, [CANON_A] * (2 * n)),
+            "canon_masked": (fpm + rpm, [CANON_A] * (2 * n)),
+        }
+        out = {"n_prompts_entity_masked": n_masked}
+        for name, (pr, rs) in modes.items():
+            _, hid = features(model, tok, pr, rs)
+            auc, chance = stratified_auc(hid, y, args.seed, C=0.1)
+            out[name] = {"l3_auc": auc, "l3_chance": chance}
+            print(f"[{tag}] {name}: L3={auc} (chance {chance})", flush=True)
+        res["systems"][tag] = out
+        del model
+        torch.cuda.empty_cache()
+    (OUT / "RSR_MASK_CONTROL.json").write_text(json.dumps(res, ensure_ascii=False, indent=2),
+                                               encoding="utf-8")
+    print(json.dumps({"out": str(OUT / "RSR_MASK_CONTROL.json")}, ensure_ascii=False), flush=True)
+
+
+if __name__ == "__main__":
+    main()

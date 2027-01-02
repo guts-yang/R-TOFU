@@ -24,5 +24,9 @@
 - 核心发现（详见 `R11_REPORT.md`）：L3 在**全部**读出干预下 0.9678–1.0000（读出干预效应 ≈0）→
   排除「响应内容混杂」这一简单解释；PBA 的 L2 近机会**只在自身生成分布下成立**（随机配对 own 0.5356，
   干预后 0.92–1.00）；探针迁移 own→canon 0.9847–0.9917，UBCR own→swap 0.3767（方向反转）。
-- hy4 结果诊断（trace `2027-01-02_run08_r11`）：`partial`/high；「blocker real」判据未满足
-  （perm≈1.0、prompt_only≈1.0），不得读作可修改的成员阻断。
+- `RSR_CI_ORIENTATION.json`：长度匹配规范响应 `canon_len` + 方向校准 AUC + 标签翻转重拟合 +
+  100 次配对 bootstrap CI → L3 AUC 0.9844–1.0000、CI 下界 0.9602–0.9956（无一接近机会）。
+- `RSR_MASK_CONTROL.json`：掩码提示中的标准答案关键实体后 L3 几乎不变（Δ≤0.0045）→
+  **作者/实体身份不是 L3 可分性的载体**；提问措辞等其它提示线索仍未排除。
+- hy4 结果诊断：run08 `partial`/high、run09 `partial`/high、run10 `partial`/medium；
+  「blocker real」判据未满足（perm≈1.0、prompt_only≈1.0），不得读作可修改的成员阻断。

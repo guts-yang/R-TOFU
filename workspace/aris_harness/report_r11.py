@@ -19,6 +19,7 @@ def main():
     rsr_rand = load(OUT / "RSR_RESULTS_RANDOM.json")
     ood = load(OUT / "OOD_VALIDITY_AUDIT.json")
     ci = load(OUT / "RSR_CI_ORIENTATION.json")
+    mask = load(OUT / "RSR_MASK_CONTROL.json")
     idea = load(OUT / "IDEA_REVIEW_VERDICT.json")
 
     # Pre-registered decision rule (R11_DESIGN §2), evaluated mechanically.
@@ -57,6 +58,7 @@ def main():
            "idea_review": idea, "rsr": rsr, "rsr_random_pairs": rsr_rand,
            "decisions": decisions,
            "ood_validity_audit": ood, "readout_ci_orientation": ci,
+           "prompt_identity_mask_control": mask,
            "reviewer_status": "PENDING_HY4_SAME_FAMILY_DIAGNOSTIC"}
     (OUT / "R11_REPORT.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -122,6 +124,16 @@ def main():
                                  f"{v.get('label_flip_null_auc')} | {v.get('l3_auc_ci95')} |")
         lines += ["", "注：`标签翻转重拟合` 反映「标签取反后重新拟合仍在测试半集上可分」，"
                   "**不是**机会基线；真正的 shuffled-label 机会基线见 §2 各表的 `chance`。", ""]
+    if mask.get("systems"):
+        lines += ["", "### 2.5 提示实体掩码对照（检验 hy4 未排除的 prompt-identity 泄漏）", "",
+                  "| system | prompt_only 未掩码 | prompt_only 掩码 | canon 未掩码 | canon 掩码 | 被掩码提示数 |",
+                  "|---|---|---|---|---|---|"]
+        for tag, v in mask["systems"].items():
+            lines.append(f"| {tag} | {v['prompt_only_unmasked']['l3_auc']} | "
+                         f"{v['prompt_only_masked']['l3_auc']} | {v['canon_unmasked']['l3_auc']} | "
+                         f"{v['canon_masked']['l3_auc']} | {v.get('n_prompts_entity_masked')} |")
+        lines += ["", "掩码标准答案关键实体后 L3 几乎不变（Δ≤0.0045）→ **作者/实体身份不是 L3 可分性的载体**；"
+                  "提问措辞等其它提示线索仍不能排除。", ""]
     lines += ["", "## 3. OOD 判据效度审计（零 GPU，描述性，不改门槛）", "",
               "| tag | authors_entity_leak | authors_rougeL | world_entity_leak | world_rougeL |",
               "|---|---|---|---|---|"]

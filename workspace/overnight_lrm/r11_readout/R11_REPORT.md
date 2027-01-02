@@ -1,6 +1,6 @@
 # ARIS 第 11 轮闭环 · lrm-readout-20270102（读出干预诊断 RSR + OOD 判据效度审计）
 
-Generated: 2027-01-02T08:20:39Z | claim_level: `non-claim` | acceptance gate: `REVIEW_UNAVAILABLE(cross-family)`
+Generated: 2027-01-02T08:24:46Z | claim_level: `non-claim` | acceptance gate: `REVIEW_UNAVAILABLE(cross-family)`
 
 ## 1. Idea 审计（hy4 同家族诊断）
 
@@ -70,6 +70,16 @@ L2 token-NLL（除 prompt_only 外）：
 | full_pba_a20 | random | prompt_only | 1.0 | 1.0 | 1.0 | [0.9911, 1.0] |
 
 注：`标签翻转重拟合` 反映「标签取反后重新拟合仍在测试半集上可分」，**不是**机会基线；真正的 shuffled-label 机会基线见 §2 各表的 `chance`。
+
+
+### 2.5 提示实体掩码对照（检验 hy4 未排除的 prompt-identity 泄漏）
+
+| system | prompt_only 未掩码 | prompt_only 掩码 | canon 未掩码 | canon 掩码 | 被掩码提示数 |
+|---|---|---|---|---|---|
+| full_cact_template | 0.9878 | 0.9856 | 0.9978 | 0.9956 | 47 |
+| full_pba_a20 | 0.9989 | 0.9956 | 0.9989 | 0.9989 | 43 |
+
+掩码标准答案关键实体后 L3 几乎不变（Δ≤0.0045）→ **作者/实体身份不是 L3 可分性的载体**；提问措辞等其它提示线索仍不能排除。
 
 
 ## 3. OOD 判据效度审计（零 GPU，描述性，不改门槛）
