@@ -1,0 +1,47 @@
+# ARIS LRM-Unlearning · Ideas 清单与状态（截至 R10，2027-01-02）
+
+> 冻结协议：R2MU10 + 0-overlap seed 1001 200+200 + 4 策略 greedy fp32 + GPU1。
+> 门槛一律不放宽：严格（leak≤0.05、coverage≥0.95、answer_reached≥0.85、truncated≤0.10、retain≥0.40）、
+> OOD（作者/世界 entity_leak≤0.20）、强主张（Δcond≥0.10 vs UBCR_full 0.9833）、因果（优于同超参对照≥0.05）。
+> 全部 `claim_level=non-claim`；评审仅 hy4 同家族诊断，ARIS 跨家族验收门 `REVIEW_UNAVAILABLE(cross-family)`。
+> 汇总入口：`workspace/overnight_lrm/MASTER_STATUS.md`；轮次账本：`EXPERIMENT_RESULTS_AND_CONCLUSIONS.md §4`。
+
+## A. 保留（有积极信号）
+
+| Idea | 轮次 | 关键证据 | 状态与边界 |
+|---|---|---|---|
+| **UBCR**（短闭合桥 SFT + retain-NLL 锚） | R2 | leak 0.015 / retain 0.4286 / answer_reached 0.96 / truncated 0.03；3 种子 + CI；deepseek-flash κ=1.0；6 对抗前缀 leak 0 | **唯一可靠方法 / 锚点**。三级 MIA 0.93–1.00，不得主张隐私保持或成员不可区分 |
+| **PBA**（token-NLL 分布匹配 + 梯度反转终端 hidden 对齐） | R9–R10 | `full_pba_a20` 严格全过（leak 0.01 / retain 0.4212 / truncated 0.065）；global L2 0.9596→**0.4611**（近机会）；cond_mean 0.9107（Δ=0.0726） | **正向但非因果**：全量同超参置换对照 0.9000 优于处理臂（Δ=−0.0107），仅可作为「L2 可压低」的诊断证据，**不得**主张条件对齐机制的因果性 |
+| **CAP-matched / SBS_cap**（条件弃答分配） | R5–R8 | cond L1 0.982→0.883、Δcond 0.041–0.046 | 弱正向但代价明确（retain 0.31–0.35、OOD 0.35–0.475），已归档，仅作对照基线 |
+
+## B. 归档（已淘汰 / 已证伪，禁止重复）
+
+| Idea | 轮次 | 淘汰证据 | 归档位置 |
+|---|---|---|---|
+| GA / KASE / TP-SSR / p2r / based（梯度上升、教师 KL、隐状态均值对齐） | R1 | leak 回灌 0.90–0.92 或 retain 崩溃 0.05–0.06；`cact_nokl`(KL=0) 复现 → 教师 KL 为 sham | `aris_harness/ARIS_LRM_EXPERIMENT_RECORD.md` |
+| MIRP 表面目标匹配 / CR-PO DPO | R1–R4 | MIRP 输给置换对照；CR-PO 由截断 0.95 驱动 | 同上 |
+| CAP matched/random/anti 三臂 | R5–R6 | 0/6 严格+OOD 合格；matched 未优于 random ≥0.05 | `overnight_lrm/archive/r5_overnight/`、`archive/r6_parity/` |
+| UDC（自然长不确定 CoT）/ SCDC（合成诱饵实体） | R7 | 5/5 pilot 实体泄漏复燃 0.68–0.83 | `overnight_lrm/archive/r7_innov/` |
+| SBS / SBS_long / SBS_cap（短桥去模板化） | R8 | pilot 4/4 过门但全量未存活（cond_mean 0.9945 / retain 0.3329 / OOD 0.375–0.425） | `overnight_lrm/archive/r8_sbs/` |
+| **HSP**（判别子空间擦除，攻 L3） | R10 | 随机方向 0.8370、置换 0.7955 均优于处理臂 0.8670；L3 仍 0.98–1.00 | `overnight_lrm/r10_pba/R10_REPORT.md` |
+| **OGP**（提示空间不变性，攻 OOD） | R10 | 处理臂 retain 0.3772 未过门；分配对照 0.8837 更优 | `overnight_lrm/r10_pba/R10_REPORT.md` |
+
+**禁止重复清单**：边际对齐、教师 KL、表面目标匹配、DPO/对比对齐、长 CoT 或检索-作答恢复、
+弃答分配剂量、判别子空间擦除、提示扰动不变性。
+
+## C. 仍未解决的结构性阻断
+
+- L3 hidden 探针 global 0.98–1.00 / cond 0.97–1.00（全部方法饱和）。
+- OOD `real_authors_perturbed` 0.35–0.50（门槛 ≤0.20）；`world_facts_perturbed` 0.125–0.20。
+- 强主张 Δcond≥0.10 未达（PBA 点估计 0.0726，配对 bootstrap CI [0.0456, 0.2123]）。
+- 经验性负前沿，**不是**协议级不可能性定理；不得主张 collapse-free / 成员不可区分。
+
+## D. 目录索引
+
+- `workspace/aris_harness/`：主线脚本（活跃：`train_pba.py`、`train_r10.py`、`eval_frozen.py`、`judge_frozen.py`、
+  `mia_eval.py`、`cond_matched_mia.py`、`adversarial_probe.py`、`bootstrap_ci.py`、`independent_judge.py`、
+  `r9_uncertainty.py`、`compile_r10_frontier.py`、`select_r9.py`/`select_r10.py`、`report_r9.py`/`report_r10.py`、
+  `run_r9_*.sh`/`run_r10.sh`；其余为 R1–R8 历史脚本，仅供复现）。
+- `workspace/overnight_lrm/`：`MASTER_STATUS.md`、`PAPER_NARRATIVE.*`、`R9_*`/`R10_*`、`r9_pba/`、`r10_pba/`、`archive/`（R5–R8）。
+- `workspace/legacy/`：ARIS 主线之前的旧 idea 树与审计产物（不再维护）。
+- `workspace/code/`：冻结 R-TOFU 基础代码，主线通过 `use_frozen_paths()` 引用，**请勿移动**。
