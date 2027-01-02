@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 
 OUT = Path(os.environ.get("ARIS_RUN_DIR",
-    "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/innov_r7"))
+    "/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/archive/r7_innov/innov_r7"))
 EVALS = Path("/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals")
 RESULTS = EVALS.parent / "results"
 ANCHOR60 = 0.9537  # cond_mia_anchor60.json (UBCR_full, same 60+60 pilot eval subset)

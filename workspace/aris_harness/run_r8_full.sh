@@ -6,7 +6,7 @@ set -uo pipefail
 PY=/jizhicfs/chenyliao/lrm-unlearning/envs/r-tofu-ga/bin/python
 H=/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/aris_harness
 REPO=/usr/local/workspace/tracks/lrm-unlearning/R-TOFU
-OUT="$REPO/workspace/overnight_lrm/innov_r8"
+OUT="$REPO/workspace/overnight_lrm/archive/r8_sbs/innov_r8"
 ROOT=/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230
 R2MU10=/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last
 TOK=/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target

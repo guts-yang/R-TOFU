@@ -9,7 +9,7 @@ Strong claim: strict+OOD pass AND cond_mean_auc <= UBCR_full(0.9833) - 0.10.
 import json
 from pathlib import Path
 
-OUT = Path("/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/parity_r6")
+OUT = Path("/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/archive/r6_parity/parity_r6")
 EVALS = Path("/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals")
 RESULTS = EVALS.parent / "results"
 ANCHOR = 0.9833  # cond_mia_full_cact_template.json, same-pool top-60

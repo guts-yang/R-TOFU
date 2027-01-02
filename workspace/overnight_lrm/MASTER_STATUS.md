@@ -24,5 +24,5 @@
 
 ## 证据与门控
 - 判分覆盖率全量 1.0；数据盘 `/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/`；冻结 16 点前沿未改动。
-- hy4 同家族诊断 trace：`R-TOFU/.aris/traces/result-to-claim/`（R9: `2027-01-01_run05_r9`）；每轮 `CLAIMS_FROM_RESULTS.md` + `REVIEWER_VERDICT.json`；R9 报告与不确定性表在 `workspace/overnight_lrm/r9_pba/`。
+- hy4 同家族诊断 trace：`R-TOFU/.aris/traces/result-to-claim/`（R9: `2027-01-01_run05_r9`、R10: `2027-01-02_run06_r10`）；每轮 `CLAIMS_FROM_RESULTS.md` + `REVIEWER_VERDICT.json`；R9/R10 报告与不确定性表在 `workspace/overnight_lrm/{r9_pba,r10_pba}/`；已淘汰轮次（R5–R8）归档在 `workspace/overnight_lrm/archive/`；ideas 清单见 `workspace/IDEA_REGISTRY.md`，结构说明见 `workspace/README.md`。
 - 分支 `Auto`，commits 见 git log；瞬时日志与 done 标记已 gitignore。
