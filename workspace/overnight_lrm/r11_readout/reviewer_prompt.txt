@@ -27,5 +27,5 @@ Return ONLY a JSON object:
 "suggested_claim_revision": "...", "next_experiments_needed": "...",
 "confidence": "high|medium|low", "integrity_note": "..."}
 
-ADDITIONAL CONTROL (prompt-identity leakage): gold key entity masked in the prompt ([AUTHOR] placeholder), L3 recomputed with no response and with the canonical response:
-{"full_cact_template": {"n_prompts_entity_masked": 47, "prompt_only_unmasked": {"l3_auc": 0.9878, "l3_chance": 0.1478}, "prompt_only_masked": {"l3_auc": 0.9856, "l3_chance": 0.2267}, "canon_unmasked": {"l3_auc": 0.9978, "l3_chance": 0.2389}, "canon_masked": {"l3_auc": 0.9956, "l3_chance": 0.2944}}, "full_pba_a20": {"n_prompts_entity_masked": 43, "prompt_only_unmasked": {"l3_auc": 0.9989, "l3_chance": 0.4178}, "prompt_only_masked": {"l3_auc": 0.9956, "l3_chance": 0.3733}, "canon_unmasked": {"l3_auc": 0.9989, "l3_chance": 0.3833}, "canon_masked": {"l3_auc": 0.9989, "l3_chance": 0.3889}}}
+ADDITIONAL ZERO-GPU CONTROL (question-text-only probe, TF-IDF 1-2 gram, no model forward):
+{"all_200_200": {"auc": 0.9836, "chance": 0.4445}, "top60_matched_pairs": {"auc": 0.7333, "chance": 0.3878}, "top60_matched_pairs_entity_masked": {"auc": 0.3178, "chance": 0.4867}}

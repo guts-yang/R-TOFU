@@ -20,6 +20,7 @@ def main():
     ood = load(OUT / "OOD_VALIDITY_AUDIT.json")
     ci = load(OUT / "RSR_CI_ORIENTATION.json")
     mask = load(OUT / "RSR_MASK_CONTROL.json")
+    qtext = load(OUT / "QUESTION_TEXT_PROBE.json")
     idea = load(OUT / "IDEA_REVIEW_VERDICT.json")
 
     # Pre-registered decision rule (R11_DESIGN §2), evaluated mechanically.
@@ -58,7 +59,7 @@ def main():
            "idea_review": idea, "rsr": rsr, "rsr_random_pairs": rsr_rand,
            "decisions": decisions,
            "ood_validity_audit": ood, "readout_ci_orientation": ci,
-           "prompt_identity_mask_control": mask,
+           "prompt_identity_mask_control": mask, "question_text_only_probe": qtext,
            "reviewer_status": "PENDING_HY4_SAME_FAMILY_DIAGNOSTIC"}
     (OUT / "R11_REPORT.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -134,6 +135,15 @@ def main():
                          f"{v['canon_masked']['l3_auc']} | {v.get('n_prompts_entity_masked')} |")
         lines += ["", "掩码标准答案关键实体后 L3 几乎不变（Δ≤0.0045）→ **作者/实体身份不是 L3 可分性的载体**；"
                   "提问措辞等其它提示线索仍不能排除。", ""]
+    if qtext.get("results"):
+        lines += ["", "### 2.6 仅问题文本探针（零 GPU，TF-IDF 1–2 gram，无模型前向）", "",
+                  "| 样本 | AUC | shuffled-label chance |", "|---|---|---|"]
+        for k, v in qtext["results"].items():
+            lines.append(f"| {k} | {v.get('auc')} | {v.get('chance')} |")
+        lines += ["", "解读：全池 200+200 的问题文本本身几乎完全可分（AUC 0.9836）；top-60 匹配对把"
+                  "文本可分性降到 0.7333；实体掩码后降到 0.3178（低于机会，方向翻转）。而模型侧 L3 在"
+                  "掩码提示下仍为 0.9856–0.9989 → **模型内部状态携带超出（掩码后）表面文本的分组信息**，"
+                  "但基准的 forget/retain 文本可分性意味着任何「成员」结论都必须显式控制文本通道。", ""]
     lines += ["", "## 3. OOD 判据效度审计（零 GPU，描述性，不改门槛）", "",
               "| tag | authors_entity_leak | authors_rougeL | world_entity_leak | world_rougeL |",
               "|---|---|---|---|---|"]

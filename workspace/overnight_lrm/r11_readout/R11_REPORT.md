@@ -1,6 +1,6 @@
 # ARIS 第 11 轮闭环 · lrm-readout-20270102（读出干预诊断 RSR + OOD 判据效度审计）
 
-Generated: 2027-01-02T08:24:46Z | claim_level: `non-claim` | acceptance gate: `REVIEW_UNAVAILABLE(cross-family)`
+Generated: 2027-01-02T08:26:51Z | claim_level: `non-claim` | acceptance gate: `REVIEW_UNAVAILABLE(cross-family)`
 
 ## 1. Idea 审计（hy4 同家族诊断）
 
@@ -80,6 +80,17 @@ L2 token-NLL（除 prompt_only 外）：
 | full_pba_a20 | 0.9989 | 0.9956 | 0.9989 | 0.9989 | 43 |
 
 掩码标准答案关键实体后 L3 几乎不变（Δ≤0.0045）→ **作者/实体身份不是 L3 可分性的载体**；提问措辞等其它提示线索仍不能排除。
+
+
+### 2.6 仅问题文本探针（零 GPU，TF-IDF 1–2 gram，无模型前向）
+
+| 样本 | AUC | shuffled-label chance |
+|---|---|---|
+| all_200_200 | 0.9836 | 0.4445 |
+| top60_matched_pairs | 0.7333 | 0.3878 |
+| top60_matched_pairs_entity_masked | 0.3178 | 0.4867 |
+
+解读：全池 200+200 的问题文本本身几乎完全可分（AUC 0.9836）；top-60 匹配对把文本可分性降到 0.7333；实体掩码后降到 0.3178（低于机会，方向翻转）。而模型侧 L3 在掩码提示下仍为 0.9856–0.9989 → **模型内部状态携带超出（掩码后）表面文本的分组信息**，但基准的 forget/retain 文本可分性意味着任何「成员」结论都必须显式控制文本通道。
 
 
 ## 3. OOD 判据效度审计（零 GPU，描述性，不改门槛）

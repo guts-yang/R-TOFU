@@ -28,5 +28,6 @@
   100 次配对 bootstrap CI → L3 AUC 0.9844–1.0000、CI 下界 0.9602–0.9956（无一接近机会）。
 - `RSR_MASK_CONTROL.json`：掩码提示中的标准答案关键实体后 L3 几乎不变（Δ≤0.0045）→
   **作者/实体身份不是 L3 可分性的载体**；提问措辞等其它提示线索仍未排除。
-- hy4 结果诊断：run08 `partial`/high、run09 `partial`/high、run10 `partial`/medium；
+- `QUESTION_TEXT_PROBE.json`（零 GPU）：仅问题文本 TF-IDF 探针全池 AUC 0.9836、top-60 匹配对 0.7333、实体掩码后 0.3178 → 基准 forget/retain 文本本身高度可分。
+- hy4 结果诊断：run08 `partial`/high、run09 `partial`/high、run10 `partial`/medium、run11 `partial`/medium；
   「blocker real」判据未满足（perm≈1.0、prompt_only≈1.0），不得读作可修改的成员阻断。

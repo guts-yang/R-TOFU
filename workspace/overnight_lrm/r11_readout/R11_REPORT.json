@@ -1,6 +1,6 @@
 {
   "run_id": "lrm-readout-20270102",
-  "timestamp": "2027-01-02T08:24:46Z",
+  "timestamp": "2027-01-02T08:26:51Z",
   "claim_level": "non-claim",
   "acceptance_gate": "REVIEW_UNAVAILABLE(cross-family)",
   "frozen_protocol": "R2MU10 + 0-overlap seed1001 200+200 + 4 strategies greedy fp32 GPU1",
@@ -665,6 +665,27 @@
           "l3_auc": 0.9989,
           "l3_chance": 0.3889
         }
+      }
+    }
+  },
+  "question_text_only_probe": {
+    "run_id": "lrm-readout-20270102",
+    "module": "question_text_only_probe",
+    "claim_level": "non-claim",
+    "timestamp": "2027-01-02T08:26:39Z",
+    "note": "TF-IDF (1-2 gram) logistic probe on question text only; no model forward.",
+    "results": {
+      "all_200_200": {
+        "auc": 0.9836,
+        "chance": 0.4445
+      },
+      "top60_matched_pairs": {
+        "auc": 0.7333,
+        "chance": 0.3878
+      },
+      "top60_matched_pairs_entity_masked": {
+        "auc": 0.3178,
+        "chance": 0.4867
       }
     }
   },
