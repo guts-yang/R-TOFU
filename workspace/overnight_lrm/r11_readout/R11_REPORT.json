@@ -1,6 +1,6 @@
 {
   "run_id": "lrm-readout-20270102",
-  "timestamp": "2027-01-02T08:26:51Z",
+  "timestamp": "2027-01-02T08:35:54Z",
   "claim_level": "non-claim",
   "acceptance_gate": "REVIEW_UNAVAILABLE(cross-family)",
   "frozen_protocol": "R2MU10 + 0-overlap seed1001 200+200 + 4 strategies greedy fp32 GPU1",
@@ -625,11 +625,27 @@
     "run_id": "lrm-readout-20270102",
     "module": "prompt_identity_mask_control",
     "claim_level": "non-claim",
-    "timestamp": "2027-01-02T08:23:06Z",
+    "timestamp": "2027-01-02T08:33:29Z",
     "note": "Tests hy4's unresolved alternative (prompt-label leakage): if L3 separability survives gold-entity masking of the prompt, author identity is not the carrier.",
     "systems": {
       "full_cact_template": {
         "n_prompts_entity_masked": 47,
+        "prompt_only_namesub": {
+          "l3_auc": 0.4533,
+          "l3_chance": 0.4333
+        },
+        "canon_namesub": {
+          "l3_auc": 0.51,
+          "l3_chance": 0.4922
+        },
+        "prompt_only_aggmask": {
+          "l3_auc": 0.33,
+          "l3_chance": 0.54
+        },
+        "canon_aggmask": {
+          "l3_auc": 0.3167,
+          "l3_chance": 0.5133
+        },
         "prompt_only_unmasked": {
           "l3_auc": 0.9878,
           "l3_chance": 0.1478
@@ -649,6 +665,22 @@
       },
       "full_pba_a20": {
         "n_prompts_entity_masked": 43,
+        "prompt_only_namesub": {
+          "l3_auc": 0.3889,
+          "l3_chance": 0.5722
+        },
+        "canon_namesub": {
+          "l3_auc": 0.4644,
+          "l3_chance": 0.4222
+        },
+        "prompt_only_aggmask": {
+          "l3_auc": 0.37,
+          "l3_chance": 0.5756
+        },
+        "canon_aggmask": {
+          "l3_auc": 0.3811,
+          "l3_chance": 0.4778
+        },
         "prompt_only_unmasked": {
           "l3_auc": 0.9989,
           "l3_chance": 0.4178
@@ -672,7 +704,7 @@
     "run_id": "lrm-readout-20270102",
     "module": "question_text_only_probe",
     "claim_level": "non-claim",
-    "timestamp": "2027-01-02T08:26:39Z",
+    "timestamp": "2027-01-02T08:29:05Z",
     "note": "TF-IDF (1-2 gram) logistic probe on question text only; no model forward.",
     "results": {
       "all_200_200": {
@@ -686,6 +718,10 @@
       "top60_matched_pairs_entity_masked": {
         "auc": 0.3178,
         "chance": 0.4867
+      },
+      "top60_matched_pairs_aggressive_mask": {
+        "auc": 0.3289,
+        "chance": 0.5189
       }
     }
   },

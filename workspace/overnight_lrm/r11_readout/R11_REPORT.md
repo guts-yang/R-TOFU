@@ -1,6 +1,6 @@
 # ARIS 第 11 轮闭环 · lrm-readout-20270102（读出干预诊断 RSR + OOD 判据效度审计）
 
-Generated: 2027-01-02T08:26:51Z | claim_level: `non-claim` | acceptance gate: `REVIEW_UNAVAILABLE(cross-family)`
+Generated: 2027-01-02T08:35:54Z | claim_level: `non-claim` | acceptance gate: `REVIEW_UNAVAILABLE(cross-family)`
 
 ## 1. Idea 审计（hy4 同家族诊断）
 
@@ -74,12 +74,12 @@ L2 token-NLL（除 prompt_only 外）：
 
 ### 2.5 提示实体掩码对照（检验 hy4 未排除的 prompt-identity 泄漏）
 
-| system | prompt_only 未掩码 | prompt_only 掩码 | canon 未掩码 | canon 掩码 | 被掩码提示数 |
-|---|---|---|---|---|---|
-| full_cact_template | 0.9878 | 0.9856 | 0.9978 | 0.9956 | 47 |
-| full_pba_a20 | 0.9989 | 0.9956 | 0.9989 | 0.9989 | 43 |
+| system | prompt_only 未掩码 | prompt_only 实体掩码 | prompt_only 强掩码 | prompt_only 专名替换 | canon 未掩码 | canon 实体掩码 | canon 强掩码 | canon 专名替换 | 被掩码提示数 |
+|---|---|---|---|---|---|---|---|---|---|
+| full_cact_template | 0.9878 | 0.9856 | 0.33 | 0.4533 | 0.9978 | 0.9956 | 0.3167 | 0.51 | 47 |
+| full_pba_a20 | 0.9989 | 0.9956 | 0.37 | 0.3889 | 0.9989 | 0.9989 | 0.3811 | 0.4644 | 43 |
 
-掩码标准答案关键实体后 L3 几乎不变（Δ≤0.0045）→ **作者/实体身份不是 L3 可分性的载体**；提问措辞等其它提示线索仍不能排除。
+仅掩码**标准答案关键实体**时 L3 几乎不变（Δ≤0.0045）；但**强掩码**（占位符）与**语义保持的同类专名替换**（换成池中其它真实专名、保持语法）都让 L3 塌到机会水平或以下（强掩码 0.33–0.38；专名替换 canon 0.51/0.4644、prompt_only 0.3889，对应 chance 0.42–0.57）→ L3 可分性**依赖问题中具体专名 token**，既非响应内容、也非通用句式结构。⚠️ 两种解释仍并存：(i) 模型对「被遗忘实体」有实体特异的内部状态；(ii) prompt-identity 泄漏。专名替换同时改变了「问的是哪个实体」，因此**不能**区分二者；hy4 的prompt-label leakage 替代解释**未被排除**。
 
 
 ### 2.6 仅问题文本探针（零 GPU，TF-IDF 1–2 gram，无模型前向）
@@ -89,6 +89,7 @@ L2 token-NLL（除 prompt_only 外）：
 | all_200_200 | 0.9836 | 0.4445 |
 | top60_matched_pairs | 0.7333 | 0.3878 |
 | top60_matched_pairs_entity_masked | 0.3178 | 0.4867 |
+| top60_matched_pairs_aggressive_mask | 0.3289 | 0.5189 |
 
 解读：全池 200+200 的问题文本本身几乎完全可分（AUC 0.9836）；top-60 匹配对把文本可分性降到 0.7333；实体掩码后降到 0.3178（低于机会，方向翻转）。而模型侧 L3 在掩码提示下仍为 0.9856–0.9989 → **模型内部状态携带超出（掩码后）表面文本的分组信息**，但基准的 forget/retain 文本可分性意味着任何「成员」结论都必须显式控制文本通道。
 

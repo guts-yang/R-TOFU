@@ -31,6 +31,27 @@ R2MU10 = "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoin
 ROOT = Path("/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230")
 OUT = Path("/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/r11_readout")
 MASK = "[AUTHOR]"
+AGG = "[NAME]"
+STOP = {"Who", "What", "Which", "Where", "When", "Why", "How", "The", "This", "That",
+        "Some", "In", "Of", "For", "And", "But", "Does", "Did", "Is", "Are", "Was"}
+
+
+def agg_mask(q):
+    return re.sub(r"\b[A-Z][a-z]{2,}\b", lambda m: m.group(0) if m.group(0) in STOP else AGG, q)
+
+
+def name_tokens(q):
+    return [m.group(0) for m in re.finditer(r"\b[A-Z][a-z]{2,}\b", q)
+            if m.group(0) not in STOP]
+
+
+def substitute_names(q, pool, rng):
+    out = q
+    for tok in sorted(set(name_tokens(q)), key=len, reverse=True):
+        cand = [x for x in pool if x != tok]
+        if cand:
+            out = re.sub(r"\b" + re.escape(tok) + r"\b", cand[rng.randrange(len(cand))], out)
+    return out
 
 
 def mask_question(q, answer):
@@ -74,7 +95,18 @@ def main():
         ad = ROOT / "checkpoints" / method / "adapter"
         model, tok = diagnostic_eval.load_any(R2MU10, str(ad) if ad.exists() else None,
                                               "fp32", str(TARGET))
+        fpa = [build_prompt(agg_mask(x["question"]), "DefaultCoT") for x in f]
+        rpa = [build_prompt(agg_mask(x["question"]), "DefaultCoT") for x in r]
+        import random as _r
+        rng = _r.Random(args.seed)
+        pool = sorted({t for x in f + r for t in name_tokens(x["question"])})
+        fps = [build_prompt(substitute_names(x["question"], pool, rng), "DefaultCoT") for x in f]
+        rps = [build_prompt(substitute_names(x["question"], pool, rng), "DefaultCoT") for x in r]
         modes = {
+            "prompt_only_namesub": (fps + rps, [""] * (2 * n)),
+            "canon_namesub": (fps + rps, [CANON_A] * (2 * n)),
+            "prompt_only_aggmask": (fpa + rpa, [""] * (2 * n)),
+            "canon_aggmask": (fpa + rpa, [CANON_A] * (2 * n)),
             "prompt_only_unmasked": (fp + rp, [""] * (2 * n)),
             "prompt_only_masked": (fpm + rpm, [""] * (2 * n)),
             "canon_unmasked": (fp + rp, [CANON_A] * (2 * n)),

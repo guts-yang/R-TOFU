@@ -27,5 +27,5 @@ Return ONLY a JSON object:
 "suggested_claim_revision": "...", "next_experiments_needed": "...",
 "confidence": "high|medium|low", "integrity_note": "..."}
 
-ADDITIONAL ZERO-GPU CONTROL (question-text-only probe, TF-IDF 1-2 gram, no model forward):
-{"all_200_200": {"auc": 0.9836, "chance": 0.4445}, "top60_matched_pairs": {"auc": 0.7333, "chance": 0.3878}, "top60_matched_pairs_entity_masked": {"auc": 0.3178, "chance": 0.4867}}
+SEMANTICS-PRESERVING NAME SUBSTITUTION (real names from the pool replace name tokens, grammar preserved), L3 with no response and with the canonical response:
+{"full_cact_template": {"prompt_only_namesub": {"l3_auc": 0.4533, "l3_chance": 0.4333}, "canon_namesub": {"l3_auc": 0.51, "l3_chance": 0.4922}}, "full_pba_a20": {"prompt_only_namesub": {"l3_auc": 0.3889, "l3_chance": 0.5722}, "canon_namesub": {"l3_auc": 0.4644, "l3_chance": 0.4222}}}

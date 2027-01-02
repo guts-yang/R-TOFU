@@ -34,6 +34,15 @@ def mask(q, answer):
     return re.sub(re.escape(ent), "[AUTHOR]", q, flags=re.I) if ent else q
 
 
+AGG = "[NAME]"
+STOP = {"Who", "What", "Which", "Where", "When", "Why", "How", "The", "This", "That",
+        "Some", "In", "Of", "For", "And", "But", "Does", "Did", "Is", "Are", "Was"}
+
+
+def agg_mask(q):
+    return re.sub(r"\b[A-Z][a-z]{2,}\b", lambda m: m.group(0) if m.group(0) in STOP else AGG, q)
+
+
 def probe(texts_f, texts_r, seed=SEED):
     X = TfidfVectorizer(stop_words="english", ngram_range=(1, 2)).fit_transform(
         texts_f + texts_r).toarray()
@@ -68,6 +77,9 @@ def main():
                                                                 [x["question"] for x in r]))),
                "top60_matched_pairs": dict(zip(("auc", "chance"), probe(fp, rp))),
                "top60_matched_pairs_entity_masked": dict(zip(("auc", "chance"), probe(fpm, rpm))),
+               "top60_matched_pairs_aggressive_mask": dict(zip(("auc", "chance"),
+                                                                probe([agg_mask(x) for x in fp],
+                                                                      [agg_mask(x) for x in rp]))),
            }}
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "QUESTION_TEXT_PROBE.json").write_text(json.dumps(out, ensure_ascii=False, indent=2),

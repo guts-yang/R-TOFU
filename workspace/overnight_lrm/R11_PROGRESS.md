@@ -29,5 +29,6 @@
 - `RSR_MASK_CONTROL.json`：掩码提示中的标准答案关键实体后 L3 几乎不变（Δ≤0.0045）→
   **作者/实体身份不是 L3 可分性的载体**；提问措辞等其它提示线索仍未排除。
 - `QUESTION_TEXT_PROBE.json`（零 GPU）：仅问题文本 TF-IDF 探针全池 AUC 0.9836、top-60 匹配对 0.7333、实体掩码后 0.3178 → 基准 forget/retain 文本本身高度可分。
-- hy4 结果诊断：run08 `partial`/high、run09 `partial`/high、run10 `partial`/medium、run11 `partial`/medium；
+- 强掩码 / 语义保持专名替换：L3 塌至机会或以下（0.33–0.51）→ L3 依赖问题中具体专名 token，「被遗忘实体内部状态」与「prompt-identity 泄漏」两种解释并存。
+- hy4 结果诊断：run08–run13 均 `partial`（high/medium）；最终建议：把 L3 读出描述为**original-prompt/name-token-conditional 且依赖探针标定**，而非已验证的成员状态测量。
   「blocker real」判据未满足（perm≈1.0、prompt_only≈1.0），不得读作可修改的成员阻断。
