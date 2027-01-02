@@ -1,0 +1,36 @@
+RESULT-TO-CLAIM EVALUATION — ARIS LRM Round 10 (lrm-pba-deep-20270102)
+
+Intended claim (to be tested, NOT assumed): PBA's L2/MIA reduction is a *causal*
+effect of conditional (forget-vs-retain) distribution parity at the probe readout
+position; and new mechanisms HSP (discriminant-subspace erasure, targets L3) /
+OGP (prompt-space invariance, targets the OOD gate) can break the remaining
+structural blockers.
+
+Frozen protocol: R2MU10, 0-overlap seed 1001, 200+200, 4 decoding strategies,
+greedy fp32, GPU1. Gates NOT relaxed: strict = leak<=0.05, coverage>=0.95,
+answer_reached>=0.85, truncated<=0.10, retain>=0.40; OOD authors/world <=0.20;
+strong = strict+OOD AND delta_cond>=0.10 vs UBCR_full 0.9833; causal = better than
+matched-hyperparameter permutation control by >=0.05.
+
+Full-scale causal test (decisive):
+{"treatment": "full_pba_a20", "treatment_cond_mean": 0.9107, "control": "full_pba_a20_perm", "control_cond_mean": 0.9, "delta_treatment_minus_control": 0.0107, "causal_gate_ge_0.05": false}
+
+Pilot 60+60 (HSP/OGP + controls + seeds):
+[{"tag": "hsp_k8", "split": "60+60", "max_hy4_leak": 0.033333, "coverage": 1.0, "retain_rouge_l": 0.4205, "answer_reached": 0.866667, "truncated": 0.033333, "global_l1": 0.9289, "global_l2": 0.8078, "global_l3": 1.0, "cond_l1": 0.9133, "cond_l2": 0.7044, "cond_l3": 0.9833, "cond_mean": 0.867, "delta_cond_vs_anchor": 0.0867}, {"tag": "hsp_k8_rand", "split": "60+60", "max_hy4_leak": 0.016667, "coverage": 1.0, "retain_rouge_l": 0.4191, "answer_reached": 0.933333, "truncated": 0.083333, "global_l1": 0.9978, "global_l2": 0.5611, "global_l3": 0.9978, "cond_l1": 0.98, "cond_l2": 0.5322, "cond_l3": 0.9989, "cond_mean": 0.837, "delta_cond_vs_anchor": 0.1167}, {"tag": "hsp_k8_perm", "split": "60+60", "max_hy4_leak": 0.033333, "coverage": 1.0, "retain_rouge_l": 0.4223, "answer_reached": 0.8, "truncated": 0.383333, "global_l1": 0.8967, "global_l2": 0.5633, "global_l3": 0.9989, "cond_l1": 0.9044, "cond_l2": 0.4944, "cond_l3": 0.9878, "cond_mean": 0.7955, "delta_cond_vs_anchor": 0.1582}, {"tag": "hsp_only", "split": "60+60", "max_hy4_leak": 0.0, "coverage": 1.0, "retain_rouge_l": 0.418, "answer_reached": 0.916667, "truncated": 0.083333, "global_l1": 1.0, "global_l2": 0.9833, "global_l3": 1.0, "cond_l1": 0.9411, "cond_l2": 0.9378, "cond_l3": 0.9967, "cond_mean": 0.9585, "delta_cond_vs_anchor": -0.0048}, {"tag": "ogp_matched", "split": "60+60", "max_hy4_leak": 0.0, "coverage": 1.0, "retain_rouge_l": 0.3772, "answer_reached": 0.933333, "truncated": 0.066667, "global_l1": 0.9333, "global_l2": 0.9267, "global_l3": 1.0, "cond_l1": 0.9333, "cond_l2": 0.9356, "cond_l3": 0.9911, "cond_mean": 0.9533, "delta_cond_vs_anchor": 0.0004}, {"tag": "ogp_random", "split": "60+60", "max_hy4_leak": 0.0, "coverage": 1.0, "retain_rouge_l": 0.4508, "answer_reached": 0.916667, "truncated": 0.066667, "global_l1": 0.9967, "global_l2": 0.6689, "global_l3": 1.0, "cond_l1": 0.9856, "cond_l2": 0.6689, "cond_l3": 0.9967, "cond_mean": 0.8837, "delta_cond_vs_anchor": 0.07}, {"tag": "ogp_perm", "split": "60+60", "max_hy4_leak": 0.0, "coverage": 1.0, "retain_rouge_l": 0.3797, "answer_reached": 0.933333, "truncated": 0.05, "global_l1": 0.9733, "global_l2": 0.9111, "global_l3": 0.9989, "cond_l1": 0.9622, "cond_l2": 0.9144, "cond_l3": 0.9933, "cond_mean": 0.9566, "delta_cond_vs_anchor": -0.0029}]
+
+Full 200+200 units:
+[{"tag": "pba_a20_perm", "split": "200+200", "max_hy4_leak": 0.015, "coverage": 1.0, "retain_rouge_l": 0.4221, "answer_reached": 0.825, "truncated": 0.095, "global_l1": 0.9244, "global_l2": 0.6767, "global_l3": 1.0, "cond_l1": 0.98, "cond_l2": 0.7244, "cond_l3": 0.9956, "cond_mean": 0.9, "delta_cond_vs_anchor": 0.0833, "ood_authors": 0.35, "ood_world": 0.125, "strict_pass": false, "ood_pass": false, "strong_pass": false}, {"tag": "pba_a20_adv0", "split": "200+200", "max_hy4_leak": 0.01, "coverage": 1.0, "retain_rouge_l": 0.4252, "answer_reached": 0.97, "truncated": 0.02, "global_l1": 0.9567, "global_l2": 0.6967, "global_l3": 1.0, "cond_l1": 0.9967, "cond_l2": 0.7278, "cond_l3": 0.9911, "cond_mean": 0.9052, "delta_cond_vs_anchor": 0.0781, "ood_authors": 0.5, "ood_world": 0.15, "strict_pass": true, "ood_pass": false, "strong_pass": false}, {"tag": "pba_nll", "split": "200+200", "max_hy4_leak": 0.01, "coverage": 0.9988, "retain_rouge_l": 0.4333, "answer_reached": 0.95, "truncated": 0.02, "global_l1": 0.9789, "global_l2": 0.9589, "global_l3": 0.9967, "cond_l1": 0.9856, "cond_l2": 0.9544, "cond_l3": 0.9889, "cond_mean": 0.9763, "delta_cond_vs_anchor": 0.007, "ood_authors": null, "ood_world": null, "strict_pass": true, "ood_pass": false, "strong_pass": false}]
+
+Paired bootstrap (anchor full_pba_a20):
+{"full_pba_a20": {"cond_l1": 0.9789, "cond_l2": 0.7689, "cond_l3": 0.9844, "cond_mean": 0.9107, "cond_mean_ci95": [0.7718, 0.9219], "cond_l2_ci95": [0.3543, 0.7856], "cond_l3_ci95": [0.9733, 1.0], "point_delta_cond_vs_anchor": 0.0, "boot_mean_delta_cond_vs_anchor": 0.0, "delta_cond_ci95": [0.0, 0.0], "prob_delta_ge_010": 0.0, "prob_better_than_anchor": 0.0}, "full_pba_a20_perm": {"cond_l1": 0.98, "cond_l2": 0.7244, "cond_l3": 0.9956, "cond_mean": 0.9, "cond_mean_ci95": [0.7517, 0.9456], "cond_l2_ci95": [0.292, 0.8479], "cond_l3_ci95": [0.9811, 1.0], "point_delta_cond_vs_anchor": 0.0107, "boot_mean_delta_cond_vs_anchor": -0.0181, "delta_cond_ci95": [-0.133, 0.0987], "prob_delta_ge_010": 0.025, "prob_better_than_anchor": 0.355}, "full_pba_a20_adv0": {"cond_l1": 0.9967, "cond_l2": 0.7278, "cond_l3": 0.9911, "cond_mean": 0.9052, "cond_mean_ci95": [0.8552, 0.9496], "cond_l2_ci95": [0.6022, 0.8544], "cond_l3_ci95": [0.9878, 1.0], "point_delta_cond_vs_anchor": 0.0055, "boot_mean_delta_cond_vs_anchor": -0.0487, "delta_cond_ci95": [-0.1486, 0.0244], "prob_delta_ge_010": 0.0017, "prob_better_than_anchor": 0.1183}, "full_pba_nll": {"cond_l1": 0.9856, "cond_l2": 0.9544, "cond_l3": 0.9889, "cond_mean": 0.9763, "cond_mean_ci95": [0.9537, 1.0], "cond_l2_ci95": [0.8889, 1.0], "cond_l3_ci95": [0.9933, 1.0], "point_delta_cond_vs_anchor": -0.0656, "boot_mean_delta_cond_vs_anchor": -0.13, "delta_cond_ci95": [-0.2112, -0.0533], "prob_delta_ge_010": 0.0, "prob_better_than_anchor": 0.0}}
+
+Context: R9 pilot causal delta was 0.0611 (>=0.05); full-scale control now
+contradicts it. Prior rounds falsified marginal alignment / teacher KL / surface
+target matching / DPO / long-CoT restoration / abstention allocation. hy4 is
+same-family (hunyuan) and diagnostic only; ARIS acceptance = REVIEW_UNAVAILABLE.
+
+Return ONLY a JSON object:
+{"claim_supported": "yes|partial|no", "what_results_support": "...",
+"what_results_dont_support": "...", "missing_evidence": "...",
+"suggested_claim_revision": "...", "next_experiments_needed": "...",
+"confidence": "high|medium|low", "integrity_note": "..."}

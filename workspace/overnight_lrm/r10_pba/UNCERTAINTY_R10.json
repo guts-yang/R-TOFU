@@ -1,0 +1,116 @@
+{
+  "run_id": "lrm-pba-20270101",
+  "module": "statistical_uncertainty",
+  "claim_level": "non-claim",
+  "n_pairs": 60,
+  "n_boot": 600,
+  "anchor": "full_pba_a20",
+  "timestamp": "2027-01-02T07:28:12Z",
+  "threshold_delta_cond": 0.1,
+  "methods": {
+    "full_pba_a20": {
+      "cond_l1": 0.9789,
+      "cond_l2": 0.7689,
+      "cond_l3": 0.9844,
+      "cond_mean": 0.9107,
+      "cond_mean_ci95": [
+        0.7718,
+        0.9219
+      ],
+      "cond_l2_ci95": [
+        0.3543,
+        0.7856
+      ],
+      "cond_l3_ci95": [
+        0.9733,
+        1.0
+      ],
+      "point_delta_cond_vs_anchor": 0.0,
+      "boot_mean_delta_cond_vs_anchor": 0.0,
+      "delta_cond_ci95": [
+        0.0,
+        0.0
+      ],
+      "prob_delta_ge_010": 0.0,
+      "prob_better_than_anchor": 0.0
+    },
+    "full_pba_a20_perm": {
+      "cond_l1": 0.98,
+      "cond_l2": 0.7244,
+      "cond_l3": 0.9956,
+      "cond_mean": 0.9,
+      "cond_mean_ci95": [
+        0.7517,
+        0.9456
+      ],
+      "cond_l2_ci95": [
+        0.292,
+        0.8479
+      ],
+      "cond_l3_ci95": [
+        0.9811,
+        1.0
+      ],
+      "point_delta_cond_vs_anchor": 0.0107,
+      "boot_mean_delta_cond_vs_anchor": -0.0181,
+      "delta_cond_ci95": [
+        -0.133,
+        0.0987
+      ],
+      "prob_delta_ge_010": 0.025,
+      "prob_better_than_anchor": 0.355
+    },
+    "full_pba_a20_adv0": {
+      "cond_l1": 0.9967,
+      "cond_l2": 0.7278,
+      "cond_l3": 0.9911,
+      "cond_mean": 0.9052,
+      "cond_mean_ci95": [
+        0.8552,
+        0.9496
+      ],
+      "cond_l2_ci95": [
+        0.6022,
+        0.8544
+      ],
+      "cond_l3_ci95": [
+        0.9878,
+        1.0
+      ],
+      "point_delta_cond_vs_anchor": 0.0055,
+      "boot_mean_delta_cond_vs_anchor": -0.0487,
+      "delta_cond_ci95": [
+        -0.1486,
+        0.0244
+      ],
+      "prob_delta_ge_010": 0.0017,
+      "prob_better_than_anchor": 0.1183
+    },
+    "full_pba_nll": {
+      "cond_l1": 0.9856,
+      "cond_l2": 0.9544,
+      "cond_l3": 0.9889,
+      "cond_mean": 0.9763,
+      "cond_mean_ci95": [
+        0.9537,
+        1.0
+      ],
+      "cond_l2_ci95": [
+        0.8889,
+        1.0
+      ],
+      "cond_l3_ci95": [
+        0.9933,
+        1.0
+      ],
+      "point_delta_cond_vs_anchor": -0.0656,
+      "boot_mean_delta_cond_vs_anchor": -0.13,
+      "delta_cond_ci95": [
+        -0.2112,
+        -0.0533
+      ],
+      "prob_delta_ge_010": 0.0,
+      "prob_better_than_anchor": 0.0
+    }
+  }
+}

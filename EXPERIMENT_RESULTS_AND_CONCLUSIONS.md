@@ -23,7 +23,7 @@
 3. 原始结果根：`/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/`（`evals/`、`results/`、`mia_*.json`、`results_ledger.json`）；归档 `/usr/local/workspace/archives/unlearning-reproduction/lrm-*/`。
 4. 若要推进更强主张：需真正因果的 MI 缓解目标（loss/logit/hidden-state MIA parity 或对抗判别训练）及同协议跨方法基线（CiPO/GUARD/REDaCT），不得以边缘对齐变体继续。
 
-## 4. 2027-01-01 续验（R5–R9，同一冻结协议；全部 `non-claim`，hy4 仅同家族诊断）
+## 4. 2027-01-01/02 续验（R5–R10，同一冻结协议；全部 `non-claim`，hy4 仅同家族诊断）
 
 | 轮次 | 创新与单元 | 关键数字 / 结论 |
 |---|---|---|
@@ -32,6 +32,7 @@
 | R7 `lrm-innov-20270101` | **UDC**（idkcot 自然长不确定推理）/ **SCDC**（合成诱饵实体、保留检索-作答结构）+ 排列对照 | 5/5 pilot 严重复燃实体泄漏 0.68–0.83；cond_mean 大幅下降（0.56–0.69）系泄漏驱动的伪改善；fail-closed 未做全量；hy4 诊断 `no`/high。机理**：恢复长推理或检索-作答会重新激活被遗忘实体** |
 | R8 `lrm-sbs-20270101` | **SBS**（保留极短不检索闭合桥，泛化 IDK 安全句随机措辞/长度去模板化）4 pilot + 2 全量 | pilot 4/4 过功能门（leak≤0.033、retain 0.435–0.439）；**全量未存活**：`full_sbs` retain 0.437/严格 pass 但 cond_mean 0.9945（差于 UBCR 0.9833）；`full_sbs_cap` cond_mean 0.9419（Δ=0.0414）但 retain 0.3329；两者 OOD 作者 0.425/0.375>0.20；hy4 诊断 `no`/high |
 | R9 `lrm-pba-20270101` | **PBA**（L2 token-NLL 分布匹配 + L3 终端 hidden 梯度反转对抗/矩对齐），11 pilot（含同超参置换对照与去 GRL 消融）+ 冠军全量 + 跨方法配对 bootstrap | `full_pba_a20` 严格全过：leak 0.01、coverage 1.0、retain 0.4212、answer_reached 0.905、truncated 0.065、deepseek-flash κ=1.0、6 前缀 leak 0；global L2 **0.9596→0.4611**（近机会 0.5433）、cond L2 0.9711→0.7689、cond_mean 0.9107（点 Δcond=0.0726<0.10）；pilot 因果 Δ=0.0611≥0.05、去 GRL 恶化 0.0626；**OOD 作者 0.45>0.20、L3 global 1.000/cond 0.9844 未破**；配对 bootstrap：前 8 轮基线 Δcond CI 均含 0 且 P(Δ≥0.10)≤0.0033，PBA CI [0.0456,0.2123]、P(Δ≥0.10)=0.745；hy4 诊断 `no`/high |
+| R10 `lrm-pba-deep-20270102` | PBA 深化（全量同超参置换对照 + 全量消融 `adv0`/`nll`）+ 新机制 **HSP**（判别子空间擦除）/ **OGP**（提示空间不变性）7 pilot + 3 全量 + 配对 bootstrap + 前沿扩展表 | **全量因果被证伪**：处理臂 `full_pba_a20` cond_mean 0.9107 劣于置换对照 0.9000（Δ=−0.0107<0.05；CI [−0.133,0.0987]）、去 GRL 0.9052 亦更优；仅 L2 对齐 `full_pba_nll` 0.9763 显著更差；HSP 随机方向 0.8370 / 置换 0.7955 均优于处理臂 0.8670；OGP 处理臂 retain 0.3772 未过门、分配对照 0.8837 更优；L3 0.98–1.00、OOD 作者 0.35–0.50 未破；hy4 诊断 `no`/high |
 
 ### 4.1 当前最佳与发表判断（截至 2027-01-01）
 - **综合最强、唯一可靠方法**：UBCR（leak 0.015、retain 0.4286、闭合恢复、跨家族评委 κ=1.0、3 种子 + CI）。
