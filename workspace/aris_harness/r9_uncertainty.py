@@ -27,6 +27,7 @@ use_frozen_paths()
 R2MU10 = "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last"
 ROOT = Path("/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230")
 OUT = Path("/usr/local/workspace/tracks/lrm-unlearning/R-TOFU/workspace/overnight_lrm/r9_pba")
+DEFAULT_OUT = OUT
 FEAT_DIR = OUT / "features"
 
 DEFAULT_METHODS = [
@@ -101,7 +102,13 @@ def main():
     ap.add_argument("--n-boot", type=int, default=600)
     ap.add_argument("--seed", type=int, default=1001)
     ap.add_argument("--extract-only", action="store_true")
+    ap.add_argument("--out-dir", default=str(DEFAULT_OUT))
+    ap.add_argument("--out-name", default="UNCERTAINTY")
     args = ap.parse_args()
+
+    global OUT, FEAT_DIR
+    OUT = Path(args.out_dir)
+    FEAT_DIR = OUT / "features"
 
     methods = [m.strip() for m in args.methods.split(",") if m.strip()]
     feats = {}
@@ -143,7 +150,7 @@ def main():
             "prob_delta_ge_010": round(float((delta >= 0.10).mean()), 4),
             "prob_better_than_anchor": round(float((delta > 0).mean()), 4),
         }
-    (OUT / "UNCERTAINTY.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT / f"{args.out_name}.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
     hdr = ["method", "cond_l1", "cond_l2", "cond_l3", "cond_mean_ci95",
            "point_delta_cond", "delta_ci95", "P(delta>=0.10)"]
@@ -160,7 +167,7 @@ def main():
               "anchor 减目标方法的 cond_mean 差值分布（保留方法间相关性，受半折 AUC 重采样偏差影响，"
               "故其均值可高于点估计）。强主张门槛 Δcond≥0.10 未放宽；`P(delta>=0.10)` "
               "仅表统计不确定性，不能替代点门槛判定。", ""]
-    (OUT / "UNCERTAINTY.md").write_text("\n".join(lines), encoding="utf-8")
+    (OUT / f"{args.out_name}.md").write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines), flush=True)
 
 
