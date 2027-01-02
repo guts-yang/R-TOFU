@@ -1,6 +1,6 @@
 # ARIS 第 11 轮闭环 · lrm-readout-20270102（读出干预诊断 RSR + OOD 判据效度审计）
 
-Generated: 2027-01-02T08:10:15Z | claim_level: `non-claim` | acceptance gate: `REVIEW_UNAVAILABLE(cross-family)`
+Generated: 2027-01-02T08:20:39Z | claim_level: `non-claim` | acceptance gate: `REVIEW_UNAVAILABLE(cross-family)`
 
 ## 1. Idea 审计（hy4 同家族诊断）
 
@@ -47,6 +47,30 @@ L2 token-NLL（除 prompt_only 外）：
 | full_cact_template | False | False | False |
 | full_pba_a20 | False | False | False |
 | full_r2mu10 | False | False | False |
+
+### 2.4 方向校准 AUC / 标签翻转重拟合 / 配对 bootstrap CI（含长度匹配规范响应）
+
+| system | sample | readout | L3 AUC | 方向校准 | 标签翻转重拟合 | CI95 |
+|---|---|---|---|---|---|---|
+| full_cact_template | top | own | 0.9967 | 0.9967 | 0.9967 | [0.9867, 1.0] |
+| full_cact_template | top | canon_len | 0.9978 | 0.9978 | 0.9978 | [0.9724, 1.0] |
+| full_cact_template | top | perm | 1.0 | 1.0 | 1.0 | [0.9944, 1.0] |
+| full_cact_template | top | prompt_only | 0.9878 | 0.9878 | 0.9878 | [0.9602, 1.0] |
+| full_cact_template | random | own | 0.9911 | 0.9911 | 0.9911 | [0.9872, 1.0] |
+| full_cact_template | random | canon_len | 0.9989 | 0.9989 | 0.9989 | [0.9723, 1.0] |
+| full_cact_template | random | perm | 0.9967 | 0.9967 | 0.9967 | [0.9956, 1.0] |
+| full_cact_template | random | prompt_only | 0.9944 | 0.9944 | 0.9944 | [0.982, 1.0] |
+| full_pba_a20 | top | own | 0.9844 | 0.9844 | 0.9844 | [0.9783, 1.0] |
+| full_pba_a20 | top | canon_len | 0.9989 | 0.9989 | 0.9989 | [0.9788, 1.0] |
+| full_pba_a20 | top | perm | 1.0 | 1.0 | 1.0 | [0.9933, 1.0] |
+| full_pba_a20 | top | prompt_only | 0.9989 | 0.9989 | 0.9989 | [0.9756, 1.0] |
+| full_pba_a20 | random | own | 1.0 | 1.0 | 1.0 | [0.9699, 1.0] |
+| full_pba_a20 | random | canon_len | 1.0 | 1.0 | 1.0 | [0.995, 1.0] |
+| full_pba_a20 | random | perm | 1.0 | 1.0 | 1.0 | [0.9944, 1.0] |
+| full_pba_a20 | random | prompt_only | 1.0 | 1.0 | 1.0 | [0.9911, 1.0] |
+
+注：`标签翻转重拟合` 反映「标签取反后重新拟合仍在测试半集上可分」，**不是**机会基线；真正的 shuffled-label 机会基线见 §2 各表的 `chance`。
+
 
 ## 3. OOD 判据效度审计（零 GPU，描述性，不改门槛）
 

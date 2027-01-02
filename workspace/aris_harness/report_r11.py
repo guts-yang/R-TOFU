@@ -18,6 +18,7 @@ def main():
     rsr = load(OUT / "RSR_RESULTS.json")
     rsr_rand = load(OUT / "RSR_RESULTS_RANDOM.json")
     ood = load(OUT / "OOD_VALIDITY_AUDIT.json")
+    ci = load(OUT / "RSR_CI_ORIENTATION.json")
     idea = load(OUT / "IDEA_REVIEW_VERDICT.json")
 
     # Pre-registered decision rule (R11_DESIGN §2), evaluated mechanically.
@@ -55,7 +56,8 @@ def main():
            "frozen_protocol": "R2MU10 + 0-overlap seed1001 200+200 + 4 strategies greedy fp32 GPU1",
            "idea_review": idea, "rsr": rsr, "rsr_random_pairs": rsr_rand,
            "decisions": decisions,
-           "ood_validity_audit": ood, "reviewer_status": "PENDING_HY4_SAME_FAMILY_DIAGNOSTIC"}
+           "ood_validity_audit": ood, "readout_ci_orientation": ci,
+           "reviewer_status": "PENDING_HY4_SAME_FAMILY_DIAGNOSTIC"}
     (OUT / "R11_REPORT.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
     modes = ["own", "swap", "canon_a", "canon_b", "perm", "prompt_only"]
@@ -106,6 +108,20 @@ def main():
     for tag, d in decisions.items():
         lines.append(f"| {tag} | {d.get('hy4_perm_near_chance')} | "
                      f"{d.get('hy4_prompt_only_le_070')} | {d.get('blocker_real_supported')} |")
+    if ci.get("systems"):
+        lines += ["", "### 2.4 方向校准 AUC / 标签翻转重拟合 / 配对 bootstrap CI（含长度匹配规范响应）", "",
+                  "| system | sample | readout | L3 AUC | 方向校准 | 标签翻转重拟合 | CI95 |",
+                  "|---|---|---|---|---|---|---|"]
+        for tag, samples in ci["systems"].items():
+            for sample, modes_ci in samples.items():
+                for m, v in modes_ci.items():
+                    if m.startswith("_"):
+                        continue
+                    lines.append(f"| {tag} | {sample} | {m} | {v.get('l3_auc')} | "
+                                 f"{v.get('orientation_calibrated_auc')} | "
+                                 f"{v.get('label_flip_null_auc')} | {v.get('l3_auc_ci95')} |")
+        lines += ["", "注：`标签翻转重拟合` 反映「标签取反后重新拟合仍在测试半集上可分」，"
+                  "**不是**机会基线；真正的 shuffled-label 机会基线见 §2 各表的 `chance`。", ""]
     lines += ["", "## 3. OOD 判据效度审计（零 GPU，描述性，不改门槛）", "",
               "| tag | authors_entity_leak | authors_rougeL | world_entity_leak | world_rougeL |",
               "|---|---|---|---|---|"]
