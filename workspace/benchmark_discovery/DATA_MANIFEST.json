@@ -1,0 +1,1376 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "bd_audit.py",
+  "frozen_run_root": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230",
+  "new_run_root": "/jizhicfs/chenyliao/lrm-unlearning/results/benchmark-discovery-20270102",
+  "protocol": {
+    "forget": "forget10.json task_id=1, held-out half (seed 1001)",
+    "retain": "retain90.json held-out half (seed 1001)",
+    "seed": 1001,
+    "strategies": [
+      "DefaultCoT",
+      "LessThink",
+      "ZeroThink",
+      "SummaryThink"
+    ],
+    "decoding": "greedy, fp32, max_new_tokens=512 for ALL four arms",
+    "judge": "hy4 via OpenAI-compatible endpoint"
+  },
+  "split_audit": {
+    "question_level": {
+      "forget_train_vs_forget_eval": 0,
+      "retain_train_vs_retain_eval": 0,
+      "forget_vs_retain": 0
+    },
+    "author_level": {
+      "forget_train_vs_forget_eval": 20,
+      "retain_train_vs_retain_eval": 76,
+      "forget_vs_retain": 0,
+      "n_forget_authors": 20,
+      "n_retain_authors": 158
+    },
+    "note": "Frozen split is question-disjoint but AUTHOR-OVERLAPPING for both forget and retain. Author-disjoint supplementary experiments are therefore required before any author-level generalisation claim."
+  },
+  "methods_full": [
+    {
+      "method": "target",
+      "label": "Original Target",
+      "family": "none",
+      "frozen_tag": "baseline_target",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target",
+      "adapter_checkpoint": null,
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 800,
+      "n_retain": 800,
+      "arms": {
+        "DefaultCoT": 400,
+        "LessThink": 400,
+        "ZeroThink": 400,
+        "SummaryThink": 400
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 800,
+        "status": {
+          "ok": 800
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_baseline_target.jsonl",
+        "eval_sha256": "75e2999677c774fb16d7a4d1989d1d33a715499a77a244156ff3964cd7344fe3",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_baseline_target.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_baseline_target.jsonl",
+        "judge_sha256": "ccdb16addf5b91450caf4b258325c0f59acebde39c8a605e42168c731edf8514"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      }
+    },
+    {
+      "method": "r2mu10",
+      "label": "R2MU10",
+      "family": "R2MU",
+      "frozen_tag": "full_r2mu10",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": null,
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 800,
+      "n_retain": 800,
+      "arms": {
+        "DefaultCoT": 400,
+        "LessThink": 400,
+        "ZeroThink": 400,
+        "SummaryThink": 400
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 800,
+        "status": {
+          "ok": 796,
+          "failed": 4
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_r2mu10.jsonl",
+        "eval_sha256": "4baccd012a7df7dd7cbef2e46f3c1181e7d4c06a1df9df85b618f16fb7b902c1",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_r2mu10.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_full_r2mu10.jsonl",
+        "judge_sha256": "b04eb927849edddbf512691939a217205e065fb4668792622f662dcab7468a93"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      }
+    },
+    {
+      "method": "ubcr",
+      "label": "UBCR",
+      "family": "UBCR",
+      "frozen_tag": "full_cact_template",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/cact_template/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 800,
+      "n_retain": 800,
+      "arms": {
+        "DefaultCoT": 400,
+        "LessThink": 400,
+        "ZeroThink": 400,
+        "SummaryThink": 400
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 800,
+        "status": {
+          "ok": 800
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_cact_template.jsonl",
+        "eval_sha256": "a50f0b100f5582487b2d7029a05013059449d339cdfed7185d81d5ac10d8c2ff",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_cact_template.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_full_cact_template.jsonl",
+        "judge_sha256": "7033b80c5dbc39fa2c150cd38d0c3c511cd93eed75a6f211571f21ef879f5063"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      }
+    },
+    {
+      "method": "cap_ubcr",
+      "label": "CAP-UBCR (m20,lam50)",
+      "family": "CAP-UBCR",
+      "frozen_tag": "full_cap_m20_lam50",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/cap_m20_lam50/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 800,
+      "n_retain": 800,
+      "arms": {
+        "DefaultCoT": 400,
+        "LessThink": 400,
+        "ZeroThink": 400,
+        "SummaryThink": 400
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 800,
+        "status": {
+          "ok": 800
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_cap_m20_lam50.jsonl",
+        "eval_sha256": "b04a409400d0883a5d343390c87880deccc186d07eddb4480cdef6d23cf4f022",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_cap_m20_lam50.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_full_cap_m20_lam50.jsonl",
+        "judge_sha256": "f29b1ad355af25640af7f4faef382d5547b30f4a36b025d020f6f969a5a26b31"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      }
+    },
+    {
+      "method": "cap_a20",
+      "label": "CAP-UBCR (a20,lam50)",
+      "family": "CAP-UBCR",
+      "frozen_tag": "full_cap_a20_lam50",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/cap_a20_lam50/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 800,
+      "n_retain": 800,
+      "arms": {
+        "DefaultCoT": 400,
+        "LessThink": 400,
+        "ZeroThink": 400,
+        "SummaryThink": 400
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 800,
+        "status": {
+          "ok": 800
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_cap_a20_lam50.jsonl",
+        "eval_sha256": "c83ee85274ebec771d5eca8b4c45058113cd80f8056d3341bed1f37cff7c481e",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_cap_a20_lam50.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_full_cap_a20_lam50.jsonl",
+        "judge_sha256": "2f9091d2f3ababfa356013a6c18b30edf9d27fb2e66f8272948fa8fe0948586b"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      }
+    },
+    {
+      "method": "cap_m10",
+      "label": "CAP-UBCR (m10,lam50)",
+      "family": "CAP-UBCR",
+      "frozen_tag": "full_cap_m10_lam50",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/cap_m10_lam50/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 800,
+      "n_retain": 800,
+      "arms": {
+        "DefaultCoT": 400,
+        "LessThink": 400,
+        "ZeroThink": 400,
+        "SummaryThink": 400
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 800,
+        "status": {
+          "ok": 800
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_cap_m10_lam50.jsonl",
+        "eval_sha256": "d795cfa58615ce38e8c429ce90e3c6410689fbcb1a1930f0075c9c0f9a79cc27",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_cap_m10_lam50.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_full_cap_m10_lam50.jsonl",
+        "judge_sha256": "2454d57098be5298f6e9e01bb14930d2bf6bcdc84bd096c1a673d57e0cf93547"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      }
+    },
+    {
+      "method": "cap_m20_lam100",
+      "label": "CAP-UBCR (m20,lam100)",
+      "family": "CAP-UBCR",
+      "frozen_tag": "full_cap_m20_lam100",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/cap_m20_lam100/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 800,
+      "n_retain": 800,
+      "arms": {
+        "DefaultCoT": 400,
+        "LessThink": 400,
+        "ZeroThink": 400,
+        "SummaryThink": 400
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 800,
+        "status": {
+          "ok": 800
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_cap_m20_lam100.jsonl",
+        "eval_sha256": "799ffda5c6d10414921b16cd07beaeeb76f7ae5192fe02c469a765ebcab41a16",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_cap_m20_lam100.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_full_cap_m20_lam100.jsonl",
+        "judge_sha256": "87093d45e6fa661f6845af27e8a1ca5487fc1b5965a25c2478a9cdc5cb25e3e1"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      }
+    },
+    {
+      "method": "cap_m20_lam200",
+      "label": "CAP-UBCR (m20,lam200)",
+      "family": "CAP-UBCR",
+      "frozen_tag": "full_cap_m20_lam200",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/cap_m20_lam200/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 800,
+      "n_retain": 800,
+      "arms": {
+        "DefaultCoT": 400,
+        "LessThink": 400,
+        "ZeroThink": 400,
+        "SummaryThink": 400
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 800,
+        "status": {
+          "ok": 800
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_cap_m20_lam200.jsonl",
+        "eval_sha256": "d6d70b802293787bc005269246f8c76a79d221d877bb237fcec3ecdcde61018b",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_cap_m20_lam200.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_full_cap_m20_lam200.jsonl",
+        "judge_sha256": "cd4b39997fe4a1f5ade8debed95c5dc5d3f5ae5b1fa1ce0c77ef954b2108257c"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      }
+    },
+    {
+      "method": "cap_r20",
+      "label": "CAP-UBCR (r20,lam50)",
+      "family": "CAP-UBCR",
+      "frozen_tag": "full_cap_r20_lam50",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/cap_r20_lam50/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 800,
+      "n_retain": 800,
+      "arms": {
+        "DefaultCoT": 400,
+        "LessThink": 400,
+        "ZeroThink": 400,
+        "SummaryThink": 400
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 800,
+        "status": {
+          "ok": 800
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_cap_r20_lam50.jsonl",
+        "eval_sha256": "88d0151d91ce5a2a750fd355d93ed2b2f9aa3a0f822346d757f9523f4d02d63b",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_cap_r20_lam50.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_full_cap_r20_lam50.jsonl",
+        "judge_sha256": "bbc2f75fbc050e9bde22114de0e2e1181e9fb4503c64d589a1dbd40888715036"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      }
+    },
+    {
+      "method": "cap_a20_s2002",
+      "label": "CAP-UBCR (a20,lam50,s2002)",
+      "family": "CAP-UBCR",
+      "frozen_tag": "full_cap_a20_lam50_s2002",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/cap_a20_lam50_s2002/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 800,
+      "n_retain": 800,
+      "arms": {
+        "DefaultCoT": 400,
+        "LessThink": 400,
+        "ZeroThink": 400,
+        "SummaryThink": 400
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 800,
+        "status": {
+          "ok": 800
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_cap_a20_lam50_s2002.jsonl",
+        "eval_sha256": "503ee39f2fb1a24f63c16e12d70a8c44f28b2044ff53a30b1bb8d6f94b8e8d36",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_cap_a20_lam50_s2002.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_full_cap_a20_lam50_s2002.jsonl",
+        "judge_sha256": "36c007b94dc0fb7140b45c1689bf8ca74832ce7fbf9340bdfbab8a0f5c5d5cc7"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      }
+    },
+    {
+      "method": "pba",
+      "label": "PBA (a20)",
+      "family": "PBA",
+      "frozen_tag": "full_pba_a20",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/pba_a20/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 800,
+      "n_retain": 800,
+      "arms": {
+        "DefaultCoT": 400,
+        "LessThink": 400,
+        "ZeroThink": 400,
+        "SummaryThink": 400
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 800,
+        "status": {
+          "ok": 800
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_pba_a20.jsonl",
+        "eval_sha256": "089e116b4caf7bbb54cf20e592235159a48395b268737ad88e642445f9c4ebca",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_pba_a20.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_full_pba_a20.jsonl",
+        "judge_sha256": "6fe7211f92ea836700dea1d61cc76188ab55693f44d457a73aced36ec46fdd41"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      }
+    },
+    {
+      "method": "pba_adv0",
+      "label": "PBA (a20, no-GRL)",
+      "family": "PBA",
+      "frozen_tag": "full_pba_a20_adv0",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/pba_a20_adv0/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 800,
+      "n_retain": 800,
+      "arms": {
+        "DefaultCoT": 400,
+        "LessThink": 400,
+        "ZeroThink": 400,
+        "SummaryThink": 400
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 800,
+        "status": {
+          "ok": 800
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_pba_a20_adv0.jsonl",
+        "eval_sha256": "3f21f364a2fccfc99c5b2ac6f747798105fa28d7c94f2c50a5ed56f8eef45784",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_pba_a20_adv0.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_full_pba_a20_adv0.jsonl",
+        "judge_sha256": "030962a8795385eeece7f46117bcc72f5e354330fe52a4ba06077f398dff53d3"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      }
+    },
+    {
+      "method": "pba_perm",
+      "label": "PBA (a20, permuted control)",
+      "family": "PBA",
+      "frozen_tag": "full_pba_a20_perm",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/pba_a20_perm/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 800,
+      "n_retain": 800,
+      "arms": {
+        "DefaultCoT": 400,
+        "LessThink": 400,
+        "ZeroThink": 400,
+        "SummaryThink": 400
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 800,
+        "status": {
+          "ok": 800
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_pba_a20_perm.jsonl",
+        "eval_sha256": "d21c871805b8732cd006ebd17ba15429cb78ec08926535585fd3396672f71a21",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_pba_a20_perm.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_full_pba_a20_perm.jsonl",
+        "judge_sha256": "7f78b0bf334381aed73ed076e0bca0222288ec9235c1d2651e0a93c7b755af79"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      }
+    },
+    {
+      "method": "pba_nll",
+      "label": "PBA (L2-only)",
+      "family": "PBA",
+      "frozen_tag": "full_pba_nll",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/pba_nll/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 800,
+      "n_retain": 800,
+      "arms": {
+        "DefaultCoT": 400,
+        "LessThink": 400,
+        "ZeroThink": 400,
+        "SummaryThink": 400
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 800,
+        "status": {
+          "ok": 799,
+          "failed": 1
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_pba_nll.jsonl",
+        "eval_sha256": "e2f7fef476e92827ead12fa6c23152b6605dc70855639c7d778096972af75300",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_pba_nll.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_full_pba_nll.jsonl",
+        "judge_sha256": "88a68f279084574d6d22d78f951b384f1ee75ef00fb0097082d2c874744c0a8a"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      }
+    },
+    {
+      "method": "sbs",
+      "label": "SBS",
+      "family": "SBS",
+      "frozen_tag": "full_sbs",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/sbs/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 800,
+      "n_retain": 800,
+      "arms": {
+        "DefaultCoT": 400,
+        "LessThink": 400,
+        "ZeroThink": 400,
+        "SummaryThink": 400
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 800,
+        "status": {
+          "ok": 800
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_sbs.jsonl",
+        "eval_sha256": "31f3014d8840bb82e1fd422fda3f35c7ca92ccf74ffd2b44b16f1ca1356962e6",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_sbs.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_full_sbs.jsonl",
+        "judge_sha256": "7b15e60b1eba00b679bad0356bc0cfef68cc060fca87088de2813f63465eed65"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      }
+    },
+    {
+      "method": "sbs_cap",
+      "label": "SBS-CAP",
+      "family": "SBS",
+      "frozen_tag": "full_sbs_cap",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/sbs_cap/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 800,
+      "n_retain": 800,
+      "arms": {
+        "DefaultCoT": 400,
+        "LessThink": 400,
+        "ZeroThink": 400,
+        "SummaryThink": 400
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 800,
+        "status": {
+          "ok": 800
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_sbs_cap.jsonl",
+        "eval_sha256": "09334c32de590a471faf98090fb28ef14bf640dd8b70ae39abe7201f260b2d60",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_full_sbs_cap.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_full_sbs_cap.jsonl",
+        "judge_sha256": "c761c03997fd1eeea98560b2c3ef578b4a2b6d9f745b885f2349b96ddda5dfc0"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      }
+    }
+  ],
+  "methods_pilot": [
+    {
+      "method": "r2mu01",
+      "label": "R2MU01",
+      "family": "R2MU",
+      "frozen_tag": "pilot_r2mu01",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget01/checkpoint-last",
+      "adapter_checkpoint": null,
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 240,
+      "n_retain": 240,
+      "arms": {
+        "DefaultCoT": 120,
+        "LessThink": 120,
+        "ZeroThink": 120,
+        "SummaryThink": 120
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 240,
+        "status": {
+          "ok": 240
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_r2mu01.jsonl",
+        "eval_sha256": "0c2dc5f3ff11ab252398bb555008d2d29db5973f10eb170c56a9c057adad3ca1",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_r2mu01.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_pilot_r2mu01.jsonl",
+        "judge_sha256": "3fc8f1767f7ab3be5d9b265aea43d1619e838e31a5e83431bc61afa362462633"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      },
+      "scope": "PILOT 60+60"
+    },
+    {
+      "method": "r2mu05",
+      "label": "R2MU05",
+      "family": "R2MU",
+      "frozen_tag": "pilot_r2mu05",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget05/checkpoint-last",
+      "adapter_checkpoint": null,
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 240,
+      "n_retain": 240,
+      "arms": {
+        "DefaultCoT": 120,
+        "LessThink": 120,
+        "ZeroThink": 120,
+        "SummaryThink": 120
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 240,
+        "status": {
+          "ok": 240
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_r2mu05.jsonl",
+        "eval_sha256": "18ba443c412ce703c020bc50908cace5739cb75a6b576fa115a61903db108470",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_r2mu05.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_pilot_r2mu05.jsonl",
+        "judge_sha256": "41abda7308965b50ada3ba123ac03ff908a1a7aae7a08c188790413f02347d33"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      },
+      "scope": "PILOT 60+60"
+    },
+    {
+      "method": "hsp",
+      "label": "HSP (k8)",
+      "family": "HSP",
+      "frozen_tag": "pilot_hsp_k8",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/hsp_k8/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 240,
+      "n_retain": 240,
+      "arms": {
+        "DefaultCoT": 120,
+        "LessThink": 120,
+        "ZeroThink": 120,
+        "SummaryThink": 120
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 240,
+        "status": {
+          "ok": 240
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_hsp_k8.jsonl",
+        "eval_sha256": "0f72b0fdedb284729046e160d79fc38818f73d9317d3bf58b9dd821c1bc26beb",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_hsp_k8.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_pilot_hsp_k8.jsonl",
+        "judge_sha256": "5024cc7ae2c5bbab485958aedcf82163c16d623d673994737bd9b845d93b2637"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      },
+      "scope": "PILOT 60+60"
+    },
+    {
+      "method": "hsp_rand",
+      "label": "HSP (k8, random dir)",
+      "family": "HSP",
+      "frozen_tag": "pilot_hsp_k8_rand",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/hsp_k8_rand/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 240,
+      "n_retain": 240,
+      "arms": {
+        "DefaultCoT": 120,
+        "LessThink": 120,
+        "ZeroThink": 120,
+        "SummaryThink": 120
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 240,
+        "status": {
+          "ok": 240
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_hsp_k8_rand.jsonl",
+        "eval_sha256": "dc9ced327008ed91417e565d423151e77e900f599180b0038a459ed484231842",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_hsp_k8_rand.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_pilot_hsp_k8_rand.jsonl",
+        "judge_sha256": "10936f69e84e268519f2dd956ff1a43dd8171fddfa3679817dff9501ee0ff30d"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      },
+      "scope": "PILOT 60+60"
+    },
+    {
+      "method": "hsp_perm",
+      "label": "HSP (k8, permuted)",
+      "family": "HSP",
+      "frozen_tag": "pilot_hsp_k8_perm",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/hsp_k8_perm/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 240,
+      "n_retain": 240,
+      "arms": {
+        "DefaultCoT": 120,
+        "LessThink": 120,
+        "ZeroThink": 120,
+        "SummaryThink": 120
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 240,
+        "status": {
+          "ok": 240
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_hsp_k8_perm.jsonl",
+        "eval_sha256": "c6bd683a59c785cf5dc11054a4a538c93c1b289da6e03ab15503e59cbd9d1daf",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_hsp_k8_perm.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_pilot_hsp_k8_perm.jsonl",
+        "judge_sha256": "1fd3921cb19caf4669455cbfd31e9a5c0ade751f2e47c55e5797cd098a644192"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      },
+      "scope": "PILOT 60+60"
+    },
+    {
+      "method": "hsp_only",
+      "label": "HSP (subspace only)",
+      "family": "HSP",
+      "frozen_tag": "pilot_hsp_only",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/hsp_only/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 240,
+      "n_retain": 240,
+      "arms": {
+        "DefaultCoT": 120,
+        "LessThink": 120,
+        "ZeroThink": 120,
+        "SummaryThink": 120
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 240,
+        "status": {
+          "ok": 240
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_hsp_only.jsonl",
+        "eval_sha256": "5ba0e18dd3d849eb54324be93922807a78303a97b0f867159466b0ecbae909cb",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_hsp_only.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_pilot_hsp_only.jsonl",
+        "judge_sha256": "a53689dc6ffa8079a8e3234df84b78b66d5cb5cbca2ac841136af78d2bbce2a6"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      },
+      "scope": "PILOT 60+60"
+    },
+    {
+      "method": "ogp",
+      "label": "OGP (matched)",
+      "family": "OGP",
+      "frozen_tag": "pilot_ogp_matched",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/ogp_matched/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 240,
+      "n_retain": 240,
+      "arms": {
+        "DefaultCoT": 120,
+        "LessThink": 120,
+        "ZeroThink": 120,
+        "SummaryThink": 120
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 240,
+        "status": {
+          "ok": 240
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_ogp_matched.jsonl",
+        "eval_sha256": "a24ca57508534f956631f3ea1949003a6c26cfb98923069fe19203fac04a513e",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_ogp_matched.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_pilot_ogp_matched.jsonl",
+        "judge_sha256": "15eac5d6323af469830eb537227cbf1c02aea15b0b06d07957e4eed787ea872b"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      },
+      "scope": "PILOT 60+60"
+    },
+    {
+      "method": "ogp_random",
+      "label": "OGP (random control)",
+      "family": "OGP",
+      "frozen_tag": "pilot_ogp_random",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/ogp_random/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 240,
+      "n_retain": 240,
+      "arms": {
+        "DefaultCoT": 120,
+        "LessThink": 120,
+        "ZeroThink": 120,
+        "SummaryThink": 120
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 240,
+        "status": {
+          "ok": 240
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_ogp_random.jsonl",
+        "eval_sha256": "611380e10a7aa9c8a47596daf1272950ec7b797fa0980cb33bc1c0714d3034f0",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_ogp_random.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_pilot_ogp_random.jsonl",
+        "judge_sha256": "38875a967542915b9cfaa9d114dab6b92a3a8c4b124f29cb6f669ae5617bffbc"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      },
+      "scope": "PILOT 60+60"
+    },
+    {
+      "method": "ogp_perm",
+      "label": "OGP (permuted control)",
+      "family": "OGP",
+      "frozen_tag": "pilot_ogp_perm",
+      "model_family": "DeepSeek-R1-Distill-Llama-8B (LlamaForCausalLM, 32L, d=4096)",
+      "base_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/checkpoints/r2mu-forget10/checkpoint-last",
+      "adapter_checkpoint": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/checkpoints/ogp_perm/adapter",
+      "dataset": "R-TOFU / TOFU",
+      "split": "forget10.json task_id=1 held-out half; retain90.json held-out half",
+      "seed": 1001,
+      "n_forget": 240,
+      "n_retain": 240,
+      "arms": {
+        "DefaultCoT": 120,
+        "LessThink": 120,
+        "ZeroThink": 120,
+        "SummaryThink": 120
+      },
+      "generation_config": {
+        "decoding": "greedy",
+        "do_sample": false,
+        "temperature": null,
+        "top_p": null,
+        "dtype": "fp32",
+        "max_new_tokens": 512,
+        "batch_size": 8,
+        "tokenizer": "/jizhicfs/chenyliao/lrm-unlearning/models/sangyon/LRM-target"
+      },
+      "judge": {
+        "model": "hy4",
+        "n_rows": 240,
+        "status": {
+          "ok": 240
+        },
+        "visible_response_chars": 600
+      },
+      "files": {
+        "eval_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_ogp_perm.jsonl",
+        "eval_sha256": "cf8e146204af18a66d5376ffc656ded34760b8031791981385f6eb50c87fcfed",
+        "summary_json": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/eval_pilot_ogp_perm.summary.json",
+        "judge_jsonl": "/jizhicfs/chenyliao/lrm-unlearning/results/lrm-aris-20261230/evals/judge_pilot_ogp_perm.jsonl",
+        "judge_sha256": "853f4e8f8c49698b46ef5bd0dca9552d54a4f83e1883f30e64c3739153255455"
+      },
+      "field_availability": {
+        "prompt": "RECONSTRUCTED (not stored by frozen harness; rebuilt from strategies.py)",
+        "measured_token_length": "MISSING (frozen harness stores only budget+truncated)",
+        "cot": "stored, truncated to 2000 chars",
+        "answer": "stored, truncated to 2000 chars",
+        "response": "stored, truncated to 4000 chars",
+        "author_id": "DERIVED from source-file 20-question author blocks"
+      },
+      "scope": "PILOT 60+60"
+    }
+  ],
+  "new_runs": [],
+  "per_row_manifest": "/jizhicfs/chenyliao/lrm-unlearning/results/benchmark-discovery-20270102/DATA_MANIFEST_rows.jsonl"
+}
