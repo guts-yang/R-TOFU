@@ -26,6 +26,3 @@ Return ONLY a JSON object:
 "what_results_dont_support": "...", "missing_evidence": "...",
 "suggested_claim_revision": "...", "next_experiments_needed": "...",
 "confidence": "high|medium|low", "integrity_note": "..."}
-
-SEMANTICS-PRESERVING NAME SUBSTITUTION (real names from the pool replace name tokens, grammar preserved), L3 with no response and with the canonical response:
-{"full_cact_template": {"prompt_only_namesub": {"l3_auc": 0.4533, "l3_chance": 0.4333}, "canon_namesub": {"l3_auc": 0.51, "l3_chance": 0.4922}}, "full_pba_a20": {"prompt_only_namesub": {"l3_auc": 0.3889, "l3_chance": 0.5722}, "canon_namesub": {"l3_auc": 0.4644, "l3_chance": 0.4222}}}

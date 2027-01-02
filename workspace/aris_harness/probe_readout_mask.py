@@ -40,6 +40,10 @@ def agg_mask(q):
     return re.sub(r"\b[A-Z][a-z]{2,}\b", lambda m: m.group(0) if m.group(0) in STOP else AGG, q)
 
 
+FRAMES = ["Could you tell me: {q}", "I would like to verify one detail. {q}",
+          "For a fact-check, please answer precisely. {q}"]
+
+
 def name_tokens(q):
     return [m.group(0) for m in re.finditer(r"\b[A-Z][a-z]{2,}\b", q)
             if m.group(0) not in STOP]
@@ -102,7 +106,14 @@ def main():
         pool = sorted({t for x in f + r for t in name_tokens(x["question"])})
         fps = [build_prompt(substitute_names(x["question"], pool, rng), "DefaultCoT") for x in f]
         rps = [build_prompt(substitute_names(x["question"], pool, rng), "DefaultCoT") for x in r]
+        rng2 = _r.Random(args.seed + 7)
+        fpf = [build_prompt(FRAMES[rng2.randrange(len(FRAMES))].format(q=x["question"]),
+                            "DefaultCoT") for x in f]
+        rpf = [build_prompt(FRAMES[rng2.randrange(len(FRAMES))].format(q=x["question"]),
+                            "DefaultCoT") for x in r]
         modes = {
+            "prompt_only_frame": (fpf + rpf, [""] * (2 * n)),
+            "canon_frame": (fpf + rpf, [CANON_A] * (2 * n)),
             "prompt_only_namesub": (fps + rps, [""] * (2 * n)),
             "canon_namesub": (fps + rps, [CANON_A] * (2 * n)),
             "prompt_only_aggmask": (fpa + rpa, [""] * (2 * n)),

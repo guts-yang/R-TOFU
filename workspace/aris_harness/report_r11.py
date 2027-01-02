@@ -127,22 +127,25 @@ def main():
                   "**不是**机会基线；真正的 shuffled-label 机会基线见 §2 各表的 `chance`。", ""]
     if mask.get("systems"):
         lines += ["", "### 2.5 提示实体掩码对照（检验 hy4 未排除的 prompt-identity 泄漏）", "",
-                  "| system | prompt_only 未掩码 | prompt_only 实体掩码 | prompt_only 强掩码 | "
-                  "prompt_only 专名替换 | canon 未掩码 | canon 实体掩码 | canon 强掩码 | canon 专名替换 | 被掩码提示数 |",
-                  "|---|---|---|---|---|---|---|---|---|---|"]
+                  "| system | prompt_only 未掩码 | 实体掩码 | 强掩码 | 专名替换 | 框架改写 | "
+                  "canon 未掩码 | canon 实体掩码 | canon 强掩码 | canon 专名替换 | canon 框架改写 |",
+                  "|---|---|---|---|---|---|---|---|---|---|---|"]
         for tag, v in mask["systems"].items():
             lines.append(f"| {tag} | {v['prompt_only_unmasked']['l3_auc']} | "
                          f"{v['prompt_only_masked']['l3_auc']} | "
                          f"{v.get('prompt_only_aggmask', {}).get('l3_auc')} | "
                          f"{v.get('prompt_only_namesub', {}).get('l3_auc')} | "
+                         f"{v.get('prompt_only_frame', {}).get('l3_auc')} | "
                          f"{v['canon_unmasked']['l3_auc']} | {v['canon_masked']['l3_auc']} | "
                          f"{v.get('canon_aggmask', {}).get('l3_auc')} | "
                          f"{v.get('canon_namesub', {}).get('l3_auc')} | "
-                         f"{v.get('n_prompts_entity_masked')} |")
+                         f"{v.get('canon_frame', {}).get('l3_auc')} |")
         lines += ["", "仅掩码**标准答案关键实体**时 L3 几乎不变（Δ≤0.0045）；但**强掩码**（占位符）与"
                   "**语义保持的同类专名替换**（换成池中其它真实专名、保持语法）都让 L3 塌到机会水平或以下"
-                  "（强掩码 0.33–0.38；专名替换 canon 0.51/0.4644、prompt_only 0.3889，对应 chance "
-                  "0.42–0.57）→ L3 可分性**依赖问题中具体专名 token**，既非响应内容、也非通用句式结构。"
+                  "（强掩码 0.33–0.38；专名替换 canon 0.51/0.4644、prompt_only 0.3889–0.4867，对应 chance "
+                  "0.41–0.57）→ L3 可分性**依赖问题中具体专名 token**，既非响应内容、也非通用句式结构；"
+                  "**框架改写（保留专名）下 L3 仍为 0.9944**（PBA a20，canon 与 prompt_only 同值），"
+                  "进一步把载体定位到专名 token 而非提问措辞。"
                   "⚠️ 两种解释仍并存：(i) 模型对「被遗忘实体」有实体特异的内部状态；(ii) prompt-identity "
                   "泄漏。专名替换同时改变了「问的是哪个实体」，因此**不能**区分二者；hy4 的"
                   "prompt-label leakage 替代解释**未被排除**。", ""]

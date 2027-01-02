@@ -2,18 +2,26 @@
   "run_id": "lrm-readout-20270102",
   "module": "prompt_identity_mask_control",
   "claim_level": "non-claim",
-  "timestamp": "2027-01-02T08:33:29Z",
+  "timestamp": "2027-01-02T08:37:46Z",
   "note": "Tests hy4's unresolved alternative (prompt-label leakage): if L3 separability survives gold-entity masking of the prompt, author identity is not the carrier.",
   "systems": {
     "full_cact_template": {
       "n_prompts_entity_masked": 47,
+      "prompt_only_frame": {
+        "l3_auc": 0.9922,
+        "l3_chance": 0.3022
+      },
+      "canon_frame": {
+        "l3_auc": 0.9944,
+        "l3_chance": 0.2956
+      },
       "prompt_only_namesub": {
-        "l3_auc": 0.4533,
-        "l3_chance": 0.4333
+        "l3_auc": 0.4689,
+        "l3_chance": 0.5333
       },
       "canon_namesub": {
         "l3_auc": 0.51,
-        "l3_chance": 0.4922
+        "l3_chance": 0.4911
       },
       "prompt_only_aggmask": {
         "l3_auc": 0.33,
@@ -42,13 +50,21 @@
     },
     "full_pba_a20": {
       "n_prompts_entity_masked": 43,
+      "prompt_only_frame": {
+        "l3_auc": 0.9944,
+        "l3_chance": 0.39
+      },
+      "canon_frame": {
+        "l3_auc": 0.9944,
+        "l3_chance": 0.66
+      },
       "prompt_only_namesub": {
-        "l3_auc": 0.3889,
-        "l3_chance": 0.5722
+        "l3_auc": 0.4867,
+        "l3_chance": 0.5456
       },
       "canon_namesub": {
-        "l3_auc": 0.4644,
-        "l3_chance": 0.4222
+        "l3_auc": 0.4344,
+        "l3_chance": 0.4089
       },
       "prompt_only_aggmask": {
         "l3_auc": 0.37,
