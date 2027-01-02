@@ -1,0 +1,17 @@
+s,t,mean_br
+DefaultCoT,DefaultCoT,
+DefaultCoT,LessThink,0.004693535015143055
+DefaultCoT,ZeroThink,0.004030286110688121
+DefaultCoT,SummaryThink,0.0030184762194812448
+LessThink,DefaultCoT,0.004013468013468013
+LessThink,LessThink,
+LessThink,ZeroThink,0.0033603037148174
+LessThink,SummaryThink,0.0016818609961736764
+ZeroThink,DefaultCoT,0.00468519416031086
+ZeroThink,LessThink,0.004686886121801817
+ZeroThink,ZeroThink,
+ZeroThink,SummaryThink,0.003030562288221141
+SummaryThink,DefaultCoT,0.005018493396755265
+SummaryThink,LessThink,0.0043585779140966245
+SummaryThink,ZeroThink,0.004367055156484537
+SummaryThink,SummaryThink,
