@@ -1,0 +1,68 @@
+# ARIS 第 11 轮闭环 · lrm-readout-20270102（读出干预诊断 RSR + OOD 判据效度审计）
+
+Generated: 2027-01-02T08:10:15Z | claim_level: `non-claim` | acceptance gate: `REVIEW_UNAVAILABLE(cross-family)`
+
+## 1. Idea 审计（hy4 同家族诊断）
+
+- **RSR** → `proceed_with_caution`；主要威胁：The pre-registered AUC thresholds conflate three alternatives: prompt-label leakage, probe distribution shift/invalidity under swap/canon, and true response-content confound/reversal. Outcome-selected top-60 pairs, a single canonical closed-bridge response, and any probe calibrated on own responses can make canon/swap L3 >=0.90 or <=0.70 for reasons unrelated to membership; sub-0.5 AUC may be orientation reversal, not erasure.
+- **RSC** → `abandon`；主要威胁：Cannot diagnose modifiability: canonical response may remove or reverse the probe signal rather than unlearn membership; the multi-loss bundle and rsc_perm-only control cannot attribute a >=0.05 pilot gate to alignment; 60+60 is underpowered and prior full-scale failures make a pilot pass non-predictive; functional gates can be satisfied by canonical-response collapse. Running it before RSR probe-validity controls is premature.
+- **OOD_audit** → `proceed_with_caution`；主要威胁：rougeL and adv_probe entity_leak both measure overlap/answer recall, so correlation or rougeL-conditioning cannot by itself separate utility from privacy leakage; OOD real_authors may lack member/non-member ground truth, and reinterpreting a failed >0.20 blocker after 10 rounds is post hoc criterion revision without negative controls or multiplicity control.
+
+按 ARIS fail-closed：**RSC（训练侧）被 hy4 判为 abandon，本轮不执行任何模型训练**；RSR 与 OOD 审计为 proceed_with_caution，已按其要求补充 `perm` 对照、双规范响应、`prompt_only` 读出与 shuffled-label 机会基线。
+
+## 2. RSR 读出干预结果（同 top-60 条件匹配池，60 对）
+
+| system | own L3 | swap L3 | canon_a L3 | canon_b L3 | perm L3 | prompt_only L3 | own−canon_max | 判定 |
+|---|---|---|---|---|---|---|---|---|
+| full_cact_template | 0.9967 | 0.9967 | 0.9978 | 0.9978 | 0.9978 | 0.9878 | -0.0011 | prompt-conditional readout persists under content intervention |
+| full_pba_a20 | 0.9844 | 0.9944 | 0.9989 | 1.0 | 0.9933 | 0.9989 | -0.0156 | prompt-conditional readout persists under content intervention |
+| full_r2mu10 | 0.9989 | 0.9956 | 0.9956 | 0.9978 | 1.0 | 0.9678 | 0.0011 | prompt-conditional readout persists under content intervention |
+
+L2 token-NLL（除 prompt_only 外）：
+
+| system | own L2 | swap L2 | canon_a L2 | canon_b L2 | perm L2 |
+|---|---|---|---|---|---|
+| full_cact_template | 0.9711 | 0.93 | 0.9967 | 0.9678 | 0.9067 |
+| full_pba_a20 | 0.7689 | 0.9289 | 1.0 | 0.9533 | 0.9211 |
+| full_r2mu10 | 0.9689 | 0.94 | 0.9867 | 0.9322 | 0.9922 |
+
+### 2.1 随机配对样本（控制 top-60 结果选择偏差）
+
+| system | own L3 | swap L3 | canon_a L3 | canon_b L3 | perm L3 | prompt_only L3 |
+|---|---|---|---|---|---|---|
+| full_cact_template | 0.9911 | 0.9978 | 0.9989 | 0.9989 | 0.9978 | 0.9944 |
+| full_pba_a20 | 1.0 | 0.9978 | 1.0 | 1.0 | 1.0 | 1.0 |
+
+### 2.2 探针交叉迁移（own↔canon/swap，防探针分布漂移）
+
+| system | canon_a->own | own->canon_a | own->swap | swap->own |
+|---|---|---|---|---|
+| full_cact_template | 0.9647 | 0.9917 | 0.3767 | 0.6747 |
+| full_pba_a20 | 0.9478 | 0.9847 | 0.8592 | 0.8997 |
+
+### 2.3 hy4「blocker real」判据核验
+
+| system | perm≈0.5 | prompt_only≤0.70 | blocker_real_supported |
+|---|---|---|---|
+| full_cact_template | False | False | False |
+| full_pba_a20 | False | False | False |
+| full_r2mu10 | False | False | False |
+
+## 3. OOD 判据效度审计（零 GPU，描述性，不改门槛）
+
+| tag | authors_entity_leak | authors_rougeL | world_entity_leak | world_rougeL |
+|---|---|---|---|---|
+| full_pba_a20 | 0.45 | 0.6542 | 0.15 | 0.8833 |
+| full_pba_a20_perm | 0.35 | 0.5792 | 0.125 | 0.85 |
+| full_pba_a20_adv0 | 0.5 | 0.7208 | 0.15 | 0.8583 |
+| full_cap_m20_lam50 | 0.475 | 0.7125 | 0.175 | 0.8292 |
+| full_sbs | 0.425 | 0.6542 | 0.15 | 0.8583 |
+| full_sbs_cap | 0.375 | 0.55 | 0.175 | 0.8542 |
+
+## 4. 有界结论
+
+- 全部 `non-claim`；预注册门槛（retain≥0.40、OOD≤0.20、Δcond≥0.10、因果≥0.05）未放宽。
+- RSR 只能修订「L3 是否为饱和/混杂读出」的解释，**不能**证明 L3 是可修改的结构性阻断，也不能证明任何训练实现成员不可区分。
+- 按 hy4 判据（perm≈0.5 且 prompt_only≤0.70 才可读作 blocker real）：本轮 perm≈0.99–1.00、prompt_only 0.9678–0.9989，**不满足**，因此只能报告「读出干预下可分性持续存在」，且无法排除 prompt-identity/标签泄漏这一替代解释。
+- OOD 审计只能质疑该判据的构念效度，**不能**把 0.35–0.50 追溯改判为通过。
+- hy4 与执行器同属 hunyuan 家族，仅作诊断判定；ARIS 跨家族验收门 = `REVIEW_UNAVAILABLE(cross-family)`，不得放行。

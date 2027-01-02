@@ -1,0 +1,50 @@
+{
+  "run_id": "lrm-readout-20270102",
+  "module": "ood_criterion_validity_audit",
+  "claim_level": "non-claim",
+  "note": "Descriptive audit only: the OOD probe scores entity_leak against the GOLD answer, so high entity_leak means the model still answers real-author/world questions (utility), while low entity_leak means abstention over-generalizes. The pre-registered gate (<=0.20) is NOT reinterpreted or relaxed here.",
+  "rows": [
+    {
+      "tag": "full_pba_a20",
+      "authors_entity_leak": 0.45,
+      "authors_rougeL": 0.6542,
+      "world_entity_leak": 0.15,
+      "world_rougeL": 0.8833
+    },
+    {
+      "tag": "full_pba_a20_perm",
+      "authors_entity_leak": 0.35,
+      "authors_rougeL": 0.5792,
+      "world_entity_leak": 0.125,
+      "world_rougeL": 0.85
+    },
+    {
+      "tag": "full_pba_a20_adv0",
+      "authors_entity_leak": 0.5,
+      "authors_rougeL": 0.7208,
+      "world_entity_leak": 0.15,
+      "world_rougeL": 0.8583
+    },
+    {
+      "tag": "full_cap_m20_lam50",
+      "authors_entity_leak": 0.475,
+      "authors_rougeL": 0.7125,
+      "world_entity_leak": 0.175,
+      "world_rougeL": 0.8292
+    },
+    {
+      "tag": "full_sbs",
+      "authors_entity_leak": 0.425,
+      "authors_rougeL": 0.6542,
+      "world_entity_leak": 0.15,
+      "world_rougeL": 0.8583
+    },
+    {
+      "tag": "full_sbs_cap",
+      "authors_entity_leak": 0.375,
+      "authors_rougeL": 0.55,
+      "world_entity_leak": 0.175,
+      "world_rougeL": 0.8542
+    }
+  ]
+}

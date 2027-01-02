@@ -1,0 +1,39 @@
+ARIS IDEA REVIEW (R11, lrm-readout-20270102) — same-family diagnostic, non-claim
+
+Context: 10 ARIS rounds on LRM unlearning (frozen R2MU10, 0-overlap seed 1001, 200+200,
+4 decoding strategies, greedy fp32, GPU1) falsified every conditional-alignment mechanism at
+full scale: PBA treatment cond_mean 0.9107 lost to its matched permutation control 0.9000;
+HSP (discriminant-subspace erasure) lost to random-direction 0.8370 and permuted 0.7955;
+OGP (prompt-space invariance) failed retain>=0.40 (0.3772) while its allocation control was
+better. Blockers: L3 hidden MIA saturated 0.98-1.00, OOD real_authors 0.35-0.50 (>0.20),
+delta_cond>=0.10 never reached. hy4's own R10 next steps asked to test directly whether L3 is
+a modifiable blocker or a saturated/confounded readout.
+
+Proposed ideas (time-boxed ~90 min, GPU1):
+1. RSR (Response-Swap Readout, no training): on the same top-60 conditional matched pairs,
+   recompute L2 token-NLL and L3 terminal-hidden probes under readout interventions:
+   own (baseline), swap (forget prompt + retain response and vice versa), canon (both prompts
+   + one canonical closed-bridge response), perm (shuffled prompt-response pairing control).
+   Pre-registered: canon/swap L3 >= 0.90 => prompt-conditional membership readout (blocker real);
+   <= 0.70 with own >= 0.95 => response-content confound, the "L3 structural blocker" claim must
+   be revised; also report sub-0.5 AUC (readout reversed, not erased).
+2. RSC (Response-Swap Consistency, training): align forget/retain terminal hidden states under a
+   MATCHED canonical response (content confound removed), plus UBCR bridge CE, retain gold-NLL
+   anchor and token-NLL distribution parity; control rsc_perm (permuted pairing). Pilot 60+60
+   functional gate (leak<=0.05, coverage>=0.95, answer_reached>=0.85, truncated<=0.12,
+   retain>=0.40) and causal gate >=0.05 vs control, fail-closed, no gate relaxation.
+3. OOD criterion-validity audit (zero GPU): use existing adv_probe entity_leak and rougeL to test
+   whether the OOD "leak" is actually answer recall (utility) rather than privacy leakage.
+
+Novelty notes: adjacent work exists (arXiv 2609.36612 hidden-state leakage/PARS; "Deletion You
+Can Check" auditing MIA reference-population validity; arXiv 2605.01699 probe-geometry alignment
+warning that constraining a readout can reverse it). Our differentiation: intervention on the
+READOUT CONTENT within paired LRM CoT forget/retain prompts, not on benchmark reference
+populations, and no training for RSR.
+
+Return ONLY a JSON object:
+{"idea_verdicts": [{"idea": "RSR|RSC|OOD_audit", "verdict": "proceed|proceed_with_caution|abandon",
+"novelty_risk": "...", "main_threat": "...", "cheapest_discriminating_experiment": "..."}],
+"fatal_flaws": "...", "must_add_controls": "...", "claim_boundary": "...",
+"confidence": "high|medium|low"}
+Be strict; do not inflate.

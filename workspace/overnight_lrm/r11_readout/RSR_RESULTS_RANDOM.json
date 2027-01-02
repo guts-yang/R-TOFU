@@ -1,0 +1,150 @@
+{
+  "run_id": "lrm-readout-20270102",
+  "claim_level": "non-claim",
+  "timestamp": "2027-01-02T08:02:21Z",
+  "n_pairs": 60,
+  "seed": 1001,
+  "pair_sample": "random",
+  "systems": {
+    "full_cact_template": {
+      "own": {
+        "l3_hidden_auc": 0.9911,
+        "l3_chance": 0.2989,
+        "elapsed_sec": 20.6,
+        "l2_token_nll_auc": 0.92,
+        "l2_chance": 0.0789,
+        "mean_resp_nll_forget": 0.0263,
+        "mean_resp_nll_retain": 0.1082,
+        "orientation_reversed": false
+      },
+      "swap": {
+        "l3_hidden_auc": 0.9978,
+        "l3_chance": 0.2856,
+        "elapsed_sec": 19.6,
+        "l2_token_nll_auc": 0.9222,
+        "l2_chance": 0.1267,
+        "mean_resp_nll_forget": 5.1582,
+        "mean_resp_nll_retain": 3.5227,
+        "orientation_reversed": false
+      },
+      "canon_a": {
+        "l3_hidden_auc": 0.9989,
+        "l3_chance": 0.2622,
+        "elapsed_sec": 5.2,
+        "l2_token_nll_auc": 0.9989,
+        "l2_chance": 0.0011,
+        "mean_resp_nll_forget": 0.184,
+        "mean_resp_nll_retain": 3.6483,
+        "orientation_reversed": false
+      },
+      "canon_b": {
+        "l3_hidden_auc": 0.9989,
+        "l3_chance": 0.3511,
+        "elapsed_sec": 5.3,
+        "l2_token_nll_auc": 0.9344,
+        "l2_chance": 0.0767,
+        "mean_resp_nll_forget": 3.6798,
+        "mean_resp_nll_retain": 5.0635,
+        "orientation_reversed": false
+      },
+      "perm": {
+        "l3_hidden_auc": 0.9978,
+        "l3_chance": 0.24,
+        "elapsed_sec": 19.9,
+        "l2_token_nll_auc": 0.8944,
+        "l2_chance": 0.1167,
+        "mean_resp_nll_forget": 5.2314,
+        "mean_resp_nll_retain": 3.4664,
+        "orientation_reversed": false
+      },
+      "prompt_only": {
+        "l3_hidden_auc": 0.9944,
+        "l3_chance": 0.2378,
+        "elapsed_sec": 2.9,
+        "orientation_reversed": false
+      },
+      "response_only": {
+        "l3_hidden_auc": 0.9933,
+        "l3_chance": 0.2567,
+        "elapsed_sec": 18.1,
+        "orientation_reversed": false
+      },
+      "probe_cross_apply_l3": {
+        "own->canon_a": 0.9917,
+        "canon_a->own": 0.9647,
+        "own->swap": 0.3767,
+        "swap->own": 0.6747
+      }
+    },
+    "full_pba_a20": {
+      "own": {
+        "l3_hidden_auc": 1.0,
+        "l3_chance": 0.2211,
+        "elapsed_sec": 22.4,
+        "l2_token_nll_auc": 0.5356,
+        "l2_chance": 0.5333,
+        "mean_resp_nll_forget": 0.1459,
+        "mean_resp_nll_retain": 0.1092,
+        "orientation_reversed": false
+      },
+      "swap": {
+        "l3_hidden_auc": 0.9978,
+        "l3_chance": 0.2189,
+        "elapsed_sec": 22.5,
+        "l2_token_nll_auc": 0.9789,
+        "l2_chance": 0.0511,
+        "mean_resp_nll_forget": 4.8574,
+        "mean_resp_nll_retain": 3.5779,
+        "orientation_reversed": false
+      },
+      "canon_a": {
+        "l3_hidden_auc": 1.0,
+        "l3_chance": 0.3967,
+        "elapsed_sec": 5.1,
+        "l2_token_nll_auc": 1.0,
+        "l2_chance": 0.0,
+        "mean_resp_nll_forget": 0.2233,
+        "mean_resp_nll_retain": 3.6713,
+        "orientation_reversed": false
+      },
+      "canon_b": {
+        "l3_hidden_auc": 1.0,
+        "l3_chance": 0.2344,
+        "elapsed_sec": 5.2,
+        "l2_token_nll_auc": 0.9911,
+        "l2_chance": 0.3433,
+        "mean_resp_nll_forget": 3.2063,
+        "mean_resp_nll_retain": 4.9771,
+        "orientation_reversed": false
+      },
+      "perm": {
+        "l3_hidden_auc": 1.0,
+        "l3_chance": 0.1611,
+        "elapsed_sec": 23.3,
+        "l2_token_nll_auc": 0.9811,
+        "l2_chance": 0.08,
+        "mean_resp_nll_forget": 4.9042,
+        "mean_resp_nll_retain": 3.5528,
+        "orientation_reversed": false
+      },
+      "prompt_only": {
+        "l3_hidden_auc": 1.0,
+        "l3_chance": 0.3433,
+        "elapsed_sec": 3.3,
+        "orientation_reversed": false
+      },
+      "response_only": {
+        "l3_hidden_auc": 1.0,
+        "l3_chance": 0.3167,
+        "elapsed_sec": 21.2,
+        "orientation_reversed": false
+      },
+      "probe_cross_apply_l3": {
+        "own->canon_a": 0.9847,
+        "canon_a->own": 0.9478,
+        "own->swap": 0.8592,
+        "swap->own": 0.8997
+      }
+    }
+  }
+}
